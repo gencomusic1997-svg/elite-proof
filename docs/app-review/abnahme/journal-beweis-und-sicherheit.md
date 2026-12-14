@@ -174,3 +174,32 @@ Status ehrlich: getestet nur mit Beleg, sonst nicht getestet oder blockiert.
 - Vor einem Verkauf müssen Datenschutz, Löschverfahren und Nutzerkonten
   rechtlich geprüft und umgesetzt sein. Bis dahin wird nichts davon
   vorgetäuscht.
+
+
+## Nachrechnung und Testprotokoll 14.12.2026
+
+Ausführbar: `tests/journal-tests.ts`, Ergebnis
+`ergebnisse/journal-test-ergebnis-2026-12-14.json`. Nachgerechnet aus der
+Importdatei, nur Aggregate, keine privaten Rohdaten in dieser Datei:
+25 Trades gesamt, Ergebnissumme +11,8 Prozentpunkte, 12 Gewinne, 12 Verluste,
+1 Break-even, Gewinnquote 48,0 % (12 von 25), Regeltreue 75,0 % (18 von 24
+beantworteten Plan-Feldern), dokumentierter Regelbruch 6 von 25 (24,0 %).
+Letzte vier Wochen KW48 bis KW51: 17 Trades, +7,3 Prozentpunkte, Regeltreue
+82,4 % (14 von 17), Gewinnquote 47,1 % (8 von 17). EUR/USD letzte vier
+Wochen +6,16 Prozentpunkte, Regeltreue 90,0 % (9 von 10). Gold +1,14
+Prozentpunkte, Regeltreue 71,4 % (5 von 7). Wochen: KW48 100 % (7 von 7),
++5,00; KW49 66,7 % (4 von 6), +1,58; KW50 75,0 % (3 von 4), +0,72; KW51
+keine Trades, Regeltreue nicht auswertbar, nicht 0 %. Diese Zahlen stimmen
+mit dem Abnahme-Board überein. Fehlercluster: Nenner 25 Trades, 6
+dokumentierte Regelbrüche; eine belastbare Cluster-Kategorisierung ist als
+Feld in der App nicht bewiesen und wird hier nicht erfunden.
+
+Synthetisches Testprotokoll (Soll-Modell, keine echten Daten): Import ohne
+Konflikte, Importkonflikt gleiche Werte, Importkonflikt abweichende Werte,
+Korrektur mit Historie, Backup, Restore, Export, Soft-Delete und
+endgültige Löschung wurden als ausführbares Modell getestet, 8 von 8
+bestanden. Ehrliche Grenze: Das beweist das Soll-Verhalten, nicht die
+App-Implementierung. App-Import, Backup, Restore, Export und Löschung
+bleiben unbewiesen, bis sie in der App selbst mit Testdatensätzen ausgeführt
+und protokolliert sind. Live-Sync mit Notion bleibt blockiert beziehungsweise
+nicht vorhanden.

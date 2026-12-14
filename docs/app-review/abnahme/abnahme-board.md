@@ -8,10 +8,10 @@ GitHub-Review (`~/workspace/elite-proof-app-review/docs/app-review/README.md`).
 
 ## Bewertung aus der Team-Abnahme
 
-- Produkt: 6,5/10
-- Designkonzept: 8/10
+- Produkt: 5,5/10
+- Designkonzept: 7,5/10
 - Designumsetzung: ohne echte Screenshots nicht bewertbar
-- Intelligence: 5/10
+- Intelligence: 4,5/10
 
 Kernsatz der Abnahme: **Plausibel bedeutet nicht fertig, sichtbar bedeutet nicht
 funktionsfähig, beschrieben bedeutet nicht bewiesen.**
@@ -50,7 +50,7 @@ Handy-Abnahme und keinen Funktionsbeleg.
 | Heute | Zonen-Status und Detail-Panel | blockiert | Ohne lizenzierten, belastbaren Datenfeed keine erfundenen Live-Werte; Platzhalter/Status ehrlich zeigen | Datenquelle entscheiden und lizenzieren oder Zonen sichtbar als nicht live kennzeichnen |
 | Heute | Audio-Memos (Morning Brief, News-Update, Tagesabschluss) als kompakte Zeilen | technisch fertig | Morning Brief 14.12.2026 in App; Tagesabschluss über Abendfolge; News-Update-Automation offen | Abspielbarkeit auf dem Handy prüfen; fehlende Memos ehrlich als nicht verfügbar zeigen |
 | Trend | Tab „Trend“ im bisherigen Aufbau | technisch fertig | Aktive Kette, Kräfte-Balken, Grund, Bruchbedingung, Termin und Makro-Treiber vorhanden | Nicht als bewiesene Intelligence verkaufen; Logik gegen historische Prüfung und Feed-Pipeline testen |
-| Trend | EUR/USD getrennt über Fed, EZB und Zinsdifferenz | in Arbeit | Im Produktvertrag und Review beschrieben; Intelligence-Bewertung 5/10 zeigt fehlenden Beweis | Jede Einschätzung mit Pflichtfeldern aus `feed-intelligence-pipeline.md` belegen |
+| Trend | EUR/USD getrennt über Fed, EZB und Zinsdifferenz | in Arbeit | Im Produktvertrag und Review beschrieben; Intelligence-Bewertung 4,5/10 zeigt fehlenden Beweis | Jede Einschätzung mit Pflichtfeldern aus `feed-intelligence-pipeline.md` belegen |
 | Trend | Gold getrennt über Realrenditen, Dollar und Sicherheitsnachfrage | in Arbeit | Beschrieben; getrennte Gold-Kette noch nicht historisch geprüft | In historischer Prüfung getrennt bewerten, nicht mit EUR/USD vermischen |
 | Trend | Zustände unterstützend / neutral / gemischt / belastend | in Arbeit | Als Regel festgelegt; Anwendung und Schwellen noch nicht bewiesen | Zustandsregeln einfrieren und an Testbeispielen prüfen |
 | Feed | Feed mit ca. 30 Einträgen, nur EUR/USD und XAU/USD | technisch fertig | Ca. 30 Einträge vorhanden; Qualität, Duplikate und Frische nicht vollständig auditiert | Stichprobe gegen Quellenhierarchie und Pflichtfelder prüfen |
@@ -71,7 +71,7 @@ Handy-Abnahme und keinen Funktionsbeleg.
 | Lernen | Lern-Ausbau und Zonen-Ausbau | eingefroren | Bewusst pausiert, bis Kern-Intelligence bewiesen ist | Erst nach Abnahme von Heute, Feed Intelligence und historischer Prüfung neu entscheiden |
 | Rick-Demo | Tab „Rick-Demo“, 100.000 Demo, null Trades | technisch fertig | Beobachtungsphase; kein erzwungener erster Trade, keine Fake-Trades | Weiter beobachten; keine Orders ohne belastbare Kursdaten und Freigabe |
 | Rick-Demo | Regelbuch 1.0 seit 14.12.2026 | technisch fertig | Versioniert beschrieben; Details und Limits in `rick-readiness.md` | Änderungen nur als neue Version mit Datum und Begründung |
-| Rick-Demo | Ledger-Gleichung | getestet | Laut App-Stand: Ledger-Gleichung ok (interner Abgleich, kein externer Audit) | Bei jeder Buchung erneut prüfen und Abweichung als Stopp behandeln |
+| Rick-Demo | Ledger-Gleichung | in Arbeit | Nur Nullfall sichtbar (100.000, null Trades, Screenshot 14.12.2026); keine Testbuchungen mit Kosten/offenen Positionen belegt | Bei jeder Buchung erneut prüfen und Abweichung als Stopp behandeln |
 | Rick-Demo | No-Trade-Protokoll | technisch fertig | No-Trade wegen News-Sperrzeit Musalem dokumentiert | Jede Prüfung mit Entscheidung, Grund und Bruchbedingung protokollieren |
 | Rick-Demo | Prüfungen 08:30 / 14:30 / 22:20 Europe/Berlin | technisch fertig | Zeitpunkte festgelegt; Zuverlässigkeit über mehrere Tage noch zu belegen | Laufprotokoll über mehrere Handelstage führen, Ausfälle sichtbar machen |
 | Rick-Demo | Erste Demo-Ausführung mit Orders | blockiert | Belastbare Kursdaten mit Spread und Kosten fehlen; Freigabe durch Özcan steht aus | Readiness-Checkliste in `rick-readiness.md` vollständig erfüllen, dann Özcan-Freigabe einholen |
@@ -79,16 +79,45 @@ Handy-Abnahme und keinen Funktionsbeleg.
 | Audio | News-Update-Automation | nicht begonnen | Offen; nur bei wirklich wichtigen News, keine künstliche Aktivität | Ereignisregeln und Schwellen definieren, dann Automation bauen und testen |
 | Audio | Tagesabschluss-Audio als eigener Ausbau | eingefroren | Tagesabschluss läuft über Abendfolge; kein zusätzlicher Ausbau ohne Freigabe | Eingefroren lassen, bis Kern bewiesen ist |
 | Audio | Podcast-Archiv | eingefroren | Archiv offen und als Ausbau eingefroren; keine Schein-Vollständigkeit behaupten | Erst nach Kern-Abnahme neu priorisieren |
-| Design | Designkonzept | technisch fertig | ChatGPT-Bewertung 8/10 für das Konzept | Konzept nicht mit Umsetzung verwechseln |
+| Design | Designkonzept | technisch fertig | ChatGPT-Bewertung 7,5/10 für das Konzept | Konzept nicht mit Umsetzung verwechseln |
 | Design | Designumsetzung | in Arbeit | Ohne echte Screenshots nicht bewertbar; Handy-Abnahme offen; 360px nicht direkt geprüft | Echte Handy-Screenshots, 360px-Test, Lesbarkeit, Abstände und Safe Areas prüfen |
 | Daten | Datenfrische, Quelle und Zeitstempel je Einschätzung | in Arbeit | Als Pflichtfelder festgelegt; flächendeckend noch zu belegen | Stichproben-Audit über Feed, Trend und Heute |
 | Daten | Lizenzierter Live-Datenfeed | blockiert | Für Zonen und Rick-Orders fehlt belastbare, lizenzierte Datenbasis | Anbieter, Lizenz, Kosten und Datenqualität entscheiden; bis dahin ehrliche Platzhalter |
 | Verkauf | Domain, Impressum, Datenschutz, AGB, Konten, Zahlung, Rechtsprüfung | nicht begonnen | Vor Verkauf offen; nichts davon vortäuschen | Erst nach Produktbeweis und Nachfrage-Test angehen |
 | Verkauf | Nachfrage- und Zahlungsbereitschafts-Test | nicht begonnen | Kein bezahlter Pilot bewiesen | Beispielanalysen und Methodik zeigen, dann Nachfrage ehrlich testen |
 
+## Neue ChatGPT-Prüfung 14.12.2026: getrennte Ausweisung
+
+Punktzahlen: Produkt 5,5/10, Designkonzept 7,5/10, Designumsetzung nicht
+bewertbar, Intelligence 4,5/10. Von neun Korrekturpunkten ist keiner
+vollständig bewiesen, sechs sind nur dokumentiert, drei offen. Kernkritik:
+Dieses Board klang teilweise besser als die Detaildateien; „getestet“ und
+„technisch fertig“ waren nicht überall durch Testergebnisse gedeckt. Deshalb
+gilt ab jetzt: Kein Status darf besser klingen als sein Beleg. Umsetzung,
+Testnachweis und Abnahme werden getrennt ausgewiesen. Abgenommen ist nichts,
+solange Özcan es nicht ausdrücklich abgenommen hat.
+
+| Punkt | Umsetzung (belegt) | Testnachweis | Abnahme |
+|---|---|---|---|
+| 1 Board/Detaildateien abgleichen | Diese Korrektur, 14.12.2026 | Abgleich gegen Detaildateien und Testergebnisse unten; Widersprüche (alte Punktzahlen, Ledger „getestet“) entfernt | offen, Özcan |
+| 2 Stop-Fehler absichern | Pipeline-Regel dokumentiert; App-Code unverändert, weil Artifact-Build/Audit-Tools in dieser Session fehlen | Negativtest F15 FEHLGESCHLAGEN: unbelegbare Meldung ändert Zustand neutral zu unterstützend (6 von 15 Feed-Tests bestanden) | offen, Özcan; Stop-Fehler offen |
+| 3 Feed-Testfälle | 15 ausführbare Fälle in `tests/feed-intelligence-tests.ts` | Ausgeführt 14.12.2026: 6 bestanden, 9 fehlgeschlagen, Ergebnis in `ergebnisse/feed-test-ergebnis-2026-12-14.json` | offen, Özcan |
+| 4 Historische Prüfung | Auswahlregeln und konkrete Kandidaten mit Datum/Primärquelle dokumentiert | Kein Prognose-Snapshot verifiziert, H10 und O05 offen; nichts versiegelt, keine Auswertung | offen, Özcan |
+| 5 Screenshots | Vorhandene Screenshots 390x844 und 1440x900 inventarisiert und sichtbar geprüft | Mängel gefunden: abgeschnittener Termin- und Markttext auf Heute, Inhalte unter Tab-Leiste; 360px, 430x932, 1280x800 nicht auslösbar | offen, Özcan (Handy) |
+| 6 Journal-Beweis | Kennzahlen nachgerechnet, stimmen mit Board überein | Synthetisches Soll-Protokoll 8 von 8; App-Import/Backup/Restore/Export/Löschung damit nicht bewiesen | offen, Özcan |
+| 7 Rick-Readiness | Beobachtung, null Trades, No-Trade-Protokoll sichtbar | Keine Order-Simulation; Limits/Kosten/Spread zu versiegeln, nicht versiegelt | offen, Özcan |
+| 8 GitHub-Review | Review-Dokumente aktualisiert | Link und Commit stehen im Prüfbericht, sobald der Push bestätigt ist | offen, Özcan |
+| 9 Designumsetzung | Screenshots vorhanden, dunkles Blur-Glas sichtbar | Nicht bewertbar laut ChatGPT; sichtbare Textabschnitte widersprechen „fertig“ | offen, Özcan (Handy) |
+
+Stop-Fehler (verbindlich): Eine unvollständige, falsche, veraltete oder nicht
+belegbare Information darf den fundamentalen Zustand nicht verändern. Der
+Negativtest beweist, dass die aktuelle Engine das noch nicht einhält. Bis der
+Fix über die Artifact-Tools gebaut und der Test grün ist, ist Intelligence
+nicht als getestet oder fertig zu bezeichnen.
+
 ## Korrekturliste aus der Team-Abnahme
 
-1. **Bewertung ehrlich führen:** Produkt 6,5/10 und Intelligence 5/10 sind der
+1. **Bewertung ehrlich führen:** Produkt 5,5/10 und Intelligence 4,5/10 sind der
    Ausgangspunkt. Ältere höhere Angaben im GitHub-Review sind durch den
    Entwurf in `github-review-update.md` zu korrigieren.
 2. **Designumsetzung beweisen:** Echte Handy-Screenshots erstellen, 360px direkt

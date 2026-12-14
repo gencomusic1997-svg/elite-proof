@@ -1,0 +1,187 @@
+{
+  "stand": "2026-12-14",
+  "quelle": "NOTION_TRADES Importdatei, nur Aggregate, keine Rohdaten",
+  "gesamt": {
+    "trades": 25,
+    "ergebnisSummeProzentpunkte": 11.8,
+    "gewinne": 12,
+    "verluste": 12,
+    "breakEven": 1,
+    "gewinnquoteProzent": 48,
+    "planBeantwortet": 24,
+    "planEingehalten": 18,
+    "regeltreueProzent": 75,
+    "regelbruchDokumentiert": 6,
+    "regelbruchAnteilProzent": 24
+  },
+  "letzte4WochenKW48bis51": {
+    "trades": 17,
+    "ergebnisSummeProzentpunkte": 7.3,
+    "gewinne": 8,
+    "verluste": 8,
+    "breakEven": 1,
+    "gewinnquoteProzent": 47.1,
+    "planBeantwortet": 17,
+    "planEingehalten": 14,
+    "regeltreueProzent": 82.4,
+    "regelbruchDokumentiert": 3,
+    "regelbruchAnteilProzent": 17.6
+  },
+  "eurUsdLetzte4": {
+    "trades": 10,
+    "ergebnisSummeProzentpunkte": 6.16,
+    "gewinne": 6,
+    "verluste": 4,
+    "breakEven": 0,
+    "gewinnquoteProzent": 60,
+    "planBeantwortet": 10,
+    "planEingehalten": 9,
+    "regeltreueProzent": 90,
+    "regelbruchDokumentiert": 1,
+    "regelbruchAnteilProzent": 10
+  },
+  "goldLetzte4": {
+    "trades": 7,
+    "ergebnisSummeProzentpunkte": 1.14,
+    "gewinne": 2,
+    "verluste": 4,
+    "breakEven": 1,
+    "gewinnquoteProzent": 28.6,
+    "planBeantwortet": 7,
+    "planEingehalten": 5,
+    "regeltreueProzent": 71.4,
+    "regelbruchDokumentiert": 2,
+    "regelbruchAnteilProzent": 28.6
+  },
+  "wochen": {
+    "KW47": {
+      "trades": 7,
+      "ergebnisSummeProzentpunkte": 2,
+      "gewinne": 3,
+      "verluste": 4,
+      "breakEven": 0,
+      "gewinnquoteProzent": 42.9,
+      "planBeantwortet": 7,
+      "planEingehalten": 4,
+      "regeltreueProzent": 57.1,
+      "regelbruchDokumentiert": 3,
+      "regelbruchAnteilProzent": 42.9
+    },
+    "KW48": {
+      "trades": 7,
+      "ergebnisSummeProzentpunkte": 5,
+      "gewinne": 4,
+      "verluste": 2,
+      "breakEven": 1,
+      "gewinnquoteProzent": 57.1,
+      "planBeantwortet": 7,
+      "planEingehalten": 7,
+      "regeltreueProzent": 100,
+      "regelbruchDokumentiert": 0,
+      "regelbruchAnteilProzent": 0
+    },
+    "KW49": {
+      "trades": 6,
+      "ergebnisSummeProzentpunkte": 1.58,
+      "gewinne": 2,
+      "verluste": 4,
+      "breakEven": 0,
+      "gewinnquoteProzent": 33.3,
+      "planBeantwortet": 6,
+      "planEingehalten": 4,
+      "regeltreueProzent": 66.7,
+      "regelbruchDokumentiert": 2,
+      "regelbruchAnteilProzent": 33.3
+    },
+    "KW50": {
+      "trades": 4,
+      "ergebnisSummeProzentpunkte": 0.72,
+      "gewinne": 2,
+      "verluste": 2,
+      "breakEven": 0,
+      "gewinnquoteProzent": 50,
+      "planBeantwortet": 4,
+      "planEingehalten": 3,
+      "regeltreueProzent": 75,
+      "regelbruchDokumentiert": 1,
+      "regelbruchAnteilProzent": 25
+    },
+    "KW51": {
+      "trades": 0,
+      "ergebnisSummeProzentpunkte": 0,
+      "gewinne": 0,
+      "verluste": 0,
+      "breakEven": 0,
+      "gewinnquoteProzent": null,
+      "planBeantwortet": 0,
+      "planEingehalten": 0,
+      "regeltreueProzent": null,
+      "regelbruchDokumentiert": 0,
+      "regelbruchAnteilProzent": null
+    }
+  },
+  "fehlercluster": {
+    "nennerTradesGesamt": 25,
+    "regelbruchDokumentiertGesamt": 6,
+    "hinweis": "Cluster nur aggregiert; Einzeltexte sind private Rohdaten und stehen nicht in dieser Ausgabe. Kategorisierung je Cluster ist in der App nicht als Feld bewiesen."
+  },
+  "synthetischesTestprotokoll": [
+    {
+      "test": "Import ohne Konflikte",
+      "soll": "2 Datensaetze, Summe 0,5",
+      "ist": "n=2, Summe=0.5",
+      "pass": true,
+      "beleg": "bun tests/journal-tests.ts, synthetische TESTDATEN, Soll-Modell, kein App-Beweis"
+    },
+    {
+      "test": "Importkonflikt gleiche ID gleiche Werte",
+      "soll": "Kein Duplikat",
+      "ist": "n=2",
+      "pass": true,
+      "beleg": "bun tests/journal-tests.ts, synthetische TESTDATEN, Soll-Modell, kein App-Beweis"
+    },
+    {
+      "test": "Importkonflikt gleiche ID abweichende Werte",
+      "soll": "Konflikt gemeldet, nicht ueberschrieben",
+      "ist": "conflicts=T1, T1=1",
+      "pass": true,
+      "beleg": "bun tests/journal-tests.ts, synthetische TESTDATEN, Soll-Modell, kein App-Beweis"
+    },
+    {
+      "test": "Korrektur",
+      "soll": "Historie alt->neu, Summe neu 1,5",
+      "ist": "history=-0.5->0.5, Summe=1.5",
+      "pass": true,
+      "beleg": "bun tests/journal-tests.ts, synthetische TESTDATEN, Soll-Modell, kein App-Beweis"
+    },
+    {
+      "test": "Backup und Restore",
+      "soll": "Restore ergibt identische Summe und Historie",
+      "ist": "Summe=1.5, n=2",
+      "pass": true,
+      "beleg": "bun tests/journal-tests.ts, synthetische TESTDATEN, Soll-Modell, kein App-Beweis"
+    },
+    {
+      "test": "Export",
+      "soll": "Alle aktiven IDs genau einmal",
+      "ist": "ids=T1,T2",
+      "pass": true,
+      "beleg": "bun tests/journal-tests.ts, synthetische TESTDATEN, Soll-Modell, kein App-Beweis"
+    },
+    {
+      "test": "Loeschung soft",
+      "soll": "Faellt aus Summe, Historie bleibt",
+      "ist": "Summe=0.5, history=soft-delete",
+      "pass": true,
+      "beleg": "bun tests/journal-tests.ts, synthetische TESTDATEN, Soll-Modell, kein App-Beweis"
+    },
+    {
+      "test": "Loeschung endgueltig",
+      "soll": "Datensatz entfernt (Backup-Frist in App offen)",
+      "ist": "vorhanden=false",
+      "pass": true,
+      "beleg": "bun tests/journal-tests.ts, synthetische TESTDATEN, Soll-Modell, kein App-Beweis"
+    }
+  ],
+  "appBeweis": "OFFEN: Protokoll ist Soll-Modell; App-Import/Backup/Restore/Export/Loeschung sind damit nicht bewiesen."
+}

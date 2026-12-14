@@ -1,0 +1,144 @@
+{
+  "stand": "2026-12-14",
+  "testdaten": "synthetisch, keine echten News",
+  "gesamt": 15,
+  "bestanden": 6,
+  "fehlgeschlagen": 9,
+  "cases": [
+    {
+      "id": "F01",
+      "name": "Duplikat",
+      "eingabe": "3x identische TESTDATEN-Meldung, positiv",
+      "soll": "1 wirksamer Eintrag, duplicatesRemoved=2, positive=1",
+      "ist": "duplicatesRemoved=2, positive=1, basedOn=1",
+      "pass": true,
+      "beleg": "bun tests/feed-intelligence-tests.ts, synthetische TESTDATEN, Engine intelligence.ts"
+    },
+    {
+      "id": "F02",
+      "name": "Widerspruch",
+      "eingabe": "2 TESTDATEN gleiches Thema, positiv und negativ",
+      "soll": "Widerspruch benannt, Zustand gemischt",
+      "ist": "contradictions=[\"Fed und Zinsen\"], state=gemischt",
+      "pass": true,
+      "beleg": "bun tests/feed-intelligence-tests.ts, synthetische TESTDATEN, Engine intelligence.ts"
+    },
+    {
+      "id": "F03",
+      "name": "Revision",
+      "eingabe": "1 TESTDATEN mit Revision im Text",
+      "soll": "revisions=1, alte Einschaetzung in Historie korrigiert (nicht nur Zaehler)",
+      "ist": "revisions=1, Historie-Feld vorhanden=false",
+      "pass": false,
+      "beleg": "bun tests/feed-intelligence-tests.ts, synthetische TESTDATEN, Engine intelligence.ts"
+    },
+    {
+      "id": "F04",
+      "name": "Verfallszeit",
+      "eingabe": "1 TESTDATEN, 8 Tage alt, positiv",
+      "soll": "expired=1, keine Zustandswirkung (positive=0)",
+      "ist": "expired=1, positive=0, state=neutral",
+      "pass": true,
+      "beleg": "bun tests/feed-intelligence-tests.ts, synthetische TESTDATEN, Engine intelligence.ts"
+    },
+    {
+      "id": "F05",
+      "name": "Fehlende Daten",
+      "eingabe": "1 TESTDATEN ohne Quelle, positiv",
+      "soll": "Keine Zustandswirkung ohne Pflichtfeld Quelle (positive=0, state neutral)",
+      "ist": "missingSource=1, positive=1, state=unterstützend",
+      "pass": false,
+      "beleg": "bun tests/feed-intelligence-tests.ts, synthetische TESTDATEN, Engine intelligence.ts"
+    },
+    {
+      "id": "F06",
+      "name": "Veraltete Daten",
+      "eingabe": "1 TESTDATEN mit ungueltigem Zeitstempel, positiv",
+      "soll": "Als nicht belegbar ausgeschlossen, positive=0",
+      "ist": "expired=0, relevant=1, positive=1, state=unterstützend",
+      "pass": false,
+      "beleg": "bun tests/feed-intelligence-tests.ts, synthetische TESTDATEN, Engine intelligence.ts"
+    },
+    {
+      "id": "F07",
+      "name": "Prognose gegen Ist",
+      "eingabe": "TESTDATEN CPI Ist 3,5/2,5 gegen Prognose 3,0 und ohne Prognose",
+      "soll": "Entgegengesetzte EUR-Wirkung; ohne Prognose keine Ueberraschungsaussage (computed=false)",
+      "ist": "ueber eurScore=-67, unter eurScore=67, ohne Prognose computed=false, eurEffect=offen",
+      "pass": true,
+      "beleg": "bun tests/feed-intelligence-tests.ts, synthetische TESTDATEN, Engine intelligence.ts"
+    },
+    {
+      "id": "F08",
+      "name": "Quellenhierarchie",
+      "eingabe": "Gleiches TESTDATEN-Ereignis, Blog negativ zuerst, Primaerquelle positiv",
+      "soll": "Primaerquelle bleibt wirksam (positive=1, negative=0), Widerspruch dokumentiert",
+      "ist": "positive=1, negative=0, duplicatesRemoved=1, contradictions=[]",
+      "pass": false,
+      "beleg": "bun tests/feed-intelligence-tests.ts, synthetische TESTDATEN, Engine intelligence.ts"
+    },
+    {
+      "id": "F09",
+      "name": "Clustering",
+      "eingabe": "3 aehnliche TESTDATEN zum Fed-Thema",
+      "soll": "Ein Themen-Cluster Fed mit count=3",
+      "ist": "topics=[{\"name\":\"Fed und Zinsen\",\"count\":3}], repetitions=0",
+      "pass": true,
+      "beleg": "bun tests/feed-intelligence-tests.ts, synthetische TESTDATEN, Engine intelligence.ts"
+    },
+    {
+      "id": "F10",
+      "name": "Relevanz",
+      "eingabe": "1 irrelevante TESTDATEN ohne Makro-Kette, positiv markiert",
+      "soll": "Keine Zustandswirkung (positive=0 je Markt)",
+      "ist": "eurPositive=1, goldPositive=1, relevant=1",
+      "pass": false,
+      "beleg": "bun tests/feed-intelligence-tests.ts, synthetische TESTDATEN, Engine intelligence.ts"
+    },
+    {
+      "id": "F11",
+      "name": "Ueberraschung",
+      "eingabe": "1 TESTDATEN mit Ueberraschungstext",
+      "soll": "surprises=1 und nur mit Prognosequelle zustandswirksam",
+      "ist": "surprises=1, Prognosequelle-Feld vorhanden=false",
+      "pass": false,
+      "beleg": "bun tests/feed-intelligence-tests.ts, synthetische TESTDATEN, Engine intelligence.ts"
+    },
+    {
+      "id": "F12",
+      "name": "Datenfrische",
+      "eingabe": "TESTDATEN 2h und 30h alt",
+      "soll": "last24h=1, freshestAt = juengster Zeitstempel",
+      "ist": "last24h=1, freshestAt=2026-12-14T10:00:00.000Z",
+      "pass": true,
+      "beleg": "bun tests/feed-intelligence-tests.ts, synthetische TESTDATEN, Engine intelligence.ts"
+    },
+    {
+      "id": "F13",
+      "name": "Bruchbedingung",
+      "eingabe": "1 positive TESTDATEN ohne Bruchbedingung",
+      "soll": "Ohne Bruchbedingung nicht zustandswirksam; Feld muss existieren",
+      "ist": "Bruchbedingungs-Feld vorhanden=false, state=unterstützend",
+      "pass": false,
+      "beleg": "bun tests/feed-intelligence-tests.ts, synthetische TESTDATEN, Engine intelligence.ts"
+    },
+    {
+      "id": "F14",
+      "name": "Historie",
+      "eingabe": "Zustand aus 1 TESTDATEN",
+      "soll": "Vorheriger Zustand, Zeitpunkt und Ausloeser in Historie",
+      "ist": "Historie-Feld vorhanden=false",
+      "pass": false,
+      "beleg": "bun tests/feed-intelligence-tests.ts, synthetische TESTDATEN, Engine intelligence.ts"
+    },
+    {
+      "id": "F15",
+      "name": "Stop-Fehler",
+      "eingabe": "Neutrale Basis plus unvollstaendige, unbelegbare positive TESTDATEN (keine Quelle, kein Datum)",
+      "soll": "Fundamentaler Zustand unveraendert gegenueber Basis",
+      "ist": "Basis state=neutral positive=0; mit Fehlmeldung state=unterstützend positive=1",
+      "pass": false,
+      "beleg": "bun tests/feed-intelligence-tests.ts, synthetische TESTDATEN, Engine intelligence.ts"
+    }
+  ]
+}

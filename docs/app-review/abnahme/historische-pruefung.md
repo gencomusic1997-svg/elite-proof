@@ -167,3 +167,41 @@ Zusätzliche Festlegungen:
 4. Hauptliste und Holdout versiegeln.
 5. Erst danach auswerten. Ergebnisse gehören in einen separaten Bericht,
    nicht in dieses Einfrier-Dokument.
+
+
+## Konkretisierung 14.12.2026: Auswahlregeln zuerst, keine Versiegelung
+
+Auswahlregeln, vor der konkreten Liste festgehalten: Zeitraum der zehn
+Ereignisse 01.01. bis 30.06.2026, je Kategorie die ersten Ereignisse in
+Kalenderreihenfolge, keine Auswahl nach Ausgang oder Marktreaktion. Holdout
+01.07. bis 30.09.2026, je Kategorie das erste Ereignis, nicht zur Anpassung
+der Methode. Geopolitik/Energie braucht eine vorab definierte Wirkungskette;
+diese Definition lag nicht vor, deshalb bleiben H10 und O05 ehrlich offen
+statt nachträglich ein passendes Ereignis zu wählen. Für kein Ereignis ist
+ein Prognose-Snapshot mit Quelle und Zeitpunkt verifiziert; deshalb ist die
+Liste nicht versiegelt und es findet keine Auswertung statt. Daten und
+Primärquellen unten sind am 14.12.2026 gegen die offiziellen Kalender
+geprüft; Ist-Werte werden hier bewusst nicht ausgewertet.
+
+| Slot | Datum | Ereignis | Primärquelle | Prognose-Snapshot | Status |
+|---|---|---|---|---|---|
+| H01 | 28.01.2026 | Fed-Entscheidung | Federal Reserve, FOMC-Kalender: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm | nicht verifiziert | nicht versiegelt |
+| H02 | 18.03.2026 | Fed-Entscheidung | Federal Reserve, FOMC-Kalender (wie H01) | nicht verifiziert | nicht versiegelt |
+| H03 | 29.04.2026 | Fed-Entscheidung | Federal Reserve, FOMC-Kalender (wie H01) | nicht verifiziert | nicht versiegelt |
+| H04 | 05.02.2026 | EZB-Entscheidung | EZB-Pressekonferenz 05.02.2026: https://www.ecb.europa.eu/press/press_conference/monetary-policy-statement/2026/html/ecb.is260205~50858cb986.en.html | nicht verifiziert | nicht versiegelt |
+| H05 | 19.03.2026 | EZB-Entscheidung | EZB-Pressemitteilung 19.03.2026: https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260319~3057739775.en.html | nicht verifiziert | nicht versiegelt |
+| H06 | 09.01.2026 | US-Arbeitsmarkt (Dez. 2025) | BLS Employment Situation, BLS-Kalender: https://www.bls.gov/cps/publications/release-calendar.htm | nicht verifiziert | nicht versiegelt |
+| H07 | 11.02.2026 | US-Arbeitsmarkt (Jan. 2026) | BLS Employment Situation, BLS-Kalender (wie H06) | nicht verifiziert | nicht versiegelt |
+| H08 | 13.01.2026 | US-Inflation CPI (Dez. 2025) | BLS CPI, Release-Kalender: https://www.bls.gov/schedule/news_release/cpi.htm | nicht verifiziert | nicht versiegelt |
+| H09 | 13.02.2026 | US-Inflation CPI (Jan. 2026) | BLS CPI News Release 13.02.2026: https://www.bls.gov/news.release/archives/cpi_02132026.htm | nicht verifiziert | nicht versiegelt |
+| H10 | offen | Geopolitik/Energie | Wirkungskette vor Auswahl zu definieren | nicht verifiziert | nicht versiegelt, offen |
+| O01 | 29.07.2026 | Holdout Fed | Federal Reserve, FOMC-Kalender (wie H01) | nicht verifiziert | nicht versiegelt, nicht zur Anpassung |
+| O02 | 23.07.2026 | Holdout EZB | EZB-Entscheidung 23.07.2026, Primärquelle EZB-Pressemitteilung noch zu verlinken | nicht verifiziert | nicht versiegelt, nicht zur Anpassung |
+| O03 | 02.07.2026 | Holdout US-Arbeitsmarkt (Juni 2026) | BLS Employment Situation, BLS-Kalender (wie H06) | nicht verifiziert | nicht versiegelt, nicht zur Anpassung |
+| O04 | 14.07.2026 | Holdout US-Inflation CPI (Juni 2026) | BLS CPI, Release-Kalender (wie H08) | nicht verifiziert | nicht versiegelt, nicht zur Anpassung |
+| O05 | offen | Holdout weitere Kategorie | Kategorie und Wirkungskette vor Auswahl zu definieren | nicht verifiziert | nicht versiegelt, offen |
+
+Nächster Schritt vor jeder Auswertung: Prognose-Snapshots mit benannter
+Konsensquelle und Zeitpunkt je Ereignis verifizieren oder ehrlich als nicht
+verfügbar markieren, H10/O05 nach vorab definierter Regel füllen, Liste mit
+Datum und verantwortlicher Person versiegeln. Vorher keine Ergebnisse.

@@ -75,8 +75,8 @@ Interne Fullstack-App mit Tabs Heute, Trend, Journal, Lernen und Rick. Kalender 
 
 ## Stand nach Team-Abnahme, 14.12.2026
 
-ChatGPT-Team-Abnahme vom 14.12.2026: Produkt 6,5/10, Designkonzept 8/10,
-Designumsetzung ohne echte Screenshots nicht bewertbar, Intelligence 5/10.
+ChatGPT-Team-Abnahme vom 14.12.2026: Produkt 5,5/10, Designkonzept 7,5/10,
+Designumsetzung ohne echte Screenshots nicht bewertbar, Intelligence 4,5/10.
 Kernsatz der Abnahme: Plausibel bedeutet nicht fertig, sichtbar bedeutet
 nicht funktionsfähig, beschrieben bedeutet nicht bewiesen. Nichts gilt als
 abgenommen, solange es nicht ausdrücklich durch den Gründer abgenommen ist.
@@ -121,7 +121,7 @@ abgenommen, solange es nicht ausdrücklich durch den Gründer abgenommen ist.
 
 ### Was die Korrekturliste ändert
 
-- Bewertungen ehrlich führen: Produkt 6,5/10, Intelligence 5/10 als
+- Bewertungen ehrlich führen: Produkt 5,5/10, Intelligence 4,5/10 als
   Ausgangspunkt statt höherer Selbsteinschätzung.
 - Designumsetzung erst nach echten Handy-Screenshots, 360px-Test und
   Abnahme durch den Gründer als fertig bezeichnen.
@@ -152,7 +152,7 @@ abgenommen, solange es nicht ausdrücklich durch den Gründer abgenommen ist.
 - Vor Verkauf: Domain, Impressum, Datenschutz, AGB, Nutzerkonten, echte
   Zahlung, Rechtsprüfung und Nachfrage-Beweis.
 
-### Nach der Korrekturliste umgesetzt und geprüft, 14.12.2026
+### Nach der Korrekturliste sichtbar, aber nicht bewiesen, 14.12.2026
 
 - Zustandswörter unterstützend, neutral, gemischt und belastend stehen sichtbar
   auf Heute, im Trend, in der Feed Intelligence und je Feed-Eintrag; kein
@@ -181,7 +181,31 @@ abgenommen, solange es nicht ausdrücklich durch den Gründer abgenommen ist.
   `docs/app-review/abnahme/`: Abnahme-Board, Feed-Intelligence-Pipeline,
   historische Prüfung mit Holdout, Rick-Readiness und
   Journal-Beweis-und-Sicherheit.
-- Audit 390 px hell und Dark Mode bestanden, keine Konsolenfehler, kein
-  Overflow. Handy-Abnahme durch den Gründer steht weiter aus; nichts ist
-  damit abgenommen.
+- Kein neuer Audit in der letzten Runde: Artifact-Build- und
+  Audit-Tools fehlten, 360 px wurde nicht geprüft, Konsolenfehler und
+  Overflow wurden nicht neu gemessen. Handy-Abnahme durch den Gründer
+  steht weiter aus; nichts ist damit abgenommen.
 
+
+
+### Neue ChatGPT-Prüfung 14.12.2026, ehrlicher Stand
+
+Produkt 5,5/10, Designkonzept 7,5/10, Designumsetzung nicht bewertbar,
+Intelligence 4,5/10. Von neun Korrekturpunkten ist keiner vollständig
+bewiesen, sechs nur dokumentiert, drei offen. Stop-Fehler reproduziert:
+Eine unbelegbare Meldung ohne Quelle und mit ungültigem Zeitstempel
+verändert in der echten Engine den Zustand von neutral zu unterstützend.
+Fünfzehn ausführbare Feed-Tests mit synthetischen TESTDATEN: 6 bestanden,
+9 fehlgeschlagen. Journal-Kennzahlen sind nachgerechnet und stimmen;
+App-Import, Backup, Restore, Export und Löschung sind nur als
+Soll-Protokoll getestet, nicht in der App bewiesen. Historische Prüfung:
+konkrete Kandidaten mit Datum und Primärquelle, kein Prognose-Snapshot
+verifiziert, nichts versiegelt, keine Auswertung. Screenshots 390x844 und
+1440x900 liegen vor; 360 px, 430x932 und 1280x800 waren nicht auslösbar.
+Sichtbare Mängel: abgeschnittener Termin- und Markttext auf Heute, großer
+Countdown, Marktname zusätzlich in der Zonen-Karte, Inhalte unter der
+Tab-Leiste. Rick bleibt Beobachtung mit null Trades, keine
+Order-Simulation ohne belastbare Preisdaten. Details im Prüfbericht
+`docs/app-review/abnahme/pruefbericht-2026-12-14-chatgpt-runde.md`.
+Weiter blockiert: Zielgruppen-Test, lizenzierte Preisdaten,
+Rechtsprüfung und Handy-Abnahme durch den Gründer.

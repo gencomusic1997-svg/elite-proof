@@ -273,3 +273,31 @@ Testfälle für die Pipeline, nicht als neue Einschätzungen.
 
 Erst wenn diese Tests mit Beleg ausgeführt sind, darf Feed Intelligence als
 getestet gelten. Abgenommen ist sie erst durch ausdrückliche Abnahme von Özcan.
+
+
+## Stop-Regel (14.12.2026, verbindlich)
+
+Fehlt ein Pflichtfeld oder ist eine Information unvollständig, falsch,
+veraltet oder nicht belegbar, darf sie den fundamentalen Zustand von EUR/USD
+oder XAU/USD nicht verändern. Sie wird als nicht zustandswirksam markiert,
+mit Grund in der Historie, und senkt höchstens die Datenlage-Konfidenz. Das
+gilt für fehlende oder unbekannte Quelle, fehlenden oder ungültigen
+Zeitstempel, abgelaufene Verfallszeit, fehlende Makro-Kette (Relevanz),
+fehlende Prognosequelle bei Überraschungsaussagen, fehlende Bruchbedingung
+und fehlende Historie. Widersprüche werden dokumentiert, nicht durch
+Duplikate oder schwächere Quellen entschieden.
+
+Umsetzungsstand ehrlich: Diese Regel ist hier dokumentiert, in der App aber
+noch nicht bewiesen. Ausführbare Tests (`tests/feed-intelligence-tests.ts`,
+synthetische TESTDATEN, keine echten News) wurden am 14.12.2026 gegen die
+echte Engine ausgeführt: 6 von 15 bestanden, 9 fehlgeschlagen. Bestanden:
+Duplikat, Widerspruch, Verfallszeit über sieben Tage, Prognose gegen Ist,
+Clustering als Themenzählung, Datenfrische. Fehlgeschlagen: Revision ohne
+Historie, fehlende Quelle wirkt trotzdem, ungültiger Zeitstempel wirkt
+trotzdem, Quellenhierarchie ohne Widerspruchsdokumentation, irrelevante
+Meldung wirkt trotzdem, Überraschung ohne Prognosequelle, fehlende
+Bruchbedingung, fehlende Historie und der Stop-Fehler-Negativtest F15
+(Zustand wechselt von neutral zu unterstützend durch eine unbelegbare
+Meldung). Ergebnisdatei: `ergebnisse/feed-test-ergebnis-2026-12-14.json`.
+Erst wenn alle 15 Fälle grün sind und der Fix über die Artifact-Tools gebaut
+und auditiert ist, darf Feed Intelligence als getestet gelten.
