@@ -72,3 +72,35 @@ Interne Fullstack-App mit Tabs Heute, Trend, Journal, Lernen und Rick. Kalender 
 2. Welche Intelligence-Logik ist wirklich differenzierend, und welche ist nur Spielerei?
 3. Was ist die richtige Reihenfolge: erst Beispielanalysen und Nachfrage, dann Pilot, dann App – oder umgekehrt?
 4. Welche Messgrößen beweisen, dass Nutzer die App wirklich brauchen?
+
+## Stand nach Team-Plan-Umsetzung, 14.12.2026
+
+Nach dem Teamgespräch Rick und ChatGPT (Produkt 7/10, Design 8/10, Intelligence
+5/10, Kernsatz: Research zuerst, Intelligence vor Inszenierung) wurde umgesetzt:
+
+- Produktvertrag eingefroren: nur EUR/USD und XAU/USD, Research zuerst, keine
+  Signale, Heute vor allen anderen Tabs, Messgrößen Verständnis, Datenqualität,
+  nachvollziehbare Aussagen, Prozessqualität und Vertrauen.
+- Heute als Referenzscreen gehärtet: Rom-System mit Achsen, freier Mitte,
+  kontrollierten Randzonen, sichtbaren Datenzuständen neu, veraltet,
+  widersprüchlich und fehlend.
+- Intelligence geschärft: EUR/USD getrennt über Fed, EZB und Zinsdifferenz, Gold
+  getrennt über Realrenditen, Dollar und Sicherheitsnachfrage. Zustände
+  unterstützend, neutral, gemischt und belastend statt Scheingenauigkeit, jede
+  Einschätzung mit Quelle, Zeitstempel, Gegentreiber, Datenfrische und
+  Bruchbedingung.
+- Feed Intelligence als Pipeline: Quellenhierarchie, Duplikate entfernen, Themen
+  bündeln, Relevanz, Überraschung gegen Prognose, Revisionen, Verfallszeit und
+  Widerspruchserkennung.
+- Historische Prüfung vorbereitet: Auswahlkriterien für zehn historische
+  Makroereignisse schriftlich eingefroren, bevor Ergebnisse angesehen werden,
+  Bewertungsraster für Richtung, Begründung, Bruchbedingung und Datenqualität.
+- Rick und Journal gehärtet: Nicht-Handeln als Leistung sichtbar, Kennzahlen nur
+  mit Stichprobe, Rückgang, Kosten, R und Prozessqualität; Journal trennt
+  Ergebnis von Entscheidungs- und Disziplinqualität und zeigt Fehlercluster.
+- Audio-Kern: Morning Brief als Kern, News-Update nur ereignisabhängig,
+  Tagesabschluss nur bei Mehrwert.
+
+Offen bleibt: belastbare Kursdaten für Ricks Order-Simulation, Auswertung der
+zehn historischen Ereignisse, Handy-Abnahme und die rechtlichen und
+geschäftlichen Punkte vor einem Verkauf.
