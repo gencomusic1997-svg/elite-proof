@@ -31,7 +31,7 @@ Beobachtungs-Tab: Rick tradet ein Demo-Konto mit 100.000 Startkapital nach einge
 
 ## Feed und Feed Intelligence
 
-Der Feed zeigt nur EUR/USD- und Gold-relevante fundamentale Meldungen in einfacher Sprache: neu, warum, Trend, Bruchbedingung, Termin, Quelle und Zeit, maximal 120 Wörter, keine Kurse oder Chart-Analyse. Feed Intelligence ist eine eigene Logik in der App: Sie überwacht den Feed, erkennt Muster und zeigt kompakt die künftige Auswirkung auf EUR/USD und XAU/USD nur als Pfeile mit kurzem Grund.
+Der Feed zeigt nur EUR/USD- und Gold-relevante fundamentale Meldungen in einfacher Sprache: neu, warum, Trend, Bruchbedingung, Termin, Quelle und Zeit, maximal 120 Wörter, keine Kurse oder Chart-Analyse. Feed Intelligence ist eine eigene Logik in der App: Sie überwacht den Feed, erkennt Muster und zeigt kompakt die künftige Auswirkung auf EUR/USD und XAU/USD als Zustandswort mit kurzem Grund und Beweis-Detail.
 
 ## Audio-Zyklus
 
@@ -50,7 +50,7 @@ Ein Setup: makroausgerichtete Trendfortsetzung nach Rücklauf, nur London und Ne
 
 ## Designsystem
 
-Dunkles, rauchiges Blur-Glas wie das Muse-Menü unter den Tabs: starke Hintergrund-Unschärfe, Bild scheint getönt durch, weiße Symbole, aktiver Bereich als dunklere Kapsel, keine hellen Ränder, kein Glanz, keine 3D-Effekte. Proportionen nach Rom-Referenz: kleine feine Elemente an den Rändern, viel freie Bildmitte, einheitliches Raster, gleiche Außenabstände, fluchtende Spalten, feine Typografie mit klarer Hierarchie, schlanke Kopfzeile und Tab-Leiste. Keine Smileys, Asset-Badges wie TradingView, Richtung nur als Pfeil ohne Wort.
+Dunkles, rauchiges Blur-Glas wie das Muse-Menü unter den Tabs: starke Hintergrund-Unschärfe, Bild scheint getönt durch, weiße Symbole, aktiver Bereich als dunklere Kapsel, keine hellen Ränder, kein Glanz, keine 3D-Effekte. Proportionen nach Rom-Referenz: kleine feine Elemente an den Rändern, viel freie Bildmitte, einheitliches Raster, gleiche Außenabstände, fluchtende Spalten, feine Typografie mit klarer Hierarchie, schlanke Kopfzeile und Tab-Leiste. Keine Smileys, Asset-Badges wie TradingView, Richtung als Pfeil plus Zustandswort unterstützend, neutral, gemischt oder belastend.
 
 ## Architektur und Datenflüsse
 
@@ -73,34 +73,115 @@ Interne Fullstack-App mit Tabs Heute, Trend, Journal, Lernen und Rick. Kalender 
 3. Was ist die richtige Reihenfolge: erst Beispielanalysen und Nachfrage, dann Pilot, dann App – oder umgekehrt?
 4. Welche Messgrößen beweisen, dass Nutzer die App wirklich brauchen?
 
-## Stand nach Team-Plan-Umsetzung, 14.12.2026
+## Stand nach Team-Abnahme, 14.12.2026
 
-Nach dem Teamgespräch Rick und ChatGPT (Produkt 7/10, Design 8/10, Intelligence
-5/10, Kernsatz: Research zuerst, Intelligence vor Inszenierung) wurde umgesetzt:
+ChatGPT-Team-Abnahme vom 14.12.2026: Produkt 6,5/10, Designkonzept 8/10,
+Designumsetzung ohne echte Screenshots nicht bewertbar, Intelligence 5/10.
+Kernsatz der Abnahme: Plausibel bedeutet nicht fertig, sichtbar bedeutet
+nicht funktionsfähig, beschrieben bedeutet nicht bewiesen. Nichts gilt als
+abgenommen, solange es nicht ausdrücklich durch den Gründer abgenommen ist.
 
-- Produktvertrag eingefroren: nur EUR/USD und XAU/USD, Research zuerst, keine
-  Signale, Heute vor allen anderen Tabs, Messgrößen Verständnis, Datenqualität,
-  nachvollziehbare Aussagen, Prozessqualität und Vertrauen.
-- Heute als Referenzscreen gehärtet: Rom-System mit Achsen, freier Mitte,
-  kontrollierten Randzonen, sichtbaren Datenzuständen neu, veraltet,
-  widersprüchlich und fehlend.
-- Intelligence geschärft: EUR/USD getrennt über Fed, EZB und Zinsdifferenz, Gold
-  getrennt über Realrenditen, Dollar und Sicherheitsnachfrage. Zustände
-  unterstützend, neutral, gemischt und belastend statt Scheingenauigkeit, jede
-  Einschätzung mit Quelle, Zeitstempel, Gegentreiber, Datenfrische und
-  Bruchbedingung.
-- Feed Intelligence als Pipeline: Quellenhierarchie, Duplikate entfernen, Themen
-  bündeln, Relevanz, Überraschung gegen Prognose, Revisionen, Verfallszeit und
-  Widerspruchserkennung.
-- Historische Prüfung vorbereitet: Auswahlkriterien für zehn historische
-  Makroereignisse schriftlich eingefroren, bevor Ergebnisse angesehen werden,
-  Bewertungsraster für Richtung, Begründung, Bruchbedingung und Datenqualität.
-- Rick und Journal gehärtet: Nicht-Handeln als Leistung sichtbar, Kennzahlen nur
-  mit Stichprobe, Rückgang, Kosten, R und Prozessqualität; Journal trennt
-  Ergebnis von Entscheidungs- und Disziplinqualität und zeigt Fehlercluster.
-- Audio-Kern: Morning Brief als Kern, News-Update nur ereignisabhängig,
-  Tagesabschluss nur bei Mehrwert.
+### Aktueller App-Stand
 
-Offen bleibt: belastbare Kursdaten für Ricks Order-Simulation, Auswertung der
-zehn historischen Ereignisse, Handy-Abnahme und die rechtlichen und
-geschäftlichen Punkte vor einem Verkauf.
+- **Heute:** Referenzscreen mit Hauptquartier, nächstem wichtigen Termin mit
+  Countdown, aktiver Session, EUR/USD- und XAU/USD-Karten mit Richtungspfeil
+  und Trenddauer, Zonen-Status und Audio-Memos. Handy-Abnahme steht aus,
+  360px-Breite wurde noch nicht direkt geprüft.
+- **Trend:** Bisheriger Aufbau mit aktiver Kette, Kräfte-Balken, Grund,
+  Bruchbedingung, Termin und Makro-Treibern. EUR/USD wird relativ über Fed,
+  EZB und Zinsdifferenz gelesen, Gold getrennt über Realrenditen, Dollar und
+  Sicherheitsnachfrage. Zustände: unterstützend, neutral, gemischt,
+  belastend. Die Darstellung ist vorhanden, die Gewichtung ist noch nicht
+  historisch bewiesen.
+- **Feed und Feed Intelligence:** Feed mit ca. 30 Einträgen, nur EUR/USD- und
+  Gold-relevante fundamentale Meldungen. Feed Intelligence ist sichtbar,
+  `feedIntel` enthält Muster-, Widerspruchs-, Duplikat- und
+  Revisions-Zähler. Pipeline-Regeln zu Quellenhierarchie, Deduplizierung,
+  Clustering, Relevanz, Überraschung gegen Prognose, Revisionen,
+  Verfallszeit und Widerspruchserkennung sind dokumentiert; die Tests je
+  Regel stehen noch aus.
+- **Journal:** Fortschritts-Dashboard aus 25 importierten Trades, ohne
+  Trade-Eingabe und ohne Kalender. Letzte 4 Wochen: 17 Trades, 82 %
+  Regeltreue, +7,3 %. KW48 100 %/+5,00 %, KW49 67 %/+1,58 %, KW50
+  75 %/+0,72 %, KW51 keine Trades. Aufteilung letzte 4 Wochen: EUR/USD
+  +6,16 % bei 90 % Regeltreue und 10 Trades, Gold +1,14 % bei 71 %
+  Regeltreue und 7 Trades. Kleine Stichprobe, jede Zahl mit Nenner und
+  Zeitraum. Keine Live-Synchronisation mit Notion, keine Rohdaten in dieser
+  Dokumentation.
+- **Lernen:** Zonen Anleitung und Trading Checkliste exakt unverändert und
+  geschützt. Lern-Ausbau und Zonen-Ausbau sind eingefroren.
+- **Rick-Demo:** 100.000 Demo, null Trades, Beobachtungsphase, Regelbuch 1.0
+  seit 14.12.2026, Ledger-Gleichung ok, No-Trade wegen News-Sperrzeit
+  Musalem dokumentiert, Prüfungen um 08:30, 14:30 und 22:20 Uhr
+  Europe/Berlin. Keine Orders, solange belastbare Kursdaten mit Spread und
+  Kosten fehlen und keine Freigabe durch den Gründer vorliegt.
+- **Audio:** Morning Brief vom 14.12.2026 in der App, Tagesabschluss über die
+  Abendfolge, News-Update-Automation offen, Podcast-Archiv offen und
+  eingefroren.
+
+### Was die Korrekturliste ändert
+
+- Bewertungen ehrlich führen: Produkt 6,5/10, Intelligence 5/10 als
+  Ausgangspunkt statt höherer Selbsteinschätzung.
+- Designumsetzung erst nach echten Handy-Screenshots, 360px-Test und
+  Abnahme durch den Gründer als fertig bezeichnen.
+- Intelligence durch Tests beweisen: Feed-Pipeline-Regeln einzeln testen,
+  Pflichtfelder je Einschätzung (Quelle, Veröffentlichungszeit, Begründung,
+  Gegentreiber, Konfidenz, Datenfrische, Bruchbedingung, Historie)
+  erzwingen, historische Prüfung mit zehn Ereignissen und separatem Holdout
+  durchführen. Ereignisse werden nach eingefrorenen Kriterien ausgewählt und
+  vor der Auswertung versiegelt; Ergebnisse werden nicht vorweggenommen.
+- Journal ehrlich rahmen: Nenner und Zeitraum immer anzeigen, Prozess- und
+  Ergebnisbewertung trennen, kleine Stichprobe benennen.
+- Rick blockiert lassen, bis Kursdaten, Kostenmodell, Readiness-Checkliste
+  und Gründer-Freigabe vorliegen. No-Trades bleiben sichtbare Leistung.
+- Eingefroren: Tagesabschluss-Audio als eigener Ausbau, Podcast-Archiv,
+  Lern-Ausbau, Zonen-Ausbau.
+
+### Offene Blocker
+
+- Handy-Abnahme und echte Screenshots; 360px nicht direkt geprüft.
+- Belastbare, lizenzierte Kursdaten mit Spread und Kosten für Rick-Orders und
+  Live-Zonen.
+- Historische Prüfung: Ereignisse und Primärquellen verifizieren und
+  versiegeln, Auswertung noch nicht begonnen, Holdout unberührt lassen.
+- Feed-Intelligence-Tests je Pipeline-Regel.
+- News-Update-Automation.
+- Keine Live-Notion-Synchronisation für das Journal.
+- Podcast-Archiv offen und eingefroren.
+- Vor Verkauf: Domain, Impressum, Datenschutz, AGB, Nutzerkonten, echte
+  Zahlung, Rechtsprüfung und Nachfrage-Beweis.
+
+### Nach der Korrekturliste umgesetzt und geprüft, 14.12.2026
+
+- Zustandswörter unterstützend, neutral, gemischt und belastend stehen sichtbar
+  auf Heute, im Trend, in der Feed Intelligence und je Feed-Eintrag; kein
+  Pfeil steht mehr allein. Probe: Heute gemischt je Markt, Feed Intelligence
+  EUR/USD belastend und Gold gemischt.
+- Feed-Detail und Feed-Intelligence-Detail zeigen Quelle,
+  Veröffentlichungszeit, Begründung, Gegentreiber, Datenlage-Konfidenz als
+  Wort ohne Prozent-Scheingenauigkeit, Datenfrische, Bruchbedingung, Historie
+  und Pipeline-Zähler aus echten Daten; fehlende Felder heißen ehrlich
+  „nicht hinterlegt“.
+- Datenstand neu und widersprüchlich ist sichtbar; veraltet und fehlend
+  werden aus Zeitstempeln und fehlenden Quellen abgeleitet, waren im Test
+  aber nicht als Live-Zustand auslösbar, weil Daten aktuell waren.
+- Journal zeigt Stichprobe 25 Trades, Zeitraum 07.10. bis 09.12.2026,
+  Nenner je Quote, Prozess- und Ergebnisbewertung getrennt und die
+  Stichprobengrenze.
+- Rick bleibt Beobachtung: 100.000 Demo, null Trades, No-Trade-Protokoll und
+  Readiness-Hinweis sichtbar; erste Demo-Ausführung erst nach belastbaren
+  Kursdaten und Freigabe durch den Gründer.
+- Echte Screenshots liegen lokal unter
+  `elite-proof-abnahme/screenshots/`: Heute, Trend, Journal, Lernen, Rick,
+  Rick-Regeln, Feed Intelligence, Feed-Detail, Kalender und Heute Dark je
+  390 × 844 sowie Heute Desktop 1440 × 900. Nicht auslösbar in der Probe:
+  430 × 932, 1280 × 800 und 360 px.
+- Abnahme-Dokumente liegen in diesem Repo unter
+  `docs/app-review/abnahme/`: Abnahme-Board, Feed-Intelligence-Pipeline,
+  historische Prüfung mit Holdout, Rick-Readiness und
+  Journal-Beweis-und-Sicherheit.
+- Audit 390 px hell und Dark Mode bestanden, keine Konsolenfehler, kein
+  Overflow. Handy-Abnahme durch den Gründer steht weiter aus; nichts ist
+  damit abgenommen.
+
