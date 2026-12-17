@@ -1182,6 +1182,22 @@ body{background:#050807;color:#EDF2EF}
   .mac{width:min(640px,88vw,calc((100svh - 480px)*1.45))}
 }
 @media(min-width:721px){.scroll-hint{left:40px;transform:none}}
+
+/* ===== Start geschlossen, keine Text-Überlagerung =====
+   Erster Anstrich schon geschlossen (flacher Deckel), bevor JS läuft.
+   Der Beweis-Hinweis steht im Textblock statt über der Tastatur,
+   der Scroll-Hinweis als eigene Pille unter dem Laptop. */
+.story-note{margin-top:14px;font-size:13px;line-height:1.55;color:#8B9B91;max-width:46ch}
+.scroll-hint{background:rgba(5,8,7,.72);border:1px solid rgba(237,242,239,.16);border-radius:999px;padding:8px 16px 6px;gap:5px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.scroll-hint i{height:16px}
+@media(max-width:720px){
+  .mac{transform:translateY(-62%) rotateX(-34deg) scale(.96)}
+  .scroll-hint{bottom:calc(46px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .story-note{font-size:12.5px;margin-top:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .mac{transform:none!important}
+}
 </style>
 </head>
 <body>
@@ -1220,6 +1236,7 @@ body{background:#050807;color:#EDF2EF}
         <p class="story-kicker">03 · Der Beweis</p>
         <p class="story-title">Nachweise statt <em>großer Worte.</em></p>
         <p class="story-sub"><strong>FTMO zweimal bestanden. Funded Trader bei The5ers.</strong></p>
+        <p class="story-note">Bestandene Evaluierungen – kein Gewinn- oder Auszahlungsversprechen.</p>
       </div>
       <div class="story-caption" data-caption="4" aria-hidden="true">
         <p class="story-kicker">04 · Telegram</p>
@@ -1381,7 +1398,6 @@ body{background:#050807;color:#EDF2EF}
       <span data-dot="4">Telegram<i></i></span>
       <span data-dot="5">Kostenlos<i></i></span>
     </div>
-    <p class="proof-note" id="proofNote">Bestandene Evaluierungen – kein Gewinn- oder Auszahlungsversprechen.</p>
     <div class="scroll-hint" id="scrollHint" aria-hidden="true"><span>Scrollen</span><i></i></div>
   </div>
 </section>
@@ -1459,7 +1475,6 @@ body{background:#050807;color:#EDF2EF}
   var screenEl=document.querySelector('.mac-screen');
   var glare=document.getElementById('macGlare');
   var hint=document.getElementById('scrollHint');
-  var proofNote=document.getElementById('proofNote');
   var miniStage=document.getElementById('miniStage');
   var macDim=document.getElementById('macDim');
   var captions=Array.prototype.slice.call(document.querySelectorAll('[data-caption]'));
@@ -1476,14 +1491,19 @@ body{background:#050807;color:#EDF2EF}
   function seg(p,a,b){return clamp((p-a)/(b-a));}
   function ease(v){v=clamp(v);return v*v*(3-2*v);}
   function mix(a,b,v){return a+(b-a)*v;}
+  /* Stationswechsel im Bildschirm ebenfalls nacheinander statt übereinander:
+     erst blendet die alte Station aus, dann die neue ein. */
+  function fadeOut(t){return 1-ease(seg(t,0,0.45));}
+  function fadeIn(t){return ease(seg(t,0.55,1));}
   function captionOpacity(p,start,end){
-    var fade=0.018;
+    /* Kein Crossfade: Ein Text ist komplett weg, bevor der nächste kommt. */
+    var fade=0.016;
     if(p<start-fade||p>end+fade){return 0;}
     if(p<start){return ease((p-(start-fade))/fade);}
     if(p>end){return 1-ease((p-end)/fade);}
     return 1;
   }
-  var ranges=[[0,0.16],[0.185,0.325],[0.35,0.485],[0.51,0.645],[0.67,0.805],[0.83,1]];
+  var ranges=[[0,0.155],[0.19,0.32],[0.355,0.48],[0.515,0.64],[0.675,0.8],[0.835,1]];
   var ticking=false;
   function render(){
     ticking=false;
@@ -1492,8 +1512,8 @@ body{background:#050807;color:#EDF2EF}
     var rect=story.getBoundingClientRect();
     var total=Math.max(1,story.offsetHeight-window.innerHeight);
     var p=clamp(-rect.top/total);
-    var openRaw=ease(seg(p,0.02,0.24));
-    var open=0.6+0.4*openRaw; /* Hero: MacBook steht schon offen, Bildschirm und Tastatur sichtbar */
+    var openRaw=ease(seg(p,0.025,0.25));
+    var open=openRaw; /* Start: MacBook ist richtig geschlossen, flacher Deckel. Erst beim Scrollen klappt er auf. */
     var journalZoom=ease(seg(p,0.18,0.32));
     var chartIn=ease(seg(p,0.335,0.395));
     var proofIn=ease(seg(p,0.495,0.555));
@@ -1507,7 +1527,8 @@ body{background:#050807;color:#EDF2EF}
     var lidAngle=mix(-90,10,open);
     var phoneP=miniIn*(1-ctaIn);
     var scale=mix(0.96,1.0,open)+journalZoom*0.04-phoneP*0.055+ctaIn*0.016;
-    var y=(window.innerWidth<720?mix(-Math.round(mac.offsetHeight*0.86),0,open):mix(6,0,openRaw))-journalZoom*6+phoneP*14+ctaIn*4;
+    var closedY=-Math.round(mac.offsetHeight*(window.innerWidth<720?0.62:0.68));
+    var y=mix(closedY,0,open)-journalZoom*6+phoneP*14+ctaIn*4;
     mac.style.setProperty('--mac-open',open.toFixed(3));
     mac.style.transform='translateY('+y.toFixed(1)+'px) rotateX('+camera.toFixed(2)+'deg) scale('+scale.toFixed(4)+')';
     lid.style.transform='translateY(-4px) rotateX('+lidAngle.toFixed(2)+'deg)';
@@ -1519,18 +1540,18 @@ body{background:#050807;color:#EDF2EF}
     if(back){back.style.visibility=showScreen?'hidden':'visible';}
     if(glare){glare.style.opacity=String(showScreen?Math.sin(open*Math.PI)*0.85:0);}
     if(scenes.journal){
-      scenes.journal.style.opacity=String(1-chartIn);
+      scenes.journal.style.opacity=String(fadeOut(chartIn));
       scenes.journal.style.transform='scale('+mix(1,1.018,journalZoom).toFixed(4)+') translateY('+mix(0,-3,journalZoom).toFixed(1)+'px)';
       scenes.journal.style.pointerEvents='none';
     }
     if(scenes.chart){
-      scenes.chart.style.opacity=String(chartIn*(1-proofIn));
+      scenes.chart.style.opacity=String(fadeIn(chartIn)*fadeOut(proofIn));
       scenes.chart.style.transform='scale('+mix(1.035,1,chartIn).toFixed(4)+') translateY('+mix(12,0,chartIn).toFixed(1)+'px)';
       scenes.chart.style.pointerEvents='none';
       scenes.chart.setAttribute('aria-hidden',chartIn>0.55&&proofIn<0.45?'false':'true');
     }
     if(scenes.proof){
-      scenes.proof.style.opacity=String(proofIn*(1-miniIn));
+      scenes.proof.style.opacity=String(fadeIn(proofIn)*fadeOut(miniIn));
       scenes.proof.style.transform='scale('+mix(1.035,1,proofIn).toFixed(4)+') translateY('+mix(12,0,proofIn).toFixed(1)+'px)';
       scenes.proof.style.pointerEvents='none';
       scenes.proof.setAttribute('aria-hidden',proofIn>0.55&&miniIn<0.45?'false':'true');
@@ -1539,13 +1560,12 @@ body{background:#050807;color:#EDF2EF}
        Laptop zurück und das Handy steht davor. */
     var chartVisible=chartIn*(1-proofIn);
     var proofVisible=proofIn*(1-miniIn);
-    if(proofNote){proofNote.style.opacity=String(proofVisible*proofVisible);}
     if(mbApp){
       var appName=ctaIn>0.5?'ELITE PROOF':(proofVisible>0.5?'Zertifikate':(chartVisible>0.5?'TradingView':(miniIn>0.5?'Telegram':'Notion')));
       if(mbApp.textContent!==appName){mbApp.textContent=appName;}
     }
     if(scenes.mini){
-      scenes.mini.style.opacity=String(miniIn*(1-ctaIn));
+      scenes.mini.style.opacity=String(fadeIn(miniIn)*fadeOut(ctaIn));
       scenes.mini.style.transform='scale('+mix(1.04,1,miniIn).toFixed(4)+')';
       scenes.mini.style.pointerEvents='none';
     }
@@ -1558,7 +1578,7 @@ body{background:#050807;color:#EDF2EF}
       if('inert' in miniStage){miniStage.inert=phoneP<=0.8;}
     }
     if(scenes.cta){
-      scenes.cta.style.opacity=String(ctaIn);
+      scenes.cta.style.opacity=String(fadeIn(ctaIn));
       scenes.cta.style.transform='scale('+mix(1.04,1,ctaIn).toFixed(4)+') translateY('+mix(16,0,ctaIn).toFixed(1)+'px)';
       scenes.cta.style.pointerEvents=ctaIn>0.72?'auto':'none';
       scenes.cta.setAttribute('aria-hidden',ctaIn>0.72?'false':'true');
@@ -1574,7 +1594,7 @@ body{background:#050807;color:#EDF2EF}
     });
     var active=p<0.172?0:(p<0.337?1:(p<0.497?2:(p<0.657?3:(p<0.817?4:5))));
     dots.forEach(function(d,i){d.classList.toggle('on',i===active);});
-    if(hint){hint.style.opacity=String(1-seg(p,0.01,0.09));}
+    if(hint){hint.style.opacity=String(1-seg(p,0.005,0.045));}
   }
   function requestRender(){
     if(!ticking){ticking=true;window.requestAnimationFrame(render);}
