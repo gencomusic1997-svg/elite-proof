@@ -3,6 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/* Start immer ganz oben mit geschlossenem Laptop: keine Scroll-
+   Wiederherstellung aus Cache, Verlauf oder Anker beim Laden. */
+(function(){
+  try{if('scrollRestoration' in history){history.scrollRestoration='manual';}}catch(e){}
+  try{
+    if(window.location.hash){
+      history.replaceState(null,'',window.location.pathname+window.location.search);
+    }
+  }catch(e){}
+  try{window.scrollTo({top:0,left:0,behavior:'instant'});}catch(e){window.scrollTo(0,0);}
+})();
+</script>
 <title>ELITE PROOF — Du kennst den Chart. Kennst du auch die Lage dahinter?</title>
 <meta name="description" content="Du kennst den Chart. Kennst du auch die Lage dahinter? Makro für EUR/USD und Gold, erklärt direkt in Telegram. Dashboard kostenlos über den Bot. Keine Signale. Keine Produkte auf Telegram.">
 <meta name="theme-color" content="#060A08">
@@ -1607,7 +1620,35 @@ body{background:#050807;color:#EDF2EF}
   tickClock();setInterval(tickClock,30000);
   window.addEventListener('scroll',requestRender,{passive:true});
   window.addEventListener('resize',requestRender);
-  render();
+  /* Beim Laden hart an den Anfang: Scrollposition 0, Laptop komplett
+     geschlossen. Greift auch, wenn der Browser die alte Position erst
+     nach dem ersten Bild wiederherstellt oder die Seite aus dem
+     Zwischenspeicher zurückkommt. Nur wer selbst schon gescrollt hat,
+     wird nicht zurückgerissen. */
+  var userMoved=false;
+  ['wheel','touchmove','keydown'].forEach(function(type){
+    window.addEventListener(type,function(){userMoved=true;},{passive:true,once:true});
+  });
+  function resetToStart(force){
+    if(userMoved&&!force){return;}
+    var html=document.documentElement;
+    var prev=html.style.scrollBehavior;
+    html.style.scrollBehavior='auto';
+    window.scrollTo(0,0);
+    html.scrollTop=0;
+    if(document.body){document.body.scrollTop=0;}
+    html.style.scrollBehavior=prev;
+    render();
+  }
+  resetToStart(true);
+  window.requestAnimationFrame(function(){
+    window.requestAnimationFrame(function(){resetToStart(false);});
+  });
+  window.addEventListener('load',function(){resetToStart(false);});
+  window.addEventListener('pageshow',function(event){
+    if(event.persisted){userMoved=false;resetToStart(true);}
+    else{resetToStart(false);}
+  });
 
 })();
 </script>
