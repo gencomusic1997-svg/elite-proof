@@ -67,10 +67,10 @@ header{position:fixed;inset:0 0 auto 0;height:var(--header-h);z-index:60;
 .head-btn[hidden]{display:none}
 
 /* ---------- Gepinnte Szene: Scroll ist die Zeitachse ---------- */
-.story{position:relative;height:920vh;height:920svh}
+.story{position:relative;height:620vh;height:620svh}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;
   display:flex;flex-direction:column;align-items:center;
-  padding:calc(var(--header-h) + 10px) 10px 18px;
+  padding:calc(var(--header-h) + 10px) 6px 18px;
   background:
     radial-gradient(ellipse 78% 44% at 50% 92%,rgba(14,122,85,.30),transparent 68%),
     radial-gradient(ellipse 60% 34% at 50% -6%,rgba(62,207,155,.07),transparent 70%),
@@ -92,11 +92,13 @@ header{position:fixed;inset:0 0 auto 0;height:var(--header-h);z-index:60;
 .hero-proof{margin-top:14px;font-size:14.5px;color:var(--ink3)}
 .hero-actions{margin-top:22px}
 .hero-micro{margin-top:13px;font-size:13.5px}
-.scroll-hint{position:absolute;left:50%;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-  transform:translateX(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:8px;
-  font-size:12.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);
+.scroll-hint{margin:20px auto 0;display:inline-flex;align-items:center;gap:9px;
+  padding:10px 18px;border-radius:99px;border:1px solid rgba(62,207,155,.55);
+  background:rgba(14,122,85,.16);color:#d9f5e8;
+  font-size:13px;font-weight:650;letter-spacing:.14em;text-transform:uppercase;
   pointer-events:none}
-.scroll-hint i{width:1px;height:34px;background:linear-gradient(180deg,var(--green2),transparent);display:block}
+.scroll-hint svg{width:14px;height:14px;fill:var(--green2);animation:hint-bob 1.8s ease-in-out infinite}
+@keyframes hint-bob{0%,100%{transform:translateY(-1px)}50%{transform:translateY(3px)}}
 
 /* ---------- Produktbühne ---------- */
 /* Bühne oben verankert: fester, kleiner Abstand Text zu Laptop statt
@@ -116,9 +118,9 @@ header{position:fixed;inset:0 0 auto 0;height:var(--header-h);z-index:60;
 /* Box ist auf den Laptop im Foto zugeschnitten (x 3,5-96,5 %, y 3-95,5 %):
    kein leerer Fotorand, der Laptop ist dadurch größer, Seiten bleiben frei.
    Größe setzt das JS: der ganze Laptop bleibt immer in der Szene. */
-.product{position:relative;width:min(940px,calc(100vw - 16px));aspect-ratio:1.508;
+.product{position:relative;z-index:1;width:min(980px,calc(100vw - 8px));aspect-ratio:1.508;
   transform-style:preserve-3d;-webkit-transform-style:preserve-3d;will-change:transform;transform-origin:50% 0;
-  transform:translate3d(0,-68%,0) rotateX(-16deg) scale(1)}
+  transform:translate3d(0,-70%,0) rotateX(-14deg)}
 .base-img{position:absolute;left:-3.76%;top:-3.24%;width:107.53%;height:108.11%;max-width:none;object-fit:cover;opacity:1;
   clip-path:inset(69.2% 0 0 0);
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);
@@ -169,74 +171,74 @@ header{position:fixed;inset:0 0 auto 0;height:var(--header-h);z-index:60;
    Kalender Dezember 2026 mit den Trades und Dock unten. Alle Karten
    passen komplett ins Fenster, nichts wird abgeschnitten. */
 .ui-notion{background:radial-gradient(110% 120% at 50% 0%,#141816 0%,#0a0c0b 62%,#060807 100%);
-  color:#f4f4f4;padding:1.5cqw 1.9cqw 1.9cqw;display:flex;overflow:hidden;line-height:1.28}
+  color:#f4f4f4;padding:1.1cqw 1.3cqw 1.3cqw;display:flex;overflow:hidden;line-height:1.28}
 .ui-notion-inner{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;
-  background:#212121;border:1px solid rgba(255,255,255,.24);border-radius:2.2cqw;
+  background:#242424;border:1px solid rgba(255,255,255,.24);border-radius:2.2cqw;
   box-shadow:0 2.2cqw 5cqw rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.09)}
 .nd-top{display:flex;align-items:center;justify-content:space-between;padding:.85cqw 2.2cqw .15cqw;
-  font-size:1.7cqw;color:#c2c2c2;font-weight:550}
+  font-size:1.95cqw;color:#cfcfcf;font-weight:550}
 .nd-top b{color:#d6d6d6;font-weight:600}
 .nd-crumb{display:flex;align-items:center;justify-content:space-between;padding:.25cqw 2.2cqw 0;
-  font-size:1.85cqw;color:#c2c2c2;white-space:nowrap}
+  font-size:2.1cqw;color:#cfcfcf;white-space:nowrap}
 .nd-crumb .r{letter-spacing:.18em}
-.nd-title{padding:.9cqw 2.2cqw 0}
-.ui-notion h3{font-size:3.45cqw;font-weight:700;letter-spacing:-.02em;line-height:1.05;color:#f2f2f2}
-.nd-sub{font-size:1.95cqw;color:#c2c2c2;margin-top:.3cqw}
-.nd-grid{flex:1;min-height:0;display:grid;grid-template-columns:27.5% 1fr;gap:1.6cqw;
-  padding:1.2cqw 2.2cqw 1.4cqw}
-.nd-left{display:flex;flex-direction:column;gap:1.05cqw;min-height:0;min-width:0}
-.nd-card{background:#2b2b2b;border:1px solid rgba(255,255,255,.13);border-radius:1.6cqw;
-  padding:.85cqw 1.5cqw;min-width:0}
+.nd-title{padding:.55cqw 2.2cqw 0}
+.ui-notion h3{font-size:4cqw;font-weight:700;letter-spacing:-.02em;line-height:1.05;color:#f2f2f2}
+.nd-sub{font-size:2.25cqw;color:#cfcfcf;margin-top:.25cqw}
+.nd-grid{flex:1;min-height:0;display:grid;grid-template-columns:27.5% 1fr;gap:1.3cqw;
+  padding:.85cqw 2.2cqw .8cqw}
+.nd-left{display:flex;flex-direction:column;gap:.7cqw;min-height:0;min-width:0}
+.nd-card{background:#303030;border:1px solid rgba(255,255,255,.13);border-radius:1.6cqw;
+  padding:.7cqw 1.3cqw;min-width:0}
 .nd-goal{display:flex;align-items:center;justify-content:center;gap:1.4cqw;padding:.8cqw 1cqw}
-.nd-goal b{font-size:2.8cqw;font-weight:700;color:#fff;line-height:1}
+.nd-goal b{font-size:3.2cqw;font-weight:700;color:#fff;line-height:1}
 .flag{flex:none;width:2.4cqw;height:1.8cqw;border-radius:.25cqw;opacity:.92;
   background:conic-gradient(#e8e8e8 25%,#151515 0 50%,#e8e8e8 0 75%,#151515 0);
   background-size:1.2cqw .9cqw}
 .nd-card-head{display:flex;align-items:center;justify-content:space-between;
-  font-size:1.9cqw;font-weight:600;color:#e6e6e6}
+  font-size:2.15cqw;font-weight:600;color:#ececec}
 .nd-card-head span{color:#8a8a8a;letter-spacing:.14em}
-.nd-donut{position:relative;width:6.3cqw;aspect-ratio:1;margin:.55cqw auto .45cqw;border-radius:50%;
+.nd-donut{position:relative;width:6.1cqw;aspect-ratio:1;margin:.35cqw auto .25cqw;border-radius:50%;
   background:conic-gradient(#2f80ed 0 80%,#c9c9c9 80% 100%)}
-.nd-donut::after{content:"";position:absolute;inset:17%;border-radius:50%;background:#2b2b2b}
+.nd-donut::after{content:"";position:absolute;inset:17%;border-radius:50%;background:#303030}
 .nd-donut div{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;
   align-items:center;justify-content:center;line-height:1.05}
-.nd-donut b{font-size:2.35cqw;font-weight:700;color:#fff}
-.nd-donut span{font-size:1.22cqw;color:#9b9b9b}
+.nd-donut b{font-size:2.65cqw;font-weight:700;color:#fff}
+.nd-donut span{font-size:1.4cqw;color:#9b9b9b}
 .nd-legend{list-style:none}
-.nd-legend li{display:flex;align-items:center;gap:.9cqw;font-size:1.82cqw;color:#e6e6e6;
-  padding:.16cqw 0;white-space:nowrap}
+.nd-legend li{display:flex;align-items:center;gap:.9cqw;font-size:2.05cqw;color:#ececec;
+  padding:.08cqw 0;white-space:nowrap}
 .nd-legend i{flex:none;width:1.4cqw;height:1.4cqw;border-radius:50%}
 .nd-legend .blue{background:#2f80ed}.nd-legend .gray{background:#c9c9c9}
 .nd-legend b{margin-left:auto;font-weight:600;color:#fff}
-.nd-stand{font-size:1.55cqw;color:#b5b5b5;margin-top:.22cqw}
-.nd-tools h4{font-size:2.05cqw;font-weight:650;color:#f2f2f2;padding-bottom:.5cqw;
+.nd-stand{font-size:1.8cqw;color:#c4c4c4;margin-top:.22cqw}
+.nd-tools h4{font-size:2.35cqw;font-weight:650;color:#f2f2f2;padding-bottom:.5cqw;
   border-bottom:1px solid rgba(255,255,255,.12)}
 .nd-tools ul{list-style:none;margin-top:.4cqw}
-.nd-tools li{display:flex;align-items:center;gap:1cqw;font-size:1.82cqw;color:#dedede;
-  padding:.17cqw 0;white-space:nowrap}
+.nd-tools li{display:flex;align-items:center;gap:1cqw;font-size:2.05cqw;color:#e8e8e8;
+  padding:.08cqw 0;white-space:nowrap}
 .nd-tools li i{flex:none;width:1.4cqw;height:1.4cqw;border-radius:.35cqw;
   border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08)}
 .nd-cal{display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden;
-  background:#272727;border:1px solid rgba(255,255,255,.15);border-radius:1.6cqw}
+  background:#2c2c2c;border:1px solid rgba(255,255,255,.15);border-radius:1.6cqw}
 .nd-tabs{display:flex;align-items:center;gap:2.4cqw;padding:1.05cqw 1.9cqw 0;
-  font-size:1.92cqw;color:#c2c2c2;white-space:nowrap;border-bottom:1px solid rgba(255,255,255,.10)}
+  font-size:2.2cqw;color:#cfcfcf;white-space:nowrap;border-bottom:1px solid rgba(255,255,255,.10)}
 .nd-tabs b{color:#f2f2f2;font-weight:600;padding-bottom:.72cqw;border-bottom:.32cqw solid #f2f2f2;margin-bottom:-1px}
 .nd-tabs span{padding-bottom:.72cqw}
 .nd-tabs .plus{font-size:2cqw}
 .nd-month{display:flex;align-items:center;justify-content:space-between;padding:.95cqw 1.9cqw .75cqw}
-.nd-month b{font-size:2.3cqw;font-weight:650;color:#f2f2f2}
-.nd-month span{font-size:1.82cqw;color:#c2c2c2;white-space:nowrap}
+.nd-month b{font-size:2.6cqw;font-weight:650;color:#f2f2f2}
+.nd-month span{font-size:2.1cqw;color:#cfcfcf;white-space:nowrap}
 .nd-days{flex:1;min-height:0;display:grid;grid-template-columns:repeat(5,1fr);
   grid-template-rows:1.34fr 1fr .66fr;border-top:1px solid rgba(255,255,255,.09)}
 .nd-day{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;padding:.6cqw .85cqw;
   border-right:1px solid rgba(255,255,255,.09);border-bottom:1px solid rgba(255,255,255,.09)}
 .nd-day:nth-child(5n){border-right:0}
 .nd-day:nth-child(n+11){border-bottom:0}
-.nd-day .dow{align-self:flex-start;line-height:1.15;font-size:1.75cqw;color:#c2c2c2;font-weight:550}
-.nd-day .date{position:absolute;top:.6cqw;right:.85cqw;font-size:1.75cqw;color:#c2c2c2}
+.nd-day .dow{align-self:flex-start;line-height:1.15;font-size:2cqw;color:#cfcfcf;font-weight:550}
+.nd-day .date{position:absolute;top:.6cqw;right:.85cqw;font-size:2cqw;color:#cfcfcf}
 .nd-day .trades{margin-top:.7cqw;width:100%}
-.nd-day .trades i{display:block;font-style:normal;font-size:1.72cqw;line-height:1.15;font-weight:550;color:#f2f2f2;
-  background:#3d3d3d;border-radius:.6cqw;padding:.1cqw .7cqw;margin-top:.26cqw;width:94%;white-space:nowrap}
+.nd-day .trades i{display:block;font-style:normal;font-size:1.98cqw;line-height:1.15;font-weight:550;color:#f2f2f2;
+  background:#454545;border-radius:.6cqw;padding:.1cqw .7cqw;margin-top:.26cqw;width:94%;white-space:nowrap}
 .nd-dock{position:absolute;left:50%;bottom:1.05cqw;transform:translateX(-50%);z-index:3;
   display:flex;align-items:center;gap:.85cqw;padding:.85cqw 1cqw;border-radius:2.1cqw;
   background:rgba(44,44,46,.66);border:1px solid rgba(255,255,255,.20);
@@ -280,7 +282,7 @@ header{position:fixed;inset:0 0 auto 0;height:var(--header-h);z-index:60;
    von oben links, schwarzer Glasrand, Glas-Reflex, tiefer Bodenschatten.
    Die Höhe folgt der Szene, damit das Handy so groß wie möglich steht
    und nie unten abgeschnitten wird. */
-.phone-wrap{position:absolute;inset:0;display:grid;place-items:start center;opacity:0;pointer-events:none;
+.phone-wrap{position:absolute;inset:0;z-index:3;display:grid;place-items:start center;opacity:0;visibility:hidden;pointer-events:none;
   transform-origin:50% 0;will-change:opacity,transform}
 /* Bodenschatten direkt unter dem Gerät */
 .phone-wrap::after{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);
@@ -290,7 +292,7 @@ header{position:fixed;inset:0 0 auto 0;height:var(--header-h);z-index:60;
 .phone-wrap::before{content:"";position:absolute;left:50%;top:4%;transform:translateX(-50%);
   width:min(460px,98vw);height:84%;border-radius:50%;pointer-events:none;
   background:radial-gradient(ellipse at center,rgba(62,207,155,.16) 0%,rgba(62,207,155,.05) 48%,transparent 72%)}
-.phone{position:relative;z-index:1;height:min(calc(100% - 12px),640px);aspect-ratio:393/852;
+.phone{position:relative;z-index:1;height:min(600px,118vw,calc(100svh - 280px));aspect-ratio:393/852;
   margin-top:2px;
   border-radius:44px;padding:2.5px;
   background:
@@ -622,6 +624,8 @@ footer{border-top:1px solid var(--line);padding:52px 22px calc(52px + max(env(sa
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2l6 6-6 6-1.4-1.4L9.2 8 4.6 3.4z"/></svg></a>
           <p class="micro hero-micro">Du öffnest den Bot. Du bekommst den Dashboard-Link. Du startest mit dem Morning Brief.</p>
         </div>
+        <p class="scroll-hint" id="scrollHint">Scrollen
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5l6 6 6-6 1.4 1.4L8 13.8.6 6.4z"/></svg></p>
       </div>
 
       <div class="caption" data-cap="notion">
@@ -806,7 +810,6 @@ footer{border-top:1px solid var(--line);padding:52px 22px calc(52px + max(env(sa
       </div>
     </div>
 
-    <p class="scroll-hint" id="scrollHint">Scrollen<i></i></p>
   </div>
 </section>
 
@@ -1066,11 +1069,11 @@ footer{border-top:1px solid var(--line);padding:52px 22px calc(52px + max(env(sa
   var floorGlow=document.getElementById('floorGlow');
   var contactShadow=document.getElementById('contactShadow');
   var phoneWrap=document.getElementById('phoneWrap');
+  var phoneEl=phoneWrap.querySelector('.phone');
   var certLabel=document.getElementById('certLabel');
   var CERT_LABELS=['FTMO · Challenge bestanden · 2025','FTMO · Challenge bestanden · 2026','The5ers · Funded Trader'];
   var hinge=document.getElementById('hinge');
   var baseImg=document.getElementById('baseImg');
-  var hint=document.getElementById('scrollHint');
   var headBtn=document.getElementById('headBtn');
   var caps={},layers={},certs=[],dots=[];
   document.querySelectorAll('[data-cap]').forEach(function(el){caps[el.dataset.cap]=el;});
@@ -1085,22 +1088,23 @@ footer{border-top:1px solid var(--line);padding:52px 22px calc(52px + max(env(sa
 
   /* Zeitachse strikt nacheinander, mit Lücke zwischen Aus und Ein:
      Hero-Text raus, Laptop auf, Notion komplett, Gold-Chart ohne Button,
-     FTMO- und The5ers-Nachweise im Laptop-Bildschirm, Laptop ganz raus,
-     Handy mit Telegram-Kanal und Mini App rein. Nie Geister. */
+     FTMO- und The5ers-Nachweise im Laptop-Bildschirm, dann Finale:
+     Laptop bleibt, rückt nach links, Handy kommt halb vor ihn.
+     Das Handy erscheint nur im Finale. Nie Geister. */
   var CAP={
-    hero:    {out:[0.038,0.050]},
-    notion:  {inn:[0.222,0.236], out:[0.330,0.342]},
-    gold:    {inn:[0.366,0.380], out:[0.482,0.494]},
-    proof:   {inn:[0.530,0.544], out:[0.820,0.832]},
-    telegram:{inn:[0.866,0.880]}
+    hero:    {out:[0.030,0.045]},
+    notion:  {inn:[0.170,0.185], out:[0.300,0.315]},
+    gold:    {inn:[0.318,0.332], out:[0.455,0.470]},
+    proof:   {inn:[0.478,0.492], out:[0.800,0.815]},
+    telegram:{inn:[0.840,0.855]}
   };
   /* Texthöhe morpht in der Lücke zwischen den Botschaften auf die Höhe der
      nächsten Botschaft. So sitzt der Laptop immer direkt unter dem Text. */
   var COPY_MORPH=[
-    {from:'hero',to:'notion',w:[0.070,0.210]},
-    {from:'notion',to:'gold',w:[0.346,0.366]},
-    {from:'gold',to:'proof',w:[0.498,0.530]},
-    {from:'proof',to:'telegram',w:[0.836,0.866]}
+    {from:'hero',to:'notion',w:[0.050,0.165]},
+    {from:'notion',to:'gold',w:[0.310,0.320]},
+    {from:'gold',to:'proof',w:[0.468,0.480]},
+    {from:'proof',to:'telegram',w:[0.818,0.840]}
   ];
 
   /* Opacity hart auf 0 oder 1 schnappen und bei 0 visibility:hidden:
@@ -1131,7 +1135,7 @@ footer{border-top:1px solid var(--line);padding:52px 22px calc(52px + max(env(sa
 
   var startVisible=false,current=0;
   function updateHead(){
-    var show=current>0.14&&!startVisible;
+    var show=current>0.09&&!startVisible;
     if(headBtn.hidden===show)headBtn.hidden=!show;
   }
   if('IntersectionObserver' in window){
@@ -1144,7 +1148,7 @@ footer{border-top:1px solid var(--line);padding:52px 22px calc(52px + max(env(sa
   /* Maße nur bei Laden und Breiten-Resize lesen, nie im Frame.
      Höhen-Resize der iOS-Toolbar wird ignoriert, sonst springt der
      Fortschritt beim Scrollen vor und zurück. */
-  var storyTop=0,total=1,stageH=700,stagePadTop=66,sceneW=360,productW=360,productH=240,capH={};
+  var storyTop=0,total=1,stageH=700,stagePadTop=66,sceneW=360,productW=360,productH=240,phoneW=220,phoneH=460,capH={};
   function captionHeight(el){
     var last=el.lastElementChild;
     if(!last)return 200;
@@ -1159,6 +1163,8 @@ footer{border-top:1px solid var(--line);padding:52px 22px calc(52px + max(env(sa
     sceneW=scene.clientWidth||360;
     productW=product.offsetWidth||360;
     productH=product.offsetHeight||240;
+    phoneW=phoneEl.offsetWidth||220;
+    phoneH=phoneEl.offsetHeight||460;
     for(var name in caps)capH[name]=captionHeight(caps[name]);
   }
   function scrollProgress(){
@@ -1180,27 +1186,27 @@ footer{border-top:1px solid var(--line);padding:52px 22px calc(52px + max(env(sa
 
     var copyH=copyHeight(p);
     if(Math.abs((copyEl._h||0)-copyH)>0.5){copyEl._h=copyH;copyEl.style.height=copyH.toFixed(1)+'px';}
-
-    /* Laptop so groß wie die Szene erlaubt, oben verankert. */
     var sceneH=Math.max(180,stageH-stagePadTop-copyH-14-18);
-    var fitScale=Math.min(sceneW*1.02/productW,sceneH/productH);
 
-    /* Deckel öffnet um das Scharnier: geschlossen schwarze Rückseite mit
-       kleinem EP-Logo, offen Bildschirm. */
-    var open=ease(seg(p,0.042,0.205));
-    /* Geschlossen darf der Laptop größer sein, er ist flach; beim Öffnen
-       zieht er auf die Größe zurück, in der er offen komplett in die Szene passt. */
-    var scale=Math.min(sceneW*1.02/productW,fitScale*lerp(1.25,1,open));
+    /* Feste Geometrie: eine einzige Laptop-Größe für Öffnen und alle
+       Bildschirm-Phasen. Kein Kippen, kein Wachsen, keine Basis-Verformung.
+       Nur der Deckel dreht sich um das Scharnier. Die Größe richtet sich
+       nach der höchsten Botschaft der offenen Phasen, damit sie nie springt. */
+    var openCopyMax=Math.max(capH.notion||200,capH.gold||200,capH.proof||200,capH.telegram||200);
+    var scaleBase=Math.min(1.08,(sceneW-4)/productW,
+      Math.max(180,stageH-stagePadTop-openCopyMax-46)/productH);
+
+    var open=ease(seg(p,0.040,0.160));
     var lidAngle=lerp(-108,0,open);
-    var tilt=lerp(-16,0,open);
+    /* Kamera steht beim geschlossenen Laptop leicht darüber und wird
+       beim Öffnen gerade. Die Laptop-Geometrie selbst bleibt fest. */
+    var tilt=lerp(-14,0,open);
     lid.style.transform='rotateX('+lidAngle.toFixed(2)+'deg)';
 
-    /* Oberkante des Deckels bleibt während des Öffnens knapp unter dem Text:
-       geschlossen ist die Box so weit hochgesetzt, dass der flach liegende
-       Deckel oben beginnt statt in der Szenenmitte zu schweben. */
-    var totalAngle=(lidAngle+tilt)*Math.PI/180;
-    var above=LIDH*Math.max(0,Math.cos(totalAngle));
-    var tyFrac=Math.max(lerp(-0.68,0,open),above-HINGE+0.02);
+    /* Oberkante des Deckels bleibt beim Öffnen knapp unter dem Text:
+       Der ganze Laptop wird nur verschoben, seine Geometrie bleibt fest. */
+    var above=LIDH*Math.max(0,Math.cos((lidAngle+tilt)*Math.PI/180));
+    var tyFrac=above-HINGE+0.02;
 
     /* Deckelseiten hart umschalten, sobald der Deckel die Kantenstellung
        passiert. Nicht auf backface-visibility verlassen: Safari malt sonst
@@ -1214,47 +1220,69 @@ footer{border-top:1px solid var(--line);padding:52px 22px calc(52px + max(env(sa
       lidBack.style.display=frontVisible?'none':'';
     }
 
-    /* Laptop bleibt für die Nachweise offen und geht erst danach komplett
-       raus. Das Handy kommt erst, wenn der Laptop weg ist. */
-    var laptopOut=ease(seg(p,0.826,0.850));
-    setOpacity(product,1-laptopOut);
+    /* Finale: Laptop bleibt offen, rückt kleiner nach links, das Handy
+       kommt halb vor ihn. Unterkanten von Laptop und Handy bündig. */
+    var finale=ease(seg(p,0.815,0.880));
+    var finaleFactor=Math.min(0.94,Math.max(0.78,0.78+(sceneW-390)/1030*0.16));
+    var scaleFinale=scaleBase*finaleFactor;
+    /* Kamera-Nahaufnahme aufs Dashboard, damit es auf dem Handy lesbar
+       ist, danach zurück auf die feste Laptop-Größe. */
+    var zoomT=ease(seg(p,0.155,0.195))-ease(seg(p,0.295,0.330));
+    var zoomMax=sceneW<720?0.24:(sceneW<1100?0.12:0);
+    var scale=lerp(scaleBase,scaleFinale,finale)*(1+zoomMax*zoomT);
+    var laptopFinaleX=-Math.min(96,Math.max(42,sceneW*0.07));
+    var laptopX=lerp(0,laptopFinaleX,finale);
+    var bottomReserve=sceneW<720?104:24;
+    var phoneTop=Math.max(0,(sceneH-phoneH-bottomReserve)/2);
+    var laptopTopFinale=phoneTop+phoneH-productH*scaleFinale;
+    var laptopY=tyFrac*productH*scale+lerp(0,laptopTopFinale,finale);
+    setOpacity(product,1);
     product.style.transform=
-      'translate3d(0,'+(tyFrac*productH*scale+laptopOut*46).toFixed(1)+'px,0) rotateX('+tilt.toFixed(2)+'deg) scale('+(scale*(1-laptopOut*0.05)).toFixed(4)+')';
+      'translate3d('+laptopX.toFixed(1)+'px,'+laptopY.toFixed(1)+'px,0) rotateX('+tilt.toFixed(2)+'deg) scale('+scale.toFixed(4)+')';
 
     setOpacity(hinge,ease(seg(open,0.5,0.78)));
-    /* Geschlossen liegt der Deckel auf der Basis: Basis eingezogen, damit
-       keine Deck-Flügel neben dem Deckel stehen. Offen exakt Original. */
-    baseImg.style.transform='translateY('+lerp(4,0,open).toFixed(2)+'%) scaleX('+lerp(0.82,1,open).toFixed(4)+')';
+    /* Geschlossen liegt der Deckel auf der Basis: Basis erst einblenden,
+       wenn der Deckel aufgeht, damit keine Deck-Flügel herausgucken.
+       Die Basis selbst wird nie verformt. */
     setOpacity(baseImg,ease(seg(open,0.30,0.55)));
-    setOpacity(screenOff,1-ease(seg(p,0.170,0.215)));
+    setOpacity(screenOff,1-ease(seg(p,0.125,0.165)));
     glare.style.transform='translate3d('+lerp(-46,46,open).toFixed(1)+'%,0,0)';
 
-    /* Schatten und Glow direkt unter dem Laptop, nicht am Bühnenboden. */
-    var lidBottom=HINGE+tyFrac+LIDH*Math.max(0,-Math.cos(totalAngle));
-    var visualBottom=Math.max(0.973+tyFrac,lidBottom)*productH*scale;
-    contactShadow.style.transform='translate(-50%,'+(visualBottom-16).toFixed(1)+'px)';
-    floorGlow.style.transform='translate(-50%,'+(visualBottom-96).toFixed(1)+'px)';
-    setOpacity(contactShadow,0.85*(1-laptopOut));
-    setOpacity(floorGlow,lerp(0.62,1,open)*(1-laptopOut*0.55));
+    /* Schatten und Glow direkt unter dem Laptop, im Finale mit ihm links. */
+    var lidBottom=HINGE+tyFrac+LIDH*Math.max(0,-Math.cos((lidAngle+tilt)*Math.PI/180));
+    var visualBottom=Math.max(0.973+tyFrac,lidBottom)*productH*scale+lerp(0,laptopTopFinale,finale);
+    contactShadow.style.transform='translate(calc(-50% + '+laptopX.toFixed(1)+'px),'+(visualBottom-16).toFixed(1)+'px)';
+    floorGlow.style.transform='translate(calc(-50% + '+(laptopX*0.55).toFixed(1)+'px),'+(visualBottom-96).toFixed(1)+'px)';
+    setOpacity(contactShadow,0.85);
+    setOpacity(floorGlow,lerp(0.62,1,open));
 
-    /* Bildschirm-Inhalte strikt nacheinander mit Lücke. */
-    layer(p,layers.notion,null,[0.334,0.346]);
-    layer(p,layers.gold,[0.366,0.380],[0.486,0.498]);
-    layer(p,layers.proof,[0.530,0.544],null);
+    /* Bildschirm-Inhalte strikt nacheinander mit Lücke. Im Finale kehrt
+       das Dashboard zurück, erst wenn die Nachweise ganz weg sind. */
+    var notionO=p<0.82?(1-ease(seg(p,0.306,0.316))):ease(seg(p,0.832,0.846));
+    setOpacity(layers.notion,notionO);
+    layers.notion.style.transform='translate3d(0,0,0)';
+    layer(p,layers.gold,[0.320,0.334],[0.460,0.472]);
+    layer(p,layers.proof,[0.478,0.492],[0.815,0.827]);
 
     /* Nachweise im Laptop-Bildschirm, eins nach dem anderen, mit Lücke. */
-    layer(p,certs[0],null,[0.632,0.642]);
-    layer(p,certs[1],[0.656,0.666],[0.722,0.732]);
-    layer(p,certs[2],[0.746,0.756],null);
-    var active=p<0.649?0:(p<0.739?1:2);
+    layer(p,certs[0],null,[0.598,0.608]);
+    layer(p,certs[1],[0.620,0.630],[0.692,0.702]);
+    layer(p,certs[2],[0.714,0.724],null);
+    var active=p<0.614?0:(p<0.708?1:2);
     if(certLabel._a!==active){certLabel._a=active;certLabel.textContent=CERT_LABELS[active];}
     dots.forEach(function(d,i){d.classList.toggle('on',i===active);});
 
-    var ph=ease(seg(p,0.872,0.892));
-    setOpacity(phoneWrap,ph);
-    phoneWrap.style.transform='translate3d(0,'+lerp(44,0,ph).toFixed(1)+'px,0) scale('+lerp(0.98,1,ph).toFixed(4)+')';
+    /* Handy nur im Finale: kommt von rechts und steht halb vor dem Laptop,
+       nie allein, nie früher. Vorher hart unsichtbar. */
+    var ph=ease(seg(p,0.855,0.905));
+    var phO=ease(seg(p,0.855,0.878));
+    var phoneFinaleX=Math.min(
+      laptopFinaleX+productW*scaleFinale/2-phoneW*0.05,
+      sceneW/2-phoneW/2-8);
+    setOpacity(phoneWrap,phO);
+    phoneWrap.style.transform='translate3d('+lerp(phoneFinaleX+72,phoneFinaleX,ph).toFixed(1)+'px,'+
+      (phoneTop+lerp(36,0,ph)).toFixed(1)+'px,0) scale('+lerp(0.985,1,ph).toFixed(4)+')';
 
-    setOpacity(hint,p>0.015?0:1);
     updateHead();
   }
 
