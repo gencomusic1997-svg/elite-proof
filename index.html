@@ -98,8 +98,8 @@ header{position:fixed;inset:0 0 auto 0;height:var(--header-h);z-index:60;
 
 /* ---------- Produktbühne ---------- */
 .scene{position:relative;flex:1;width:100%;min-height:0;display:grid;place-items:center;z-index:2;
-  perspective:1600px;perspective-origin:50% 42%;
-  -webkit-perspective:1600px;-webkit-perspective-origin:50% 42%}
+  perspective:min(1672px,190vw);perspective-origin:50% 42%;
+  -webkit-perspective:min(1672px,190vw);-webkit-perspective-origin:50% 42%}
 .floor-glow{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);
   width:min(900px,90vw);height:230px;border-radius:50%;pointer-events:none;opacity:.75;
   background:radial-gradient(ellipse at center,rgba(62,207,155,.20),rgba(62,207,155,.06) 46%,transparent 70%)}
@@ -113,8 +113,8 @@ header{position:fixed;inset:0 0 auto 0;height:var(--header-h);z-index:60;
 .product{position:relative;width:min(880px,calc(100vw - 28px));aspect-ratio:3/2;
   transform-style:preserve-3d;-webkit-transform-style:preserve-3d;will-change:transform;
   transform:translate3d(0,-38%,0) rotateX(-16deg) scale(1)}
-.base-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92;
-  clip-path:inset(69.2% 0 0 0)}
+.base-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;
+  clip-path:inset(69.2% 0 0 0);transform-origin:50% 82%}
 .hinge{position:absolute;left:16.3%;top:69.55%;width:67.4%;height:1.05%;border-radius:99px;
   background:linear-gradient(180deg,#3a403d,#101312 55%,#262b28);
   box-shadow:0 1px 2px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.16)}
@@ -136,10 +136,13 @@ header{position:fixed;inset:0 0 auto 0;height:var(--header-h);z-index:60;
    Die Vorderkante des Deckels ist im lokalen Koordinatensystem oben (zeigt zum Betrachter). */
 .lid-back{transform:rotateY(180deg) translateZ(1px);display:grid;place-items:center;
   background:
-    linear-gradient(158deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,.02) 34%,transparent 58%),
-    radial-gradient(130% 105% at 50% 30%,#1d2220 0%,#121614 44%,#0a0d0c 78%,#070908 100%);
-  border:1px solid rgba(255,255,255,.14)}
-.lid-back img{position:relative;z-index:3;width:12.5%;height:auto;transform:rotate(180deg);opacity:.96;
+    linear-gradient(180deg,#454d48 0,#232826 1.6%,#141817 3.2%,transparent 5.5%),
+    linear-gradient(90deg,rgba(255,255,255,.10),transparent 4%,transparent 96%,rgba(255,255,255,.10)),
+    linear-gradient(158deg,rgba(255,255,255,.08) 0%,rgba(255,255,255,.02) 34%,transparent 58%),
+    radial-gradient(130% 105% at 50% 30%,#1e2421 0%,#121614 44%,#0a0d0c 78%,#070908 100%);
+  border:1px solid rgba(255,255,255,.20);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.55),inset 0 -18px 28px rgba(0,0,0,.45)}
+.lid-back img{position:relative;z-index:3;width:11%;height:auto;transform:rotate(180deg);opacity:.96;
   filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
 /* Display exakt im Produktbild (16.82% / 7.03% / 66.36% / 61.17%), relativ zum Deckel */
 .display{position:absolute;left:.77%;top:.99%;width:98.46%;height:95.89%;
@@ -151,29 +154,27 @@ header{position:fixed;inset:0 0 auto 0;height:var(--header-h);z-index:60;
 .glare{position:absolute;inset:-10% -30%;z-index:8;pointer-events:none;opacity:.3;will-change:transform;
   background:linear-gradient(112deg,transparent 40%,rgba(255,255,255,.085) 50%,transparent 61%)}
 
-/* Bildschirm 1: Notion-Dashboard, groß und lesbar */
-.ui-notion{background:#101211;color:#eceeed;padding:3.4cqw 4cqw;display:flex;flex-direction:column}
-.ui-top{display:flex;align-items:center;justify-content:space-between;color:#9aa39d;font-size:2.5cqw;font-weight:500}
+/* Bildschirm 1: Notion-Dashboard wie im Original: Kopf, 25 Trades,
+   Dezember-Kalender und unten die drei Bereiche als Pills.
+   Alles komplett im Display, nichts läuft unten oder an den Rändern raus. */
+.ui-notion{background:#101211;color:#eceeed;padding:3.2cqw 3.8cqw 3.4cqw;display:flex;flex-direction:column;overflow:hidden}
+.ui-top{display:flex;align-items:center;justify-content:space-between;color:#9aa39d;font-size:2.7cqw;font-weight:500}
 .ui-top b{color:#eceeed;font-weight:600}
-.ui-notion h3{font-size:6.4cqw;font-weight:700;letter-spacing:-.02em;margin-top:2.6cqw;line-height:1.05}
-.ui-notion .ui-sub{font-size:2.9cqw;color:#9aa39d;margin-top:.8cqw}
-.ui-grid{display:grid;grid-template-columns:1fr 1.55fr;gap:2.6cqw;margin-top:3.4cqw;flex:1;min-height:0}
-.ui-card{background:#1a1c1b;border:1px solid rgba(255,255,255,.08);border-radius:2.4cqw;padding:3cqw}
-.ui-card .n{font-size:8.6cqw;font-weight:700;line-height:1;color:#fff}
-.ui-card .n small{font-size:3.2cqw;font-weight:600;color:#9aa39d}
-.ui-card p{font-size:2.9cqw;color:#c6ccc8;margin-top:1.6cqw;line-height:1.45}
-.ui-card p b{color:#fff}
-.ui-tools{list-style:none;margin-top:2.4cqw;border-top:1px solid rgba(255,255,255,.09)}
-.ui-tools li{font-size:3cqw;font-weight:550;color:#eceeed;padding:1.7cqw 0;border-bottom:1px solid rgba(255,255,255,.09)}
-.ui-cal-head{display:flex;justify-content:space-between;align-items:baseline}
-.ui-cal-head b{font-size:3.6cqw;color:#fff}
-.ui-cal-head span{font-size:2.6cqw;color:#9aa39d}
-.ui-days{display:grid;grid-template-columns:repeat(5,1fr);gap:1.6cqw;margin-top:2.6cqw}
-.ui-day{background:#222524;border-radius:1.8cqw;padding:1.8cqw;min-height:11.5cqw}
-.ui-day span{display:block;font-size:2.4cqw;color:#9aa39d;font-weight:600}
-.ui-day i{display:block;font-style:normal;font-size:2.7cqw;font-weight:650;color:#fff;margin-top:1.2cqw;
-  background:rgba(62,207,155,.16);border-radius:99px;padding:.5cqw 1.4cqw;text-align:center}
-.ui-day.today{outline:2px solid var(--green2)}
+.ui-notion h3{font-size:6.2cqw;font-weight:700;letter-spacing:-.02em;margin-top:2.2cqw;line-height:1.05}
+.ui-grid{display:grid;grid-template-columns:.92fr 1.72fr;gap:2.6cqw;margin-top:3cqw;flex:1;min-height:0}
+.ui-card{background:#1a1c1b;border:1px solid rgba(255,255,255,.08);border-radius:2.4cqw;padding:3cqw;min-width:0}
+.ui-card .n{font-size:9cqw;font-weight:700;line-height:1;color:#fff}
+.ui-card .n-sub{font-size:3.3cqw;color:#9aa39d;margin-top:1.8cqw;line-height:1.4}
+.ui-cal-head b{font-size:3.9cqw;color:#fff;font-weight:650}
+.ui-days{display:grid;grid-template-columns:repeat(5,1fr);gap:1.5cqw;margin-top:2.8cqw}
+.ui-day{background:#222524;border-radius:1.8cqw;padding:1.7cqw 1.2cqw;min-height:12.5cqw;min-width:0}
+.ui-day span{display:block;font-size:2.45cqw;color:#9aa39d;font-weight:600;white-space:nowrap}
+.ui-day i{display:block;font-style:normal;font-size:2.55cqw;font-weight:650;color:#fff;margin-top:1.4cqw;
+  background:rgba(62,207,155,.16);border-radius:99px;padding:.55cqw .8cqw;text-align:center;white-space:nowrap}
+.ui-day.today{outline:2px solid var(--green2);outline-offset:-2px}
+.ui-pills{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:2.2cqw;margin-top:2.8cqw}
+.ui-pills span{border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:1.9cqw 1cqw;
+  font-size:3.15cqw;font-weight:600;color:#eceeed;text-align:center;white-space:nowrap}
 
 /* Bildschirm 2: Gold-Chart */
 .ui-gold{background:#000}
@@ -376,7 +377,6 @@ footer{border-top:1px solid var(--line);padding:52px 22px calc(52px + max(env(sa
 }
 @media(max-width:720px){
   header{background:rgba(5,8,7,.94);backdrop-filter:none;-webkit-backdrop-filter:none}
-  .scene{perspective:1400px}
   .copy{height:296px}
   .cap-label{margin-bottom:8px}
   .caption h1{font-size:31px}
@@ -492,38 +492,28 @@ footer{border-top:1px solid var(--line);padding:52px 22px calc(52px + max(env(sa
           </div>
           <div class="lid-face lid-front" id="lidFront">
         <div class="display" id="display">
-<!-- Notion -->
+<!-- Notion: komplettes Dashboard wie im Original -->
                 <div class="screen-layer is-first ui-notion" data-layer="notion" role="img"
-                     aria-label="Notion Trading-Dashboard mit 25 dokumentierten Trades und Dezember-Kalender">
-                  <div class="ui-top"><span><b>Notion</b> · Trading-Dashboard</span><span>Teilen</span></div>
+                     aria-label="Notion Trading-Dashboard mit 25 dokumentierten Trades, Dezember-Kalender und den Bereichen Trade-Journal, Wochenreviews und Checkliste">
+                  <div class="ui-top"><b>Notion</b><span>Stand 16.12.2026</span></div>
                   <h3>Trading-Dashboard</h3>
-                  <p class="ui-sub">Trading-Infrastruktur · Stand 16.12.2026</p>
                   <div class="ui-grid">
                     <div class="ui-card">
-                      <p class="n">25 <small>Trades</small></p>
-                      <p><b>London</b> 20<br><b>London + New York</b> 5</p>
-                      <ul class="ui-tools">
-                        <li>Trade-Journal</li>
-                        <li>Wochenreviews</li>
-                        <li>Trading-Checkliste</li>
-                      </ul>
+                      <p class="n">25</p>
+                      <p class="n-sub">Trades<br>dokumentiert</p>
                     </div>
                     <div class="ui-card">
-                      <div class="ui-cal-head"><b>Dezember 2026</b><span>Trade-Journal</span></div>
+                      <div class="ui-cal-head"><b>Dezember 2026</b></div>
                       <div class="ui-days">
                         <div class="ui-day"><span>Mo 14</span></div>
                         <div class="ui-day"><span>Di 15</span><i>#22–24</i></div>
                         <div class="ui-day today"><span>Mi 16</span><i>#25</i></div>
                         <div class="ui-day"><span>Do 17</span></div>
                         <div class="ui-day"><span>Fr 18</span></div>
-                        <div class="ui-day"><span>Mo 7</span><i>#22</i></div>
-                        <div class="ui-day"><span>Di 8</span><i>#23–24</i></div>
-                        <div class="ui-day"><span>Mi 9</span><i>#25</i></div>
-                        <div class="ui-day"><span>Do 10</span></div>
-                        <div class="ui-day"><span>Fr 11</span></div>
                       </div>
                     </div>
                   </div>
+                  <div class="ui-pills"><span>Trade-Journal</span><span>Wochenreviews</span><span>Checkliste</span></div>
                 </div>
                 <!-- Gold -->
                 <div class="screen-layer ui-gold" data-layer="gold">
@@ -930,11 +920,11 @@ footer{border-top:1px solid var(--line);padding:52px 22px calc(52px + max(env(sa
        beim Öffnen auf. Geschlossen ist der Laptop größer im Bild (Deckel mit
        Logo füllt die Breite), beim Öffnen zieht die Kamera zurück, bis der
        ganze offene Laptop in der Szene sitzt. */
-    var scale=fitScale*lerp(1.05,1,open);
+    var scale=fitScale*lerp(1.02,1,open);
     /* Geschlossen liegt der Deckel um das Scharnier (69,5 % der Boxhöhe) und
        ragt perspektivisch nach unten: so weit hochsetzen, dass seine Mitte in
        der Szenenmitte liegt und die Unterkante über dem Scroll-Hinweis bleibt. */
-    var ty=lerp(-0.485*productH*fitScale*1.05,0,open);
+    var ty=lerp(-0.38*productH*fitScale,0,open);
     var tilt=lerp(-16,0,open);
 
     /* Deckelseiten hart umschalten, sobald der Deckel die Kantenstellung
@@ -961,19 +951,18 @@ footer{border-top:1px solid var(--line);padding:52px 22px calc(52px + max(env(sa
     product.style.transform=
       'translate3d(0,'+(ty+swap*70).toFixed(1)+'px,0) rotateX('+tilt.toFixed(2)+'deg) scale('+(scale*(1-swap*0.06)).toFixed(4)+')';
 
-    /* Basis ist von Anfang an da, geschlossen aber exakt auf Deckelbreite
-       beschnitten: ein Gehäuse, keine Flügel. Beim Öffnen gibt sie die
-       volle Tastaturbreite frei. */
-    setOpacity(baseImg,clamp(open/0.35));
-    var side=lerp(16.3,0,open).toFixed(2);
-    baseImg.style.clipPath='inset(69.2% '+side+'% 0 '+side+'%)';
+    /* Das Gehäuse ist von Anfang an komplett da: Der geschlossene Deckel
+       liegt auf der Basis, deren Seiten und Vorderkante daneben sichtbar
+       bleiben. So ist es ein Laptop und keine flache Platte. */
+    setOpacity(baseImg,1);
+    baseImg.style.transform='translateY('+lerp(5,0,open).toFixed(2)+'%) scaleX('+lerp(0.88,1,open).toFixed(4)+')';
     /* Bildschirm wacht auf, während der Deckel aufgeht. */
-    setOpacity(hinge,open);
+    setOpacity(hinge,lerp(0.9,1,open));
     setOpacity(screenOff,1-ease(seg(p,0.085,0.165)));
     glare.style.transform='translate3d('+lerp(-46,46,open).toFixed(1)+'%,0,0)';
     setOpacity(floorGlow,lerp(0.62,1,open)*(1-swap*0.35));
     contactShadow.style.transform='translateX(-50%) scaleX('+lerp(0.82,1.04,open).toFixed(3)+')';
-    setOpacity(contactShadow,lerp(0.5,0.88,open)*(1-swap));
+    setOpacity(contactShadow,lerp(0.8,0.88,open)*(1-swap));
 
     /* Bildschirm-Inhalte wechseln strikt nacheinander: alt ganz weg, dann neu.
        Keine Überblendung zweier Texte, kein Geisterbild. */
