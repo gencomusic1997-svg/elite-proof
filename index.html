@@ -163,34 +163,41 @@ header{position:fixed;inset:0 0 auto 0;height:var(--header-h);z-index:60;
 .glare{position:absolute;inset:-10% -30%;z-index:8;pointer-events:none;opacity:.3;will-change:transform;
   background:linear-gradient(112deg,transparent 40%,rgba(255,255,255,.085) 50%,transparent 61%)}
 
-/* Bildschirm 1: Notion-Dashboard wie im Original: Kopf, 25 Trades,
-   Dezember-Kalender und unten die drei Bereiche als Pills.
-   Alles komplett im Display, nichts läuft unten oder an den Rändern raus. */
-.ui-notion{background:#101211;color:#eceeed;padding:2.3cqw 3.2cqw 2.7cqw;display:flex;flex-direction:column;overflow:hidden}
-.ui-top{display:flex;align-items:center;justify-content:space-between;color:#9aa39d;font-size:2.45cqw;font-weight:500}
+/* Bildschirm 1: Notion-Dashboard kleiner und komplett: Das ganze Dashboard
+   sitzt als eigenes Fenster mit deutlichem Rand im Display – Kopf, 25 Trades,
+   Dezember-Kalender und unten die drei Bereiche, nichts an den Kanten
+   abgeschnitten und nichts läuft unten raus. */
+.ui-notion{background:radial-gradient(110% 120% at 50% 0%,#141816 0%,#0a0c0b 62%,#060807 100%);
+  color:#eceeed;padding:4.6cqw 6.2cqw 5cqw;display:flex;overflow:hidden}
+.ui-notion-inner{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;
+  background:linear-gradient(180deg,#151716,#101211 34%);
+  border:1px solid rgba(255,255,255,.14);border-radius:2.6cqw;
+  padding:2.5cqw 3.4cqw 2.9cqw;
+  box-shadow:0 2.2cqw 5cqw rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.09)}
+.ui-top{display:flex;align-items:center;justify-content:space-between;color:#9aa39d;font-size:2.05cqw;font-weight:500}
 .ui-top b{color:#eceeed;font-weight:600}
-.ui-notion h3{font-size:5.2cqw;font-weight:700;letter-spacing:-.02em;margin-top:1.2cqw;line-height:1.05}
-.ui-sub{font-size:2.65cqw;color:#9aa39d;margin-top:.6cqw}
-.ui-grid{display:grid;grid-template-columns:.9fr 1.75fr;gap:2.4cqw;margin-top:2cqw;flex:1;min-height:0}
-.ui-card{background:#1a1c1b;border:1px solid rgba(255,255,255,.08);border-radius:2.4cqw;padding:2.3cqw 2.6cqw;min-width:0;min-height:0;overflow:hidden;display:flex;flex-direction:column}
-.ui-n-row{display:flex;align-items:baseline;gap:1.6cqw}
-.ui-card .n{font-size:7cqw;font-weight:700;line-height:1;color:#fff}
-.ui-card .n-label{font-size:3.3cqw;color:#9aa39d;font-weight:550}
-.ui-lines{margin-top:auto;padding-top:1.6cqw;font-size:2.72cqw;line-height:1.45;color:#c9d1cb;white-space:nowrap}
+.ui-notion h3{font-size:4.25cqw;font-weight:700;letter-spacing:-.02em;margin-top:1cqw;line-height:1.05}
+.ui-sub{font-size:2.2cqw;color:#9aa39d;margin-top:.5cqw}
+.ui-grid{display:grid;grid-template-columns:.9fr 1.75fr;gap:2cqw;margin-top:1.7cqw;flex:1;min-height:0}
+.ui-card{background:#1a1c1b;border:1px solid rgba(255,255,255,.08);border-radius:2cqw;padding:1.9cqw 2.2cqw;min-width:0;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.ui-n-row{display:flex;align-items:baseline;gap:1.3cqw}
+.ui-card .n{font-size:5.6cqw;font-weight:700;line-height:1;color:#fff}
+.ui-card .n-label{font-size:2.75cqw;color:#9aa39d;font-weight:550}
+.ui-lines{margin-top:auto;padding-top:1.3cqw;font-size:2.3cqw;line-height:1.45;color:#c9d1cb;white-space:nowrap}
 .ui-lines b{color:#fff;font-weight:650}
-.ui-card-foot{margin-top:auto;padding-top:1.6cqw;border-top:1px solid rgba(255,255,255,.12);font-size:3cqw;font-weight:600;color:#eceeed}
+.ui-card-foot{margin-top:auto;padding-top:1.3cqw;border-top:1px solid rgba(255,255,255,.12);font-size:2.55cqw;font-weight:600;color:#eceeed}
 .ui-cal-head{display:flex;align-items:baseline;justify-content:space-between;gap:2cqw}
-.ui-cal-head b{font-size:3.7cqw;color:#fff;font-weight:650;white-space:nowrap}
-.ui-cal-head span{font-size:2.55cqw;color:#9aa39d;white-space:nowrap}
-.ui-days{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:1fr 1fr;gap:1.2cqw;margin-top:1.7cqw;flex:1;min-height:0}
-.ui-day{background:#222524;border-radius:1.8cqw;padding:1cqw;min-width:0;min-height:0;overflow:hidden}
-.ui-day span{display:block;font-size:2.3cqw;line-height:1.15;color:#9aa39d;font-weight:600;white-space:nowrap}
-.ui-day i{display:block;font-style:normal;font-size:1.98cqw;letter-spacing:-.03em;line-height:1.25;font-weight:650;color:#fff;margin-top:.55cqw;
-  background:rgba(62,207,155,.16);border-radius:99px;padding:.38cqw .1cqw;text-align:center;white-space:nowrap}
+.ui-cal-head b{font-size:3.1cqw;color:#fff;font-weight:650;white-space:nowrap}
+.ui-cal-head span{font-size:2.15cqw;color:#9aa39d;white-space:nowrap}
+.ui-days{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:1fr 1fr;gap:1cqw;margin-top:1.4cqw;flex:1;min-height:0}
+.ui-day{background:#222524;border-radius:1.5cqw;padding:.85cqw;min-width:0;min-height:0;overflow:hidden}
+.ui-day span{display:block;font-size:1.95cqw;line-height:1.15;color:#9aa39d;font-weight:600;white-space:nowrap}
+.ui-day i{display:block;font-style:normal;font-size:1.68cqw;letter-spacing:-.03em;line-height:1.25;font-weight:650;color:#fff;margin-top:.45cqw;
+  background:rgba(62,207,155,.16);border-radius:99px;padding:.32cqw .1cqw;text-align:center;white-space:nowrap}
 .ui-day.today{outline:2px solid var(--green2);outline-offset:-2px}
-.ui-pills{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:2.2cqw;margin-top:1.8cqw;flex:none}
-.ui-pills span{border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:1.3cqw .4cqw;
-  font-size:2.72cqw;font-weight:600;color:#eceeed;text-align:center;white-space:nowrap}
+.ui-pills{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:1.9cqw;margin-top:1.55cqw;flex:none}
+.ui-pills span{border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:1.05cqw .4cqw;
+  font-size:2.3cqw;font-weight:600;color:#eceeed;text-align:center;white-space:nowrap}
 
 /* Bildschirm 2: Gold-Chart */
 .ui-gold{background:#000}
@@ -212,45 +219,72 @@ header{position:fixed;inset:0 0 auto 0;height:var(--header-h);z-index:60;
 .proof-dots i{width:1.55cqw;height:1.55cqw;border-radius:50%;background:rgba(255,255,255,.32)}
 .proof-dots i.on{background:var(--green2)}
 
-/* Handy: hochwertiges Gerät, Telegram-Kanal mit geöffneter Mini App */
+/* Handy: ultra high end – Titan-Rahmen mit Lichtkante, dünne Glasfront,
+   weicher Bodenschatten, Telegram-Kanal mit geöffneter Mini App */
 .phone-wrap{position:absolute;left:0;right:0;top:2px;display:grid;place-items:center;opacity:0;pointer-events:none;will-change:opacity,transform}
-.phone{position:relative;width:min(258px,74vw,calc((100svh - 360px)*.4737));aspect-ratio:9/19;
-  border-radius:46px;padding:9px;
-  background:linear-gradient(145deg,#79837c 0%,#2a322d 18%,#0a0d0b 52%,#454f47 84%,#141916 100%);
-  border:1px solid rgba(255,255,255,.42);
-  box-shadow:0 42px 84px rgba(0,0,0,.72),0 0 0 1px rgba(0,0,0,.9),
-    inset 0 0 0 2px rgba(0,0,0,.88),inset 0 1px 1px rgba(255,255,255,.4)}
-.phone::after{content:"";position:absolute;inset:9px;border-radius:38px;z-index:6;pointer-events:none;
-  background:linear-gradient(115deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,.02) 26%,transparent 42%,transparent 74%,rgba(255,255,255,.05) 100%)}
-.ph-btn{position:absolute;width:3px;border-radius:2px;z-index:1;
-  background:linear-gradient(90deg,#0c0f0e,#55615a 55%,#0c0f0e)}
-.ph-btn.b1{left:-3px;top:17%;height:4.5%}
-.ph-btn.b2{left:-3px;top:23.5%;height:7.5%}
-.ph-btn.b3{left:-3px;top:32.5%;height:7.5%}
-.ph-btn.b4{right:-3px;top:24%;height:11%}
-.phone-screen{position:relative;height:100%;border-radius:38px;overflow:hidden;background:#0e1621;
-  container-type:inline-size;display:flex;flex-direction:column;line-height:1.35}
-.island{position:absolute;top:2.7cqw;left:50%;transform:translateX(-50%);width:26cqw;height:7.1cqw;
-  background:#000;border-radius:99px;z-index:5}
-.island::after{content:"";position:absolute;right:3.4cqw;top:50%;transform:translateY(-50%);
-  width:2.5cqw;height:2.5cqw;border-radius:50%;background:#1a2530;box-shadow:inset 0 0 0 .7cqw #05080b}
+.phone-wrap::after{content:"";position:absolute;left:50%;bottom:-26px;transform:translateX(-50%);
+  width:min(330px,82vw);height:52px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(ellipse at center,rgba(0,0,0,.82) 0%,rgba(0,0,0,.42) 46%,transparent 72%)}
+.phone-wrap::before{content:"";position:absolute;left:50%;top:6%;transform:translateX(-50%);
+  width:min(420px,96vw);height:78%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(ellipse at center,rgba(62,207,155,.15) 0%,rgba(62,207,155,.05) 48%,transparent 72%)}
+.phone{position:relative;z-index:1;width:min(272px,78vw,calc((100svh - 340px)*.4737));aspect-ratio:9/19;
+  border-radius:52px;padding:7px;
+  background:
+    linear-gradient(160deg,rgba(255,255,255,.55) 0%,transparent 14%,transparent 86%,rgba(255,255,255,.34) 100%),
+    linear-gradient(145deg,#9aa79e 0%,#4a554d 12%,#161c18 34%,#050706 56%,#39433c 82%,#87938a 96%,#202722 100%);
+  border:1px solid rgba(255,255,255,.5);
+  box-shadow:0 54px 96px rgba(0,0,0,.78),0 18px 38px rgba(0,0,0,.58),
+    0 0 0 1px rgba(0,0,0,.92),0 0 44px rgba(62,207,155,.10),
+    inset 0 0 0 2px rgba(0,0,0,.92),inset 0 1px 1px rgba(255,255,255,.65),
+    inset 0 -1px 1px rgba(255,255,255,.28),inset 1px 0 1px rgba(255,255,255,.22)}
+/* Lichtkante rund um den Titan-Rahmen */
+.phone::before{content:"";position:absolute;inset:1px;border-radius:51px;z-index:7;pointer-events:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 1px 0 0 rgba(255,255,255,.20),
+    inset -1px 0 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(255,255,255,.30)}
+/* Glas-Reflex über der Front, Text bleibt lesbar */
+.phone::after{content:"";position:absolute;inset:7px;border-radius:45px;z-index:6;pointer-events:none;
+  background:
+    linear-gradient(112deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.05) 18%,transparent 34%,transparent 72%,rgba(255,255,255,.07) 100%),
+    radial-gradient(90% 34% at 50% 0%,rgba(255,255,255,.10),transparent 70%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),inset 0 -18px 28px rgba(0,0,0,.22)}
+.ph-btn{position:absolute;width:3.5px;border-radius:2px;z-index:0;
+  background:linear-gradient(90deg,#050706,#8b978e 42%,#d7ded8 52%,#39433c 68%,#050706);
+  box-shadow:0 1px 3px rgba(0,0,0,.7)}
+.ph-btn.b1{left:-3.5px;top:16.5%;height:4.2%}
+.ph-btn.b2{left:-3.5px;top:22.8%;height:7.4%}
+.ph-btn.b3{left:-3.5px;top:31.8%;height:7.4%}
+.ph-btn.b4{right:-3.5px;top:23.5%;height:11%}
+.phone-screen{position:relative;height:100%;border-radius:45px;overflow:hidden;
+  background:linear-gradient(180deg,#101b28,#0e1621 30%,#0b121c);
+  container-type:inline-size;display:flex;flex-direction:column;line-height:1.35;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.9),inset 0 0 22px rgba(0,0,0,.35)}
+.island{position:absolute;top:2.6cqw;left:50%;transform:translateX(-50%);width:26.5cqw;height:7.2cqw;
+  background:radial-gradient(120% 140% at 50% 0%,#101216,#000 62%);border-radius:99px;z-index:5;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 1px 3px rgba(0,0,0,.45)}
+.island::after{content:"";position:absolute;right:3.3cqw;top:50%;transform:translateY(-50%);
+  width:2.6cqw;height:2.6cqw;border-radius:50%;
+  background:radial-gradient(circle at 36% 32%,#3d5a76 0%,#16222e 42%,#05080b 78%);
+  box-shadow:inset 0 0 0 .6cqw #05080b,0 0 0 .4cqw rgba(255,255,255,.06)}
 .status{display:flex;justify-content:space-between;align-items:center;
   padding:3.4cqw 7.5cqw 1.2cqw;color:#fff;font-size:4.4cqw;font-weight:600}
 .status svg{height:3.7cqw;width:auto;fill:#fff}
 .tg-head{display:flex;align-items:center;gap:3.2cqw;padding:2.7cqw 5cqw;
-  background:#17212b;border-bottom:1px solid rgba(255,255,255,.06)}
+  background:linear-gradient(180deg,#1c2a38,#17212b);border-bottom:1px solid rgba(255,255,255,.08);
+  box-shadow:0 4px 14px rgba(0,0,0,.22)}
 .tg-back{flex:none;display:grid;place-items:center}
 .tg-back svg{height:5.6cqw;width:auto;fill:#8fb8dd}
 .tg-ava{flex:none;width:11.6cqw;height:11.6cqw;border-radius:50%;display:grid;place-items:center;
-  background:radial-gradient(120% 120% at 32% 24%,#14532d,#07130c 72%);
-  border:1px solid rgba(62,207,155,.5)}
+  background:radial-gradient(120% 120% at 32% 24%,#1a6b40,#07130c 72%);
+  border:1px solid rgba(62,207,155,.62);
+  box-shadow:0 3px 10px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.22),0 0 0 1px rgba(0,0,0,.35)}
 .tg-ava img{height:6.3cqw;width:auto}
 .tg-name{min-width:0;line-height:1.25}
 .tg-name b{display:block;font-size:5.1cqw;font-weight:650;color:#fff;letter-spacing:.02em;white-space:nowrap}
 .tg-name span{display:block;font-size:3.95cqw;color:#7f91a4;white-space:nowrap}
 .tg-dots{margin-left:auto;flex:none}
 .tg-dots svg{height:5.4cqw;width:auto;fill:#8fb8dd}
-.pinned{display:flex;align-items:center;gap:3.2cqw;padding:2.5cqw 5cqw;background:#17212b;margin-top:1px}
+.pinned{display:flex;align-items:center;gap:3.2cqw;padding:2.5cqw 5cqw;background:linear-gradient(180deg,#1a2836,#16212d);margin-top:1px;border-bottom:1px solid rgba(255,255,255,.05)}
 .pinned i{flex:none;width:.95cqw;align-self:stretch;border-radius:99px;background:var(--green2)}
 .pinned div{min-width:0;display:flex;gap:2.2cqw;align-items:baseline;white-space:nowrap;overflow:hidden}
 .pinned b{flex:none;font-size:3.9cqw;font-weight:650;color:var(--green2)}
@@ -260,14 +294,17 @@ header{position:fixed;inset:0 0 auto 0;height:var(--header-h);z-index:60;
 .date-pill{align-self:center;background:rgba(23,33,43,.92);border-radius:99px;
   padding:1.25cqw 3.6cqw;font-size:3.75cqw;font-weight:550;color:#a9bccd}
 .msg-wrap{width:89%;display:flex;flex-direction:column;gap:1.3cqw}
-.msg{background:#182533;border-radius:4.6cqw 4.6cqw 4.6cqw 1.5cqw;overflow:hidden;
-  box-shadow:0 1px 2px rgba(0,0,0,.35)}
+.msg{background:linear-gradient(180deg,#1c2c3d,#182533);border-radius:4.6cqw 4.6cqw 4.6cqw 1.5cqw;overflow:hidden;
+  border:1px solid rgba(255,255,255,.06);
+  box-shadow:0 8px 20px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.06)}
 .msg-media{position:relative;height:33cqw;overflow:hidden}
 .msg-media img{width:100%;height:100%;object-fit:cover}
 .msg-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
   width:14.5cqw;height:14.5cqw;border-radius:50%;display:grid;place-items:center;
-  background:rgba(4,10,7,.58);border:1px solid rgba(255,255,255,.35);
-  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  background:radial-gradient(120% 120% at 34% 26%,rgba(255,255,255,.24),rgba(4,10,7,.58) 62%);
+  border:1px solid rgba(255,255,255,.45);
+  box-shadow:0 8px 20px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.4);
+  backdrop-filter:blur(8px) saturate(150%);-webkit-backdrop-filter:blur(8px) saturate(150%)}
 .msg-play svg{width:5.2cqw;height:5.2cqw;fill:#fff;margin-left:1cqw}
 .msg-time{position:absolute;right:2.6cqw;bottom:2.6cqw;background:rgba(0,0,0,.62);
   border-radius:2cqw;padding:.8cqw 2.2cqw;font-size:3.8cqw;font-weight:600;color:#fff}
@@ -275,14 +312,17 @@ header{position:fixed;inset:0 0 auto 0;height:var(--header-h);z-index:60;
 .msg-text b{font-size:4.95cqw;font-weight:650;color:#fff}
 .msg-text p{margin-top:.9cqw;font-size:4.25cqw;line-height:1.42;color:#c3d0dd}
 .inline-btn{display:flex;align-items:center;justify-content:center;gap:2.6cqw;
-  background:rgba(62,207,155,.15);border:1px solid rgba(62,207,155,.34);
-  border-radius:3.8cqw;padding:3.3cqw;font-size:4.45cqw;font-weight:650;color:var(--green2)}
+  background:linear-gradient(180deg,rgba(62,207,155,.24),rgba(62,207,155,.12));
+  border:1px solid rgba(62,207,155,.46);
+  box-shadow:0 6px 16px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.18);
+  border-radius:3.8cqw;padding:3.3cqw;font-size:4.45cqw;font-weight:650;color:#5ee6b2}
 .inline-btn svg{width:4.6cqw;height:4.6cqw;fill:var(--green2)}
 .msg.small{width:93%;padding:2.7cqw 3.9cqw;font-size:3.9cqw;line-height:1.4;color:#c3d0dd;white-space:nowrap}
 .msg.small b{color:#fff;font-weight:650}
-.mini{margin-top:auto;background:linear-gradient(180deg,#0e1c13,#07100b 30%);
-  border-top:1px solid rgba(62,207,155,.38);border-radius:6.5cqw 6.5cqw 0 0;
-  padding:2.7cqw 5.5cqw 0;box-shadow:0 -20px 44px rgba(0,0,0,.5)}
+.mini{margin-top:auto;background:linear-gradient(180deg,#12251a 0%,#0a1710 26%,#060d09 100%);
+  border-top:1px solid rgba(62,207,155,.5);border-radius:6.5cqw 6.5cqw 0 0;
+  padding:2.7cqw 5.5cqw 0;
+  box-shadow:0 -24px 48px rgba(0,0,0,.56),inset 0 1px 0 rgba(255,255,255,.10)}
 .mini-handle{width:11.5cqw;height:1.15cqw;border-radius:99px;background:rgba(255,255,255,.3);margin:0 auto}
 .mini-head{display:flex;align-items:center;gap:3.2cqw;margin-top:2.8cqw}
 .mini-head img{height:6.6cqw;width:auto}
@@ -291,8 +331,9 @@ header{position:fixed;inset:0 0 auto 0;height:var(--header-h);z-index:60;
 .mini-head span{display:block;font-size:3.8cqw;font-weight:600;color:var(--green2)}
 .mini-head .today{margin-left:auto;flex:none;font-size:3.7cqw;font-weight:650;color:var(--green2);
   border:1px solid rgba(62,207,155,.42);border-radius:99px;padding:1.2cqw 3.2cqw}
-.mini-rows{margin-top:3.1cqw;background:rgba(255,255,255,.05);
-  border:1px solid rgba(255,255,255,.09);border-radius:4.6cqw;padding:3.5cqw 4.2cqw}
+.mini-rows{margin-top:3.1cqw;background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.04));
+  border:1px solid rgba(255,255,255,.12);border-radius:4.6cqw;padding:3.5cqw 4.2cqw;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 18px rgba(0,0,0,.28)}
 .mini-rows .row{display:flex;justify-content:space-between;align-items:center;gap:3cqw}
 .mini-rows .row+.row{margin-top:2.9cqw;padding-top:2.9cqw;border-top:1px solid rgba(255,255,255,.09)}
 .mini-rows b{font-size:4.85cqw;font-weight:650;color:#fff}
@@ -431,7 +472,7 @@ footer{border-top:1px solid var(--line);padding:52px 22px calc(52px + max(env(sa
   .step:first-child{border-left:0;padding-left:4px}
 }
 @media(min-width:721px){
-  .phone{width:min(292px,calc((100svh - 320px)*.4737))}
+  .phone{width:min(304px,calc((100svh - 332px)*.4737))}
 }
 @media(max-width:720px){
   header{background:rgba(5,8,7,.94);backdrop-filter:none;-webkit-backdrop-filter:none}
@@ -550,9 +591,10 @@ footer{border-top:1px solid var(--line);padding:52px 22px calc(52px + max(env(sa
           </div>
           <div class="lid-face lid-front" id="lidFront">
         <div class="display" id="display">
-<!-- Notion: komplettes Dashboard wie im Original -->
+<!-- Notion: komplettes Dashboard, kleiner als Fenster im Display -->
                 <div class="screen-layer is-first ui-notion" data-layer="notion" role="img"
                      aria-label="Notion Trading-Dashboard mit 25 dokumentierten Trades, Dezember-Kalender und den Bereichen Trade-Journal, Wochenreviews und Checkliste">
+                 <div class="ui-notion-inner">
                   <div class="ui-top"><span><b>Notion</b> · Trading-Dashboard</span><span>Teilen</span></div>
                   <h3>Trading-Dashboard</h3>
                   <p class="ui-sub">Trading-Infrastruktur · Stand 16.12.2026</p>
@@ -578,6 +620,7 @@ footer{border-top:1px solid var(--line);padding:52px 22px calc(52px + max(env(sa
                     </div>
                   </div>
                   <div class="ui-pills"><span>Trade-Journal</span><span>Wochenreviews</span><span>Checkliste</span></div>
+                 </div>
                 </div>
                 <!-- Gold -->
                 <div class="screen-layer ui-gold" data-layer="gold">
