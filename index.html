@@ -719,10 +719,6 @@ header .wordmark img{height:58px;width:auto;background:#000;border-radius:12px;p
 .cta-body>p{font-size:1.75cqw;line-height:1.5;color:#45584D;margin-top:1.6cqw;max-width:52ch}
 .cta-checks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;list-style:none;margin-top:2.4cqw;font-size:1.5cqw;font-weight:600;color:#12211A}
 .cta-checks li::before{content:"✓ ";color:#0E7A55}
-.story-progress{position:absolute;right:26px;top:50%;transform:translateY(-50%);display:grid;gap:14px;z-index:4}
-.story-progress span{display:flex;align-items:center;gap:10px;justify-content:flex-end;font-size:11px;font-weight:600;letter-spacing:.12em;color:#68796E;transition:color .25s ease}
-.story-progress i{width:7px;height:7px;border-radius:50%;background:#33413A;transition:all .25s ease}
-.story-progress span.on{color:#fff}.story-progress span.on i{background:#3ECF9B;transform:scale(1.45)}
 .scroll-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:#B9C6BE;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;z-index:4}
 .scroll-hint i{width:1px;height:34px;background:linear-gradient(#3ECF9B,transparent);animation:hintDrop 1.8s ease-in-out infinite}
 @keyframes hintDrop{0%{transform:scaleY(.35);transform-origin:top;opacity:.35}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(.35);transform-origin:bottom;opacity:.35}}
@@ -747,8 +743,6 @@ header .wordmark img{height:58px;width:auto;background:#000;border-radius:12px;p
   .story-sub{font-size:15px;margin-top:12px}
   .mac{width:90vw;aspect-ratio:16/12.4}
   .mac-stage{padding-top:18px}
-  .story-progress{right:12px;top:auto;bottom:18px;transform:none;display:flex;gap:8px}
-  .story-progress span{font-size:0}.story-progress i{width:6px;height:6px}
   .scroll-hint{bottom:42px}
   .cta-body{padding:4cqw 5cqw}
   .cta-body h3{font-size:6.2cqw}
@@ -766,7 +760,7 @@ header .wordmark img{height:58px;width:auto;background:#000;border-radius:12px;p
   .mac-back{display:none}
   .scene{position:relative;opacity:1!important;transform:none!important;min-height:340px}
   .scene+.scene{border-top:1px solid rgba(18,33,26,.14)}
-  .scroll-hint,.story-progress{display:none}
+  .scroll-hint{display:none}
 }
 
 /* ===== MacBook wie ein echtes Produkt + Özcans echtes Notion-Dashboard ===== */
@@ -1403,14 +1397,6 @@ body{background:#050807;color:#EDF2EF}
       </div>
     </div>
 
-    <div class="story-progress" aria-hidden="true">
-      <span data-dot="0" class="on">Start<i></i></span>
-      <span data-dot="1">Notion<i></i></span>
-      <span data-dot="2">Gold<i></i></span>
-      <span data-dot="3">Beweis<i></i></span>
-      <span data-dot="4">Telegram<i></i></span>
-      <span data-dot="5">Kostenlos<i></i></span>
-    </div>
     <div class="scroll-hint" id="scrollHint" aria-hidden="true"><span>Scrollen</span><i></i></div>
   </div>
 </section>
@@ -1491,7 +1477,6 @@ body{background:#050807;color:#EDF2EF}
   var miniStage=document.getElementById('miniStage');
   var macDim=document.getElementById('macDim');
   var captions=Array.prototype.slice.call(document.querySelectorAll('[data-caption]'));
-  var dots=Array.prototype.slice.call(document.querySelectorAll('[data-dot]'));
   var scenes={
     journal:document.querySelector('[data-scene="journal"]'),
     chart:document.querySelector('[data-scene="chart"]'),
@@ -1605,8 +1590,6 @@ body{background:#050807;color:#EDF2EF}
       cap.style.pointerEvents=o>0.55?'auto':'none';
       if('inert' in cap){cap.inert=o<=0.55;}
     });
-    var active=p<0.172?0:(p<0.337?1:(p<0.497?2:(p<0.657?3:(p<0.817?4:5))));
-    dots.forEach(function(d,i){d.classList.toggle('on',i===active);});
     if(hint){hint.style.opacity=String(1-seg(p,0.005,0.045));}
   }
   function requestRender(){
