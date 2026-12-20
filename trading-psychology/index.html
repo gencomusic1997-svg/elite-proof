@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <title>Trading Psychology — ELITE PROOF</title>
-<meta name="description" content="ELITE PROOF Trading Psychology Edition 2 als Website statt PDF: 8 Kapitel, 20-Sekunden-Regel mit Timer und Session-Checklisten.">
+<meta name="description" content="ELITE PROOF Trading Psychology Edition 2: 8 Kapitel, 20-Sekunden-Regel mit Timer und Session-Checklisten.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
@@ -80,21 +80,6 @@ h1{font-size:clamp(42px,7.2vw,68px);margin:20px 0 18px}
 .book-text .bt-sub{margin-top:10px;font-size:13.5px;font-weight:600;color:#47635a;max-width:210px;line-height:1.5}
 .book-text .bt-bottom{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--green)}
 .book-text .bt-bottom .ed{background:var(--green);color:#e9d9b8;padding:5px 10px;border-radius:999px;letter-spacing:.1em}
-
-/* telegram flow */
-.flow{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:34px;box-shadow:0 18px 44px -30px rgba(18,60,46,.35)}
-@media(max-width:640px){.flow{padding:24px 20px}}
-.flow-steps{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:14px;align-items:stretch;margin-top:26px}
-@media(max-width:760px){.flow-steps{grid-template-columns:1fr}.flow-arrow{transform:rotate(90deg);justify-self:center}}
-.flow-step{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:20px}
-.flow-step .n{width:30px;height:30px;border-radius:50%;background:var(--sage);color:var(--green);display:grid;place-items:center;font-weight:800;font-size:14px;margin-bottom:12px}
-.flow-step b{display:block;font-size:16px;margin-bottom:5px}
-.flow-step p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.55}
-.flow-arrow{align-self:center;color:var(--gold);font-size:22px;font-weight:800}
-.url-chip{display:inline-block;margin-top:10px;background:var(--green);color:#eaf2ec;font-size:13px;font-weight:700;padding:7px 12px;border-radius:9px;word-break:break-all}
-.url-chip span{color:#cdb27e}
-.flow-note{margin:22px 0 0;font-size:14.5px;color:var(--muted);background:var(--gold-soft);border-radius:14px;padding:14px 18px}
-.flow-note b{color:var(--ink)}
 
 /* reader */
 .reader-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:30px}
@@ -187,41 +172,125 @@ button:disabled{opacity:.38;cursor:default}
 .check-foot{margin-top:20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .check-msg{font-weight:700;color:var(--green2);font-size:15px}
 
-/* legends */
-.legends-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:22px;align-items:stretch}
-@media(max-width:860px){.legends-grid{grid-template-columns:1fr}}
-.legends-card{background:linear-gradient(150deg,#174733,#0d2f23);color:#eef4ef;border-radius:30px;padding:clamp(28px,4.5vw,46px);position:relative;overflow:hidden}
-.legends-card::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(176,141,79,.3),transparent 65%);bottom:-240px;right:-120px;pointer-events:none}
-.legends-card .tag{display:inline-block;background:rgba(216,188,130,.18);color:#e6cd96;border:1px solid rgba(216,188,130,.45);font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;padding:6px 13px;border-radius:999px}
-.legends-card h3{font-size:clamp(30px,4.6vw,42px);color:#fff;margin:18px 0 12px;position:relative;z-index:1}
-.legends-card h3 em{color:#d8bc82}
-.legends-card>p{color:#b9cdc1;margin:0 0 24px;max-width:520px;position:relative;z-index:1}
-.legends-list{list-style:none;margin:0 0 30px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative;z-index:1}
-@media(max-width:560px){.legends-list{grid-template-columns:1fr}}
-.legends-list li{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:16px 18px}
-.legends-list b{display:block;color:#fff;font-size:15.5px;margin-bottom:3px}
-.legends-list span{font-size:14px;color:#b9cdc1;line-height:1.5}
-.telegram-card{background:var(--paper);border:1px solid var(--line);border-radius:30px;padding:clamp(28px,4vw,38px);display:flex;flex-direction:column}
-.telegram-card .tag{display:inline-block;background:var(--sage);color:var(--green2);font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;padding:6px 13px;border-radius:999px;align-self:flex-start}
-.telegram-card h3{font-size:29px;margin:16px 0 10px}
-.telegram-card p{color:var(--muted);margin:0 0 18px}
-.telegram-card ul{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:10px}
-.telegram-card li{display:flex;gap:10px;font-size:15px;color:#33463d}
-.telegram-card li::before{content:"✓";color:var(--gold);font-weight:800}
-.telegram-card .btn{margin-top:auto;justify-content:center}
-.legends-card .btn{position:relative;z-index:1}
-
-/* faq + footer */
-.faq{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-@media(max-width:820px){.faq{grid-template-columns:1fr}}
-.faq div{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:24px}
-.faq b{display:block;font-size:16.5px;margin-bottom:7px}
-.faq p{margin:0;color:var(--muted);font-size:15px}
+/* footer */
 footer{border-top:1px solid var(--line);padding:44px 0 56px;background:var(--paper)}
 .disclaimer{font-size:13.5px;color:var(--muted);line-height:1.7;max-width:860px}
 .disclaimer b{color:var(--ink)}
 .foot-row{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;margin-bottom:22px}
 .foot-row a{font-weight:700;font-size:14px;color:var(--green2);text-decoration:none;padding:10px 6px}
+
+/* Kompakt: gleiche Stufe wie Zonen Anleitung — schmalere Spalte, kleinere
+   Schrift, flachere Karten, damit die Seite in der Notion-Einbettung und
+   auf dem Handy nicht riesig wirkt. Inhalte und Ablaeufe unveraendert. */
+body{font-size:14px;line-height:1.5}
+.wrap{max-width:840px;padding:0 16px}
+section{padding:30px 0}
+h2{font-size:clamp(24px,3vw,30px)}
+.lead{font-size:14.5px}
+.eyebrow{font-size:10px;gap:8px}
+.eyebrow::before{width:18px}
+.nav-in{height:44px}
+.brand{gap:9px}
+.brand-mark{width:26px;height:26px;border-radius:7px;font-size:13px}
+.brand b{font-size:11.5px}
+.brand small{font-size:9.5px}
+.nav-links a{font-size:12px;padding:7px 9px}
+.nav-cta{padding:7px 12px!important}
+.hero{padding:24px 0 28px}
+.hero-grid{gap:26px}
+.pill{padding:4px 10px;font-size:11px;gap:7px}
+h1{font-size:clamp(34px,5vw,46px);margin:10px 0 8px}
+.hero p.sub{font-size:14.5px;margin:0 0 14px;line-height:1.5;max-width:440px}
+.hero-ctas{gap:9px}
+.btn{font-size:13px;padding:9px 15px;min-height:40px}
+.btn-small{font-size:12.5px;padding:8px 13px}
+.hero-meta{gap:8px 26px;margin-top:16px;padding-top:12px}
+.hero-meta div b{font-size:20px}
+.hero-meta div span{font-size:9.5px}
+.book{width:min(172px,52vw)}
+.book-text{padding:18px 16px 14px 22px}
+.book-text .bt-top{font-size:8.5px;letter-spacing:.14em;white-space:nowrap}
+.book-text h3{font-size:19px;margin-top:8px}
+.book-text .bt-sub{margin-top:6px;font-size:10px;max-width:118px;line-height:1.45}
+.book-text .bt-bottom{font-size:7.5px;letter-spacing:.08em;white-space:nowrap;gap:6px}
+.book-text .bt-bottom .ed{padding:3px 7px;letter-spacing:.06em;white-space:nowrap}
+.reader-head{gap:10px;margin-bottom:14px}
+.progress-box{min-width:170px;max-width:240px}
+.progress-box .pb-top{font-size:11.5px;margin-bottom:5px}
+.bar{height:5px}
+.reader-grid{grid-template-columns:250px 1fr;gap:16px}
+.chapter-list{gap:6px}
+.ch-btn{gap:9px;padding:9px 11px;border-radius:12px}
+.ch-num{width:24px;height:24px;font-size:11.5px}
+.ch-btn .ch-t{font-size:13px}
+.ch-btn .ch-s{font-size:11px}
+.article{border-radius:18px;padding:clamp(18px,3vw,26px)}
+.article .a-kicker{font-size:10px}
+.article h3{font-size:clamp(21px,3vw,26px);margin:8px 0 4px}
+.article .a-time{font-size:12px;margin-bottom:14px}
+.article p{font-size:14.5px;margin:0 0 11px}
+.article p:first-of-type::first-letter{font-size:36px;margin:3px 7px 0 0}
+.kernsatz{border-radius:13px;padding:14px 16px;margin:16px 0}
+.kernsatz small{font-size:10px;margin-bottom:5px}
+.kernsatz p{font-size:17px}
+.kernsatz p::first-letter{font-size:17px!important}
+.praxis{border-radius:13px;padding:13px 16px}
+.praxis small{font-size:10px;margin-bottom:5px}
+.praxis p{font-size:13.5px}
+.article-nav{gap:8px;margin-top:18px;padding-top:14px}
+.timer-sec{border-radius:20px;padding:clamp(20px,3.5vw,32px)}
+.timer-grid{gap:28px}
+.phases{margin:16px 0 0;gap:6px}
+.phases li{gap:10px;border-radius:11px;padding:9px 12px;font-size:13.5px}
+.phases li b{min-width:96px}
+.phases li .sec{font-size:11px;min-width:46px}
+.ring-wrap{width:min(190px,58vw)}
+.ring-center .t{font-size:44px}
+.ring-center .t small{font-size:17px}
+.ring-center .phase-label{font-size:11px;min-height:16px}
+.timer-btns{gap:8px;margin-top:16px}
+.timer-done{margin-top:10px;font-size:13.5px;min-height:20px}
+.tabs{padding:4px}
+.tab{padding:8px 14px;font-size:13px}
+.check-card{border-radius:18px;padding:clamp(18px,3vw,26px);margin-top:16px}
+.check-head{gap:10px;margin-bottom:6px}
+.check-head h3{font-size:21px}
+.check-count{font-size:12px;padding:5px 10px}
+.check-intro{font-size:14px;margin:0 0 14px}
+.check-card .bar{margin-bottom:12px!important}
+.check-items{gap:7px}
+.check-item{gap:10px;border-radius:12px;padding:11px 12px;font-size:14px;line-height:1.45}
+.check-box{width:21px;height:21px;border-radius:6px;font-size:13px}
+.check-text span{font-size:13px}
+.check-foot{margin-top:14px;gap:10px}
+.check-msg{font-size:13.5px}
+footer{padding:20px 0 26px}
+.foot-row{gap:10px;margin-bottom:12px}
+.foot-row a{font-size:13px;padding:8px 5px}
+.disclaimer{font-size:12px;line-height:1.6}
+@media(max-width:880px){
+  .reader-grid{grid-template-columns:1fr;gap:12px}
+  .hero-grid{gap:20px}
+}
+@media(max-width:640px){
+  section{padding:24px 0}
+  .wrap{padding:0 12px}
+  nav .wrap{padding:0 8px}
+  .hero{padding:20px 0 24px}
+  .hero p.sub{font-size:14px}
+  .hero-meta{gap:8px 18px}
+  .hero-meta div b{font-size:18px}
+  .book{width:min(150px,46vw)}
+  .book-text{padding:15px 13px 12px 19px}
+  .book-text h3{font-size:17px}
+  .book-text .bt-sub{font-size:9.5px;max-width:104px}
+  .reader-head{display:block}
+  .progress-box{max-width:none;margin-top:12px}
+  .article{padding:16px}
+  .tab{padding:8px 11px;font-size:12.5px}
+}
+section[id]{scroll-margin-top:54px}
+.praxis p::first-letter{font-family:inherit;font-size:inherit;float:none;margin:0;color:inherit}
 </style>
 </head>
 <body>
@@ -234,10 +303,9 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;background:var(--pap
       <span><b>ELITE PROOF</b><small>Trading Psychology · Edition 2</small></span>
     </a>
     <div class="nav-links">
-      <a href="#kapitel">Kapitel</a>
       <a href="#regel">20-Sekunden-Regel</a>
       <a href="#checklisten">Checklisten</a>
-      <a class="nav-cta" href="#legends">EP Legends</a>
+      <a class="nav-cta" href="#kapitel">Kapitel 1 lesen</a>
     </div>
   </div>
 </nav>
@@ -245,7 +313,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;background:var(--pap
 <header class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
-      <span class="pill"><i></i> Statt PDF — als Website lesen</span>
+      <span class="pill"><i></i> ELITE PROOF · Edition 2</span>
       <h1>Trading<br><em>Psychology</em></h1>
       <p class="sub">Warum gute Entscheidungen wichtiger sind als ein einzelnes Ergebnis — und wie du deinen Prozess so baust, dass Disziplin nicht von deiner Tagesform abhängt.</p>
       <div class="hero-ctas">
@@ -274,44 +342,14 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;background:var(--pap
 </header>
 
 <main>
-  <!-- Telegram -> Website -->
-  <section style="padding-top:8px">
-    <div class="wrap">
-      <div class="flow">
-        <span class="eyebrow">So kommt der Leser hierher</span>
-        <h2 style="margin-top:12px">Ein Button in Telegram.<br>Die Website macht den Rest.</h2>
-        <div class="flow-steps">
-          <div class="flow-step">
-            <div class="n">1</div>
-            <b>Telegram-Katalog öffnen</b>
-            <p>Im ELITE-PROOF-Bot tippt der Leser auf „Trading Psychology E-Book“ — wie bisher.</p>
-          </div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-step">
-            <div class="n">2</div>
-            <b>Button führt auf einen Link</b>
-            <p>Statt einer PDF-Datei öffnet der Button diese Website. Keine eigene Domain nötig: GitHub Pages oder Cloudflare Pages geben eine kostenlose Adresse.</p>
-            <span class="url-chip">eliteproof<span>.github.io</span>/trading-psychology</span>
-          </div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-step">
-            <div class="n">3</div>
-            <b>Lesen wie in einer App</b>
-            <p>Kapitel-Navigation, Fortschritt, Timer und Checklisten — direkt am Handy, ohne Download und ohne Zoom im PDF.</p>
-          </div>
-        </div>
-        <p class="flow-note"><b>Der Vorteil:</b> Ein Link lässt sich jederzeit aktualisieren. Neue Edition, korrigierter Text, neues Kapitel — der Telegram-Button bleibt gleich, die Website dahinter wird einfach ersetzt. Eine eigene Domain kann später dazukommen, ist für den Start aber nicht nötig.</p>
-      </div>
-    </div>
-  </section>
 
   <!-- Reader -->
-  <section id="kapitel" style="padding-top:16px">
+  <section id="kapitel" style="padding-top:8px">
     <div class="wrap">
       <div class="reader-head">
         <div>
           <span class="eyebrow">Die 8 Kapitel</span>
-          <h2 style="margin-top:12px">Lies es wie ein Buch.<br><em>Nur bequemer.</em></h2>
+          <h2 style="margin-top:8px">Acht Kapitel.<br><em>Ein Prozess.</em></h2>
         </div>
         <div class="progress-box" aria-live="polite">
           <div class="pb-top"><span>Dein Fortschritt</span><b id="progress-label">0 von 8 Kapiteln</b></div>
@@ -326,13 +364,13 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;background:var(--pap
   </section>
 
   <!-- 20s rule -->
-  <section id="regel" style="padding-top:16px">
+  <section id="regel" style="padding-top:8px">
     <div class="wrap">
       <div class="timer-sec">
         <div class="timer-grid">
           <div>
-            <span class="eyebrow" style="color:#d8bc82">Interaktiv · Kapitel 5</span>
-            <h2 style="margin-top:12px">Die <em>20-Sekunden-Regel</em></h2>
+            <span class="eyebrow" style="color:#d8bc82">Kapitel 5</span>
+            <h2 style="margin-top:8px">Die <em>20-Sekunden-Regel</em></h2>
             <p class="lead">Vor jedem Trade: 20 Sekunden Stopp. Kein Klick aus dem Impuls. Vier kurze Prüfungen trennen eine Entscheidung von einer Reaktion.</p>
             <ul class="phases" id="phases">
               <li data-phase="0"><span class="sec">0–5 s</span><b>Atmen</b><span>Hände weg von der Maus. Einmal ruhig durchatmen.</span></li>
@@ -364,11 +402,11 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;background:var(--pap
   </section>
 
   <!-- Checklists -->
-  <section id="checklisten" style="padding-top:16px">
+  <section id="checklisten" style="padding-top:8px;padding-bottom:40px">
     <div class="wrap">
       <span class="eyebrow">Zum Abhaken</span>
-      <h2 style="margin:12px 0 12px">Checklisten für jede Session</h2>
-      <p class="lead" style="margin:0 0 26px">Im PDF sind Checklisten nur Text. Hier tippst du sie Punkt für Punkt ab — vor, während und nach der Session.</p>
+      <h2 style="margin:8px 0 8px">Checklisten für jede Session</h2>
+      <p class="lead" style="margin:0 0 16px">Vor, während und nach der Session — Punkt für Punkt abhaken, statt dich auf dein Gedächtnis zu verlassen.</p>
       <div class="tabs" role="tablist" aria-label="Checkliste auswählen">
         <button class="tab active" type="button" data-list="vor">Vor der Session</button>
         <button class="tab" type="button" data-list="waehrend">Währenddessen</button>
@@ -378,60 +416,6 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;background:var(--pap
     </div>
   </section>
 
-  <!-- EP Legends / Telegram -->
-  <section id="legends" style="padding-top:16px">
-    <div class="wrap">
-      <span class="eyebrow">Wie ELITE PROOF aufgebaut ist</span>
-      <h2 style="margin:12px 0 12px">Telegram ist der Einstieg.<br><em>EP Legends ist die Hauptsache.</em></h2>
-      <p class="lead" style="margin:0 0 30px">Die Intelligence ist kostenlos und öffentlich. Die bezahlte Community ist der Ort, an dem aus Wissen ein gelebter Prozess wird.</p>
-      <div class="legends-grid">
-        <div class="legends-card">
-          <span class="tag">Bezahlte Community</span>
-          <h3>EP <em>Legends</em></h3>
-          <p>Für Trader, die nicht mehr allein vor dem Chart sitzen wollen: Austausch auf Augenhöhe, ehrliches Feedback zum eigenen Prozess und Live-Review statt Signal-Gruppe.</p>
-          <ul class="legends-list">
-            <li><b>Austausch</b><span>Mit Tradern, die denselben Prozess arbeiten wie du.</span></li>
-            <li><b>Journal-Check</b><span>Feedback zu deinen Einträgen — Entscheidungsqualität statt Ergebnis.</span></li>
-            <li><b>Live-Review</b><span>Sessions gemeinsam nachbesprechen und Fehlermuster erkennen.</span></li>
-            <li><b>EP Concept</b><span>Das Lernsystem hinter ELITE PROOF, Schritt für Schritt.</span></li>
-          </ul>
-          <a class="btn btn-gold" href="https://calendly.com/eliteeproof/elite-proof-bewerbung-fit-call" target="_blank" rel="noopener">Fit-Call buchen →</a>
-        </div>
-        <div class="telegram-card">
-          <span class="tag">Kostenloser Einstieg</span>
-          <h3>Telegram-Kanal &amp; Katalog</h3>
-          <p>Hier beginnt alles — ohne Bezahlung und ohne Verkaufsdruck. Der Kanal ist Magazin und Beweis, der Bot ist die Tür zu allen kostenlosen Inhalten.</p>
-          <ul>
-            <li>Morning Brief, News und Tagesfazit zu EUR/USD und Gold</li>
-            <li>Dieses E-Book und weitere kostenlose Inhalte im Katalog</li>
-            <li>Free Template und FREE Trading-Fundament</li>
-            <li>Keine Signale, keine Gewinnversprechen</li>
-          </ul>
-          <a class="btn btn-ghost" href="https://t.me/elite_proof" target="_blank" rel="noopener">Kostenlos in Telegram starten</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section style="padding-top:0">
-    <div class="wrap">
-      <div class="faq">
-        <div>
-          <b>Braucht man dafür eine eigene Domain?</b>
-          <p>Nein. GitHub Pages und Cloudflare Pages stellen eine kostenlose Adresse bereit. Eine eigene Domain kann später einfach darauf zeigen.</p>
-        </div>
-        <div>
-          <b>Was passiert mit der PDF?</b>
-          <p>Sie kann als Download bestehen bleiben. Die Website ist die bequemere Leseansicht am Handy — mit Navigation, Fortschritt und interaktiven Elementen.</p>
-        </div>
-        <div>
-          <b>Kann man Inhalte später ändern?</b>
-          <p>Ja. Die Website wird aktualisiert, der Telegram-Button zeigt weiter auf dieselbe Adresse. Kein neues PDF, kein neuer Link.</p>
-        </div>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer>
@@ -441,11 +425,10 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;background:var(--pap
       <div>
         <a href="#kapitel">Kapitel</a>
         <a href="#regel">20-Sekunden-Regel</a>
-        <a href="#legends">EP Legends</a>
-        <a href="https://t.me/elite_proof" target="_blank" rel="noopener">Telegram</a>
+        <a href="#checklisten">Checklisten</a>
       </div>
     </div>
-    <p class="disclaimer"><b>Disclaimer:</b> Diese Seite ist eine Beispielansicht, wie das E-Book „ELITE PROOF Trading Psychology Edition 2“ als Website aussehen kann. Die Inhalte dienen ausschließlich der allgemeinen Information und Weiterbildung. Sie sind keine Anlageberatung, keine Aufforderung zum Kauf oder Verkauf von Finanzinstrumenten und enthalten keine Signale und keine Gewinnversprechen. Trading ist mit erheblichen Risiken verbunden und kann zum Verlust des eingesetzten Kapitals führen. Triff deine Entscheidungen eigenverantwortlich und hole bei Bedarf unabhängigen fachlichen Rat ein.</p>
+    <p class="disclaimer"><b>Hinweis:</b> Die Inhalte dienen ausschließlich der allgemeinen Information und Weiterbildung. Sie sind keine Anlageberatung, keine Aufforderung zum Kauf oder Verkauf von Finanzinstrumenten und enthalten keine Signale und keine Gewinnversprechen. Trading ist mit erheblichen Risiken verbunden und kann zum Verlust des eingesetzten Kapitals führen. Triff deine Entscheidungen eigenverantwortlich und hole bei Bedarf unabhängigen fachlichen Rat ein.</p>
   </div>
 </footer>
 
@@ -468,7 +451,7 @@ var CHAPTERS=[
  kern:"Du tradest nie nur den Chart. Du tradest immer auch deinen Zustand.",
  praxis:"Bewerte vor der nächsten Session Schlaf, Stress und Ruhe jeweils von 1 bis 10. Liegt ein Wert unter 5, gilt: beobachten statt handeln — und das im Journal vermerken."},
 {title:"Ein Prozess, der Disziplin unterstützt",sub:"Regeln, die auch an schlechten Tagen halten",time:"ca. 5 Min. Lesezeit",
- body:["Disziplin ist kein Charakterzug, den man hat oder nicht hat. Sie ist das Ergebnis eines Prozesses, der gute Entscheidungen leicht und schlechte schwer macht. Wer sich jeden Tag neu motivieren muss, hat kein Disziplinproblem, sondern ein Systemproblem.","Ein tragfähiger Prozess ist schriftlich, kurz und prüfbar: Wann handle ich, was handle ich, wie viel riskiere ich, wann höre ich auf? Dazu kommt die 20-Sekunden-Regel vor jedem Trade — eine eingebaute Bremse zwischen Impuls und Klick, die du auf dieser Seite direkt testen kannst.","Wichtig ist auch, was der Prozess an schlechten Tagen tut: Tagesverlust-Limit, Pause nach Verlustserie, fester Session-Abschluss. Regeln, die nur an guten Tagen gelten, sind keine Regeln, sondern Absichten."],
+ body:["Disziplin ist kein Charakterzug, den man hat oder nicht hat. Sie ist das Ergebnis eines Prozesses, der gute Entscheidungen leicht und schlechte schwer macht. Wer sich jeden Tag neu motivieren muss, hat kein Disziplinproblem, sondern ein Systemproblem.","Ein tragfähiger Prozess ist schriftlich, kurz und prüfbar: Wann handle ich, was handle ich, wie viel riskiere ich, wann höre ich auf? Dazu kommt die 20-Sekunden-Regel vor jedem Trade — eine eingebaute Bremse zwischen Impuls und Klick.","Wichtig ist auch, was der Prozess an schlechten Tagen tut: Tagesverlust-Limit, Pause nach Verlustserie, fester Session-Abschluss. Regeln, die nur an guten Tagen gelten, sind keine Regeln, sondern Absichten."],
  kern:"Willenskraft schwankt. Ein guter Prozess trägt dich auch an den Tagen, an denen sie fehlt.",
  praxis:"Schreibe deinen Prozess auf eine Seite: Zeiten, Setups, Risiko pro Trade, Tageslimit, Pausenregel. Was nicht auf dieser Seite steht, wird nicht gehandelt."},
 {title:"Journal, Messung und Praxisfälle",sub:"Was du nicht misst, kannst du nicht verbessern",time:"ca. 5 Min. Lesezeit",
@@ -478,7 +461,7 @@ var CHAPTERS=[
 {title:"Dein tägliches Entscheidungsprotokoll",sub:"Zehn Minuten, die den Tag strukturieren",time:"ca. 4 Min. Lesezeit",
  body:["Das Entscheidungsprotokoll ist die tägliche Klammer um alles aus den vorherigen Kapiteln. Vor der Session: Lage, Plan und Zustand festhalten. Während der Session: nur ausführen, was vorher entschieden wurde. Nach der Session: kurz und ehrlich auswerten, ohne den Tag schönzureden.","Der Wert liegt in der Reihenfolge. Wer seine Entscheidungen vorher aufschreibt, kann hinterher nicht mehr behaupten, es sei genau so geplant gewesen. Das Protokoll macht Selbsttäuschung schwer und Fortschritt sichtbar.","Zehn Minuten reichen: fünf vor der Session, fünf danach. Entscheidend ist nicht die Länge, sondern dass kein Tag ohne Protokoll bleibt — auch und gerade die schlechten nicht."],
  kern:"Was vorher aufgeschrieben ist, kann hinterher nicht umgedeutet werden.",
- praxis:"Nutze ab morgen die drei Checklisten auf dieser Seite als Protokoll: vor der Session abhaken, währenddessen prüfen, danach auswerten. Ein Satz pro Punkt genügt."},
+ praxis:"Nutze ab morgen die drei Session-Checklisten als Protokoll: vor der Session abhaken, währenddessen prüfen, danach auswerten. Ein Satz pro Punkt genügt."},
 {title:"30 Tage für einen besseren Prozess",sub:"Ein Monat, ein Ziel: Regeltreue",time:"ca. 4 Min. Lesezeit",
  body:["Dreißig Tage sind zu kurz, um ein Konto zu verwandeln — aber lang genug, um ein Verhalten zu verändern. Darum hat dieser Plan nur ein Ziel: Regeltreue. Nicht mehr Gewinn, nicht mehr Trades, sondern dreißig Tage, in denen dein Prozess gilt.","Die Wochen bauen aufeinander auf: erst beobachten und protokollieren, dann die 20-Sekunden-Regel und die Checklisten fest verankern, dann die eigene größte Selbstsabotage gezielt bearbeiten, und am Ende auswerten, was sich messbar verändert hat.","Am Tag 30 steht kein Urteil über dein Konto, sondern über deinen Prozess: Wo bist du treuer geworden, wo brichst du noch ein, und welche eine Regel nimmst du in den nächsten Monat mit? Wer das beantworten kann, hat mehr gewonnen als mit einem Zufallstreffer."],
  kern:"30 Tage Regeltreue verändern mehr als 30 Tage Ergebnisjagd.",
@@ -533,7 +516,7 @@ function openChapter(i,scroll){
     openChapter(current,false);
   });
   if(scroll){
-    var y=articleEl.getBoundingClientRect().top+window.pageYOffset-84;
+    var y=articleEl.getBoundingClientRect().top+window.pageYOffset-56;
     window.scrollTo({top:y,behavior:'smooth'});
   }
 }
@@ -602,7 +585,7 @@ paintTimer();
 var LISTS={
  vor:{title:"Vor der Session",intro:"Fünf Minuten Vorbereitung entscheiden, ob du heute einen Plan ausführst — oder auf den Markt reagierst.",
   items:[["Zustand ehrlich bewerten","Schlaf, Stress und Ruhe von 1 bis 10. Unter 5 heißt: beobachten statt handeln."],
-         ["Lage und Termine kennen","Was zählt heute für EUR/USD und Gold — und welcher Termin kann die Lage bewegen?"],
+         ["Termine kennen","Stehen heute Termine an, die deine Session bewegen können — und wie gehst du damit um?"],
          ["Plan schriftlich festhalten","Welche Setups handle ich heute, welche ausdrücklich nicht?"],
          ["Risiko vorab festlegen","Positionsgröße, Stopp und Tagesverlust-Limit stehen, bevor der Chart offen ist."],
          ["Ablenkungen weg","Handy lautlos, keine fremden Gewinn-Screenshots, keine Dauer-News."]]},
