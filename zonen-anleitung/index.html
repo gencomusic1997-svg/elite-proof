@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Zonen Anleitung — ELITE PROOF</title>
+<meta name="description" content="ELITE PROOF Zonen Anleitung als E-Book-Website: Short aus der oberen Zone, Short aus der unteren Zone, Gemischter-Trend-Regel und drei Setups — mit Charts, die automatisch abspielen und sich pro Punkt antippen lassen.">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f4; --paper:#ffffff; --ink:#121d17; --muted:#55645b; --faint:#85938a;
+  --green:#0e3527; --green2:#17573f; --sage:#e8efe9; --sage2:#cfded2;
+  --gold:#a98548; --gold2:#c9a25a; --gold-soft:#f4edda; --line:#e2e7e0; --line2:#d2dbd1;
+  --panel:#0c261c; --panel2:#103023;
+  --shadow:0 30px 70px -28px rgba(14,53,39,.38),0 6px 20px -8px rgba(14,53,39,.16);
+  --r:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Manrope",system-ui,sans-serif;font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden}
+button{font-family:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--green2);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:"Newsreader",Georgia,serif;font-weight:500;line-height:1.1;margin:0;letter-spacing:-.012em}
+h2{font-size:clamp(34px,5.2vw,50px)}
+h2 em,h1 em{font-style:italic;color:var(--green2)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--green2)}
+.eyebrow::before{content:"";width:26px;height:1.5px;background:var(--gold)}
+section{padding:84px 0}
+@media(max-width:640px){section{padding:58px 0}.wrap{padding:0 18px}}
+
+/* Scroll-Fortschritt + Nav */
+#scrollbar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--green2),var(--gold2));z-index:60}
+nav{position:sticky;top:0;z-index:50;background:rgba(246,247,244,.88);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding-top:6px;padding-bottom:6px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;min-height:44px;min-width:0}
+.brand-mark{width:35px;height:35px;border-radius:10px;background:linear-gradient(150deg,var(--green2),var(--green));color:#e6cd96;display:grid;place-items:center;font-family:"Newsreader",serif;font-size:17px;font-weight:600;flex:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.brand b{font-size:13.5px;letter-spacing:.14em;white-space:nowrap}
+.brand small{display:block;font-size:11px;color:var(--muted);letter-spacing:.05em;font-weight:600;white-space:nowrap}
+.nav-links{display:flex;gap:5px;align-items:center;flex:none}
+.nav-links a{text-decoration:none;font-size:13.5px;font-weight:800;color:var(--muted);min-width:40px;height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);display:inline-flex;align-items:center;justify-content:center;transition:all .25s}
+.nav-links a:hover{color:var(--green);border-color:var(--sage2);background:var(--sage)}
+.nav-links a.current{background:var(--green);border-color:var(--green);color:#f0e3c2}
+@media(max-width:560px){nav .brand b,nav .brand small{display:none}.nav-links a{min-width:36px;padding:0 8px;font-size:12.5px;height:38px}}
+
+/* Reveal — nur Elemente unterhalb des Viewports werden versteckt (JS setzt .armed) */
+.js .reveal.armed{opacity:0;transform:translateY(24px)}
+.js .reveal{transition:opacity .65s ease,transform .65s cubic-bezier(.22,.8,.3,1)}
+.js .reveal.d1{transition-delay:.07s}.js .reveal.d2{transition-delay:.14s}.js .reveal.d3{transition-delay:.21s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.hero .reveal{animation:rise .85s cubic-bezier(.22,.8,.3,1) both}
+.hero .reveal.d1{animation-delay:.08s}.hero .reveal.d2{animation-delay:.16s}.hero .reveal.d3{animation-delay:.24s}
+
+/* Hero */
+.hero{position:relative;padding:64px 0 76px;overflow:hidden;background:
+  radial-gradient(820px 460px at 92% -12%,#e6efe7 0%,transparent 62%),
+  radial-gradient(620px 420px at -12% 38%,#f1ead6 0%,transparent 55%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--line2),transparent)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center;position:relative;z-index:1}
+@media(max-width:880px){.hero-grid{grid-template-columns:1fr;gap:48px}}
+.pill{display:inline-flex;gap:9px;align-items:center;background:rgba(255,255,255,.85);border:1px solid var(--line2);border-radius:999px;padding:7px 15px;font-size:12.5px;font-weight:800;letter-spacing:.06em;color:var(--green)}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--gold);flex:none}
+h1{font-size:clamp(52px,8vw,84px);margin:22px 0 20px}
+.hero p.sub{font-size:19px;color:var(--muted);max-width:520px;margin:0 0 30px;line-height:1.6}
+.btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:800;font-size:15px;padding:15px 26px;border-radius:999px;border:1px solid transparent;transition:transform .15s,box-shadow .2s,background .2s;min-height:50px}
+.btn:active{transform:scale(.98)}
+.btn-green{background:linear-gradient(160deg,var(--green2),var(--green));color:#fff;box-shadow:0 16px 32px -14px rgba(14,53,39,.6),inset 0 1px 0 rgba(255,255,255,.2)}
+.btn-green:hover{box-shadow:0 20px 38px -14px rgba(14,53,39,.65),inset 0 1px 0 rgba(255,255,255,.2)}
+.btn-ghost{background:var(--paper);border-color:var(--line2);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--green2)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:12px 44px;margin-top:40px;padding-top:26px;border-top:1px solid var(--line)}
+.hero-meta div b{display:block;font-family:"Newsreader",serif;font-size:30px;font-weight:600;line-height:1;color:var(--green)}
+.hero-meta div span{display:block;margin-top:6px;font-size:11.5px;color:var(--muted);font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+
+/* Buch-Cover */
+.book-stage{display:flex;justify-content:center;perspective:1400px;position:relative}
+.book-stage::before{content:"";position:absolute;width:min(430px,88vw);aspect-ratio:1;border:1px solid var(--sage2);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-52%);opacity:.65}
+.book-stage::after{content:"";position:absolute;width:min(340px,72vw);aspect-ratio:1;border:1px dashed #dcc79c;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-52%);opacity:.7}
+.book{position:relative;z-index:1;width:min(322px,76vw);aspect-ratio:2/3;border-radius:5px 18px 18px 5px;overflow:hidden;background:linear-gradient(165deg,#174733,#0a2a1f 72%);box-shadow:var(--shadow),-22px 30px 50px -22px rgba(14,53,39,.45);transform:rotateY(-8deg) rotateX(1deg)}
+.book::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.34),transparent 9%,transparent 90%,rgba(255,255,255,.09));z-index:3;pointer-events:none}
+.book::after{content:"";position:absolute;top:0;bottom:0;left:14px;width:1px;background:rgba(216,188,130,.4);z-index:3}
+.book svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:52%}
+.book-text{position:absolute;inset:0;z-index:2;padding:32px 30px 28px 38px;display:flex;flex-direction:column;color:#eef4ef}
+.book-text .bt-top{font-size:11px;font-weight:800;letter-spacing:.26em}
+.book-text .bt-top span{color:#d8bc82}
+.book-text .bt-rule{width:44px;height:1.5px;background:var(--gold2);margin:18px 0 0}
+.book-text h3{font-size:41px;margin-top:16px;color:#fff;line-height:1.04}
+.book-text h3 em{font-style:italic;color:#d8bc82}
+.book-text .bt-sub{margin-top:12px;font-size:13.5px;font-weight:600;color:#b9cdc1;max-width:200px;line-height:1.55}
+.book-text .bt-bottom{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;font-size:11px;font-weight:800;letter-spacing:.18em}
+.book-text .bt-bottom .ed{background:rgba(216,188,130,.16);color:#e6cd96;border:1px solid rgba(216,188,130,.5);padding:5px 11px;border-radius:999px;letter-spacing:.1em}
+
+/* Übersicht — Editorial-Index */
+.reader-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:36px}
+.progress-box{min-width:230px;flex:1;max-width:330px}
+.progress-box .pb-top{display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:var(--muted);margin-bottom:9px}
+.progress-box .pb-top b{color:var(--green)}
+.bar{height:6px;background:var(--sage);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green2),var(--gold2));border-radius:999px;transition:width .6s cubic-bezier(.22,.8,.3,1)}
+.chapter-list{border-top:1px solid var(--line2)}
+.ch-row{display:flex;gap:20px;align-items:center;text-decoration:none;padding:21px 10px;border-bottom:1px solid var(--line);transition:background .25s,padding-left .25s}
+.ch-row:hover{background:rgba(255,255,255,.75);padding-left:18px}
+.ch-num{flex:none;width:52px;font-family:"Newsreader",serif;font-size:31px;font-weight:500;color:var(--faint);line-height:1;text-align:center;transition:color .3s;position:relative}
+.ch-row.done .ch-num{color:var(--gold)}
+.ch-row .ch-t{font-weight:800;font-size:17.5px;line-height:1.35;letter-spacing:-.01em}
+.ch-row .ch-s{display:block;font-size:13.5px;color:var(--muted);font-weight:600;margin-top:2px}
+.ch-row .ch-arrow{margin-left:auto;color:var(--gold);font-weight:800;font-size:19px;flex:none;transition:transform .25s}
+.ch-row:hover .ch-arrow{transform:translateX(4px)}
+@media(max-width:560px){.ch-num{width:40px;font-size:26px}.ch-row{gap:14px;padding:18px 4px}.ch-row .ch-t{font-size:16px}}
+
+/* Kapitel */
+.chapter{scroll-margin-top:80px;position:relative}
+.chapter + .chapter{border-top:1px solid var(--line)}
+.ch-head{max-width:780px;margin-bottom:40px;position:relative}
+.ch-ghost{position:absolute;right:-6px;top:-58px;font-family:"Newsreader",serif;font-style:italic;font-size:150px;line-height:1;color:transparent;-webkit-text-stroke:1px var(--sage2);pointer-events:none;user-select:none}
+@media(max-width:700px){.ch-ghost{font-size:96px;top:-34px;right:0;opacity:.7}}
+.ch-head .intro{font-size:18.5px;color:var(--muted);margin:16px 0 0;max-width:620px}
+.chip{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:5px 12px;background:var(--gold-soft);color:#7a5c26;vertical-align:middle;margin-left:10px;white-space:nowrap;border:1px solid #e6d9b8}
+.abfolge{font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 18px;color:var(--faint)}
+.closing{display:flex;align-items:center;gap:16px;font-family:"Newsreader",serif;font-size:clamp(23px,3.4vw,29px);font-weight:600;color:var(--green);margin:38px 0 0}
+.closing::before{content:"";width:38px;height:1.5px;background:var(--gold);flex:none}
+.to-next{display:inline-flex;align-items:center;gap:8px;margin-top:26px;font-weight:800;font-size:14.5px;color:var(--green2);text-decoration:none;padding:10px 2px;min-height:44px;border-bottom:1.5px solid var(--sage2);transition:border-color .2s,gap .2s}
+.to-next:hover{border-color:var(--gold);gap:12px}
+
+/* Charts: automatisch abspielen, Punkte antippen, Replay */
+.chart-step{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#93ab9c;white-space:nowrap}
+.chart-step b{color:#e6cd96}
+.diagram svg{width:100%;height:auto;display:block}
+.step-n{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line2);display:grid;place-items:center;font-weight:800;font-size:14px;color:var(--muted);background:var(--paper);transition:background .35s,color .35s,border-color .35s}
+
+/* SVG-Chart (dunkles Panel) */
+.zone.gold{fill:rgba(201,162,90,.20)}
+.zone.sage{fill:rgba(53,181,127,.15)}
+.range-band{fill:rgba(255,255,255,.045)}
+.zone-edge{stroke-width:1.4}
+.zone-edge.gold{stroke:rgba(216,188,130,.75)}
+.zone-edge.sage{stroke:rgba(120,205,165,.6)}
+.zone-name{font-family:"Manrope",sans-serif;font-size:15px;font-weight:800;letter-spacing:.14em}
+.zone-name.gold{fill:#e0c48c}.zone-name.sage{fill:#9fd4b8}.zone-name.dim{fill:#7e968a}
+.grid-l{stroke:rgba(255,255,255,.055);stroke-width:1}
+.grid-v{stroke:rgba(255,255,255,.035);stroke-width:1}
+.candle .body.c-up{fill:#35b57f}.candle .body.c-down{fill:#d96a5a}
+.candle .wick{stroke-width:2.2;stroke-linecap:round}
+.candle .wick.c-up{stroke:#35b57f}.candle .wick.c-down{stroke:#d96a5a}
+.liq-line{stroke:var(--gold2);stroke-width:1.8;stroke-dasharray:7 6}
+.struct-line{stroke:#8fa89a;stroke-width:1.8;stroke-dasharray:7 6}
+.price-line{stroke:rgba(230,205,150,.55);stroke-width:1.4;stroke-dasharray:3 6;transition:all .7s cubic-bezier(.4,0,.2,1)}
+.svg-label{font-family:"Manrope",sans-serif;font-size:15.5px;font-weight:700}
+.svg-label.dim{fill:#93ab9c}
+.leader{stroke:rgba(230,205,150,.65);stroke-width:1.5;stroke-dasharray:4 4}
+.chip-bg{fill:rgba(8,28,20,.88);stroke-width:1.2}
+.chip-bg.gold{stroke:rgba(216,188,130,.7)}
+.chip-bg.green{stroke:rgba(120,205,165,.7)}
+.chip-bg.plain{stroke:rgba(255,255,255,.28)}
+.chip-bg.red{stroke:rgba(217,106,90,.7)}
+.chip-tx{font-family:"Manrope",sans-serif;font-size:15px;font-weight:800}
+.chip-tx.gold{fill:#ecd9ab}.chip-tx.green{fill:#b7e3cb}.chip-tx.plain{fill:#dbe7de}.chip-tx.red{fill:#f0bcae}
+.cursor-dot{fill:#0c261c;stroke:#e6cd96;stroke-width:2.6}
+.entry-dot{fill:var(--gold2);stroke:#fff7e0;stroke-width:2.2}
+.pulse{fill:none;stroke:var(--gold2);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.55);opacity:.9}70%{transform:scale(1.9);opacity:0}100%{transform:scale(1.9);opacity:0}}
+.pause-ring{fill:none;stroke:var(--gold2);stroke-width:2.2;stroke-dasharray:5 6}
+.arrow{fill:none;stroke-width:3.4;stroke-linecap:round}
+.arrow.up{stroke:#35b57f}.arrow.down{stroke:#d96a5a}
+.js .fade-el{opacity:0;transform:translateY(8px);transition:opacity .55s ease,transform .55s ease}
+.js .fade-el.on{opacity:1;transform:none}
+.js .only-el{opacity:0;transition:opacity .4s ease}
+.js .only-el.on{opacity:1}
+svg .fade-el{transform-box:fill-box}
+.js .diagram .draw{stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1s cubic-bezier(.4,0,.2,1)}
+.js .diagram .fade-el.on .draw,.js .diagram .draw.on{stroke-dashoffset:0}
+
+/* Diagramme + anklickbare Punkte (alle Kapitel) */
+.diagram{background:linear-gradient(170deg,var(--panel2),var(--panel) 70%);border:1px solid #1d4634;border-radius:26px;padding:20px 20px 8px;box-shadow:0 34px 64px -32px rgba(12,38,28,.6),inset 0 1px 0 rgba(255,255,255,.07)}
+.diagram-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.diagram-bar .chart-step b{color:#e6cd96}
+.replay{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#dbe7de;font-size:12.5px;font-weight:800;border-radius:999px;padding:8px 14px;min-height:36px;transition:background .2s}
+.replay:hover{background:rgba(255,255,255,.14)}
+.setup-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:start}
+@media(max-width:920px){.setup-grid{display:block}.setup-grid .diagram{margin-bottom:24px}}
+ol.plain-steps{margin:0;padding:0;list-style:none;display:grid;gap:11px}
+ol.plain-steps li{margin:0}
+.plain-step{display:flex;gap:15px;align-items:flex-start;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 20px;font-size:16.5px;line-height:1.55;color:var(--ink);transition:border-color .3s,box-shadow .3s,opacity .3s}
+.plain-step .step-n{width:32px;height:32px;font-size:13.5px;margin-top:1px}
+.plain-step .pt{display:block;font-family:"Newsreader",Georgia,serif;font-size:19px;font-weight:600;color:var(--green);line-height:1.25;margin-bottom:2px}
+.plain-step:hover{border-color:var(--sage2)}
+.plain-step.active{border-color:var(--sage2);box-shadow:0 18px 38px -26px rgba(14,53,39,.5)}
+.plain-step.active .step-n{background:var(--green);border-color:var(--green);color:#f0e3c2}
+.plain-step.entry{border-color:#e2d2ae;background:#fdfaf1}
+.plain-step.entry.active .step-n{background:var(--gold);border-color:var(--gold);color:#fff}
+.rule-sentence{font-family:"Newsreader",serif;font-size:clamp(25px,3.8vw,34px);line-height:1.42;color:var(--green);margin:0}
+.rule-sentence b{color:var(--ink);font-weight:600}
+
+
+.anim-chart{border-radius:14px;overflow:hidden;background:#fff;margin:4px 0 14px;box-shadow:0 14px 34px -18px rgba(0,0,0,.55)}
+.anim-chart.dark{background:#0b1220}
+.anim-chart.portrait{max-width:440px;margin-left:auto;margin-right:auto}
+.anim-chart svg{display:block;width:100%;height:auto}
+
+/* Original-Charts */
+figure.orig{margin:40px 0 0}
+.orig-frame{border-radius:22px;overflow:hidden;border:1px solid var(--line2);background:var(--paper);box-shadow:0 26px 52px -34px rgba(14,53,39,.45)}
+.orig-btn{display:block;width:100%;padding:0;margin:0;border:0;background:#fff;cursor:zoom-in;position:relative}
+.orig-btn img{display:block;width:100%;height:auto}
+.orig-btn .zoom{position:absolute;right:14px;bottom:14px;width:42px;height:42px;border-radius:50%;background:rgba(12,38,28,.82);color:#f0e3c2;display:grid;place-items:center;font-size:19px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+figure.orig figcaption{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:14px 20px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted);font-weight:700;background:var(--paper)}
+figure.orig figcaption b{color:var(--green)}
+@media(min-width:921px){.orig-narrow{max-width:620px}}
+
+/* Footer + Lightbox */
+footer{border-top:1px solid var(--line);padding:48px 0 60px;background:var(--paper)}
+.foot-row{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;margin-bottom:18px}
+.foot-row .brand b{font-size:13px}
+.disc{font-size:14px;color:var(--muted);margin:0}
+.lightbox{position:fixed;inset:0;z-index:80;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(8,24,17,.93);padding:20px}
+.lightbox.open{display:flex}
+.lightbox img{max-width:100%;max-height:calc(100dvh - 130px);object-fit:contain;border-radius:12px;background:#fff}
+.lb-cap{color:#cfe0d4;font-size:14px;font-weight:700;text-align:center}
+.lb-close{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:14px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center}
+
+@media print{
+  nav,#scrollbar,.lightbox,.replay{display:none!important}
+  .js .reveal.armed,.js .fade-el,.js .only-el{opacity:1!important;transform:none!important}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .js .reveal.armed{opacity:1;transform:none}
+}
+</style>
+</head>
+<body id="top">
+<div id="scrollbar"></div>
+
+<nav aria-label="Kapitel">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><span class="brand-mark">E</span><span><b>ELITE PROOF</b><small>Zonen Anleitung</small></span></a>
+    <div class="nav-links">
+      <a href="#setup-a" data-nav="1" aria-label="Kapitel 1: Short aus der oberen Zone">A</a>
+      <a href="#setup-b" data-nav="2" aria-label="Kapitel 2: Short aus der unteren Zone">B</a>
+      <a href="#gemischter-trend" data-nav="3" aria-label="Kapitel 3: Gemischter Trend">Regel</a>
+      <a href="#setup-1" data-nav="4" aria-label="Kapitel 4: Liquidity Sweep und Reversal">1</a>
+      <a href="#setup-2" data-nav="5" aria-label="Kapitel 5: Breakout und Retest">2</a>
+      <a href="#setup-3" data-nav="6" aria-label="Kapitel 6: Trend-Pullback">3</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill reveal"><i></i>ELITE PROOF · E-Book</span>
+      <h1 class="reveal d1">Zonen<br><em>Anleitung</em></h1>
+      <p class="sub reveal d2">Short aus der oberen Zone. Short aus der unteren Zone. Drei Setups. Jeder Chart spielt automatisch ab. Tippe auf einen Punkt, um jeden Schritt einzeln zu sehen — von der Zone bis zum Einstieg.</p>
+      <div class="hero-ctas reveal d3">
+        <a class="btn btn-green" href="#setup-a">Kapitel 1 lesen ↓</a>
+        <a class="btn btn-ghost" href="#uebersicht">Zur Übersicht</a>
+      </div>
+      <div class="hero-meta reveal d3">
+        <div><b>2</b><span>Zonen-Setups</span></div>
+        <div><b>1</b><span>Regel</span></div>
+        <div><b>3</b><span>Setups</span></div>
+      </div>
+    </div>
+    <div class="book-stage reveal d2" aria-hidden="true">
+      <div class="book">
+        <svg viewBox="0 0 340 340" preserveAspectRatio="xMidYMax slice">
+          <rect x="0" y="86" width="340" height="40" fill="rgba(201,162,90,.20)"/>
+          <line x1="0" y1="86" x2="340" y2="86" stroke="rgba(216,188,130,.7)" stroke-width="1.4"/>
+          <line x1="0" y1="126" x2="340" y2="126" stroke="rgba(216,188,130,.7)" stroke-width="1.4"/>
+          <g class="candle"><line class="wick c-up" x1="41.0" y1="268" x2="41.0" y2="304"/><rect class="body c-up" x="34.0" y="272" width="14" height="28" rx="2"/></g>
+          <g class="candle"><line class="wick c-up" x1="65.0" y1="242" x2="65.0" y2="276"/><rect class="body c-up" x="58.0" y="246" width="14" height="26" rx="2"/></g>
+          <g class="candle"><line class="wick c-down" x1="89.0" y1="242" x2="89.0" y2="266"/><rect class="body c-down" x="82.0" y="246" width="14" height="16" rx="2"/></g>
+          <g class="candle"><line class="wick c-up" x1="113.0" y1="218" x2="113.0" y2="266"/><rect class="body c-up" x="106.0" y="222" width="14" height="40" rx="2"/></g>
+          <g class="candle"><line class="wick c-up" x1="137.0" y1="192" x2="137.0" y2="226"/><rect class="body c-up" x="130.0" y="196" width="14" height="26" rx="2"/></g>
+          <g class="candle"><line class="wick c-down" x1="161.0" y1="192" x2="161.0" y2="218"/><rect class="body c-down" x="154.0" y="196" width="14" height="18" rx="2"/></g>
+          <g class="candle"><line class="wick c-up" x1="185.0" y1="168" x2="185.0" y2="218"/><rect class="body c-up" x="178.0" y="172" width="14" height="42" rx="2"/></g>
+          <g class="candle"><line class="wick c-up" x1="209.0" y1="136" x2="209.0" y2="176"/><rect class="body c-up" x="202.0" y="140" width="14" height="32" rx="2"/></g>
+          <g class="candle"><line class="wick c-up" x1="233.0" y1="62" x2="233.0" y2="144"/><rect class="body c-up" x="226.0" y="108" width="14" height="32" rx="2"/></g>
+          <g class="candle"><line class="wick c-down" x1="257.0" y1="104" x2="257.0" y2="150"/><rect class="body c-down" x="250.0" y="108" width="14" height="38" rx="2"/></g>
+          <g class="candle"><line class="wick c-down" x1="281.0" y1="142" x2="281.0" y2="200"/><rect class="body c-down" x="274.0" y="146" width="14" height="50" rx="2"/></g>
+          <g class="candle"><line class="wick c-down" x1="305.0" y1="192" x2="305.0" y2="252"/><rect class="body c-down" x="298.0" y="196" width="14" height="52" rx="2"/></g>
+        </svg>
+        <div class="book-text">
+          <div class="bt-top">ELITE <span>PROOF</span></div>
+          <div class="bt-rule"></div>
+          <h3>Zonen<br><em>Anleitung</em></h3>
+          <p class="bt-sub">Obere Zone. Untere Zone. Drei Setups.</p>
+          <div class="bt-bottom"><span>E-BOOK</span><span class="ed">6 KAPITEL</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="uebersicht" style="scroll-margin-top:80px">
+  <div class="wrap">
+    <div class="reader-head">
+      <div>
+        <span class="eyebrow">Übersicht</span>
+        <h2 style="margin-top:14px">Lies es wie ein Buch.<br><em>Nur bequemer.</em></h2>
+      </div>
+      <div class="progress-box" aria-live="polite">
+        <div class="pb-top"><span>Dein Fortschritt</span><b id="progress-label">0 von 6 Kapiteln</b></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+    </div>
+    <div class="chapter-list">
+      <a class="ch-row" data-ch="1" href="#setup-a"><span class="ch-num">A</span><span><span class="ch-t">Short aus der oberen Zone</span><span class="ch-s">Kapitel 1 · Priorität 1 · Pullback-Short</span></span><span class="ch-arrow">→</span></a>
+      <a class="ch-row" data-ch="2" href="#setup-b"><span class="ch-num">B</span><span><span class="ch-t">Short aus der unteren Zone</span><span class="ch-s">Kapitel 2 · Priorität 2 · Break-and-Retest-Short</span></span><span class="ch-arrow">→</span></a>
+      <a class="ch-row" data-ch="3" href="#gemischter-trend"><span class="ch-num">≡</span><span><span class="ch-t">Gemischter Trend</span><span class="ch-s">Kapitel 3 · Die Regel</span></span><span class="ch-arrow">→</span></a>
+      <a class="ch-row" data-ch="4" href="#setup-1"><span class="ch-num">1</span><span><span class="ch-t">Liquidity Sweep &amp; Reversal</span><span class="ch-s">Kapitel 4 · Setup 1</span></span><span class="ch-arrow">→</span></a>
+      <a class="ch-row" data-ch="5" href="#setup-2"><span class="ch-num">2</span><span><span class="ch-t">Breakout &amp; Retest</span><span class="ch-s">Kapitel 5 · Setup 2</span></span><span class="ch-arrow">→</span></a>
+      <a class="ch-row" data-ch="6" href="#setup-3"><span class="ch-num">3</span><span><span class="ch-t">Trend-Pullback</span><span class="ch-s">Kapitel 6 · Setup 3</span></span><span class="ch-arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Kapitel 1 · Setup A ============ -->
+<section class="chapter" id="setup-a" data-chapter="1">
+  <div class="wrap">
+    <div class="ch-head">
+      <span class="ch-ghost" aria-hidden="true">A</span>
+      <span class="eyebrow">Kapitel 1 · Setup A</span>
+      <h2 style="margin-top:14px">Short aus der <em>oberen Zone</em><span class="chip">Priorität 1</span></h2>
+      <p class="intro">Hier suchst du einen Short nach einem Rücklauf gegen den Haupttrend.</p>
+    </div>
+
+    <div class="setup-grid" data-setup>
+      <div class="diagram" data-diagram data-stages="6">
+        <div class="diagram-bar"><span class="chart-step">Schritt <b data-cur>1</b> von 6</span><button class="replay" type="button" data-replay aria-label="Animation erneut abspielen">↻ Erneut abspielen</button></div>
+        <div class="anim-chart"><svg viewBox="0 0 760 400" role="img" aria-label="Nachgezeichnete Animation zu Setup A: Supply Zone, Liquidity Sweep, Perfect Sell Entry und Bearish Move wie im Originalbild">
+<rect width="760" height="400" fill="#ffffff"/>
+<g class="fade-el" data-from="1"><rect x="118" y="76" width="502" height="60" fill="#f19189"/><text x="628" y="92" font-size="14" font-weight="800" fill="#222" font-family="Manrope,sans-serif">Supply Zone</text></g>
+<g class="fade-el" data-from="1" style="transition-delay:0.00s"><line x1="18.0" y1="278" x2="18.0" y2="303" stroke="#0a9e3f" stroke-width="2.4"/><rect x="12.0" y="286" width="12" height="6" fill="#0a9e3f"/></g><g class="fade-el" data-from="1" style="transition-delay:0.06s"><line x1="37.5" y1="261" x2="37.5" y2="300" stroke="#0a9e3f" stroke-width="2.4"/><rect x="31.5" y="272" width="12" height="14" fill="#0a9e3f"/></g><g class="fade-el" data-from="1" style="transition-delay:0.12s"><line x1="57.0" y1="258" x2="57.0" y2="308" stroke="#e8112d" stroke-width="2.4"/><rect x="51.0" y="272" width="12" height="28" fill="#e8112d"/></g><g class="fade-el" data-from="1" style="transition-delay:0.18s"><line x1="76.5" y1="292" x2="76.5" y2="367" stroke="#e8112d" stroke-width="2.4"/><rect x="70.5" y="300" width="12" height="56" fill="#e8112d"/></g><g class="fade-el" data-from="1" style="transition-delay:0.24s"><line x1="96.0" y1="319" x2="96.0" y2="370" stroke="#0a9e3f" stroke-width="2.4"/><rect x="90.0" y="330" width="12" height="26" fill="#0a9e3f"/></g><g class="fade-el" data-from="1" style="transition-delay:0.00s"><line x1="115.5" y1="292" x2="115.5" y2="338" stroke="#0a9e3f" stroke-width="2.4"/><rect x="109.5" y="306" width="12" height="24" fill="#0a9e3f"/></g><g class="fade-el" data-from="1" style="transition-delay:0.06s"><line x1="135.0" y1="274" x2="135.0" y2="317" stroke="#0a9e3f" stroke-width="2.4"/><rect x="129.0" y="282" width="12" height="24" fill="#0a9e3f"/></g><g class="fade-el" data-from="1" style="transition-delay:0.12s"><line x1="154.5" y1="245" x2="154.5" y2="296" stroke="#0a9e3f" stroke-width="2.4"/><rect x="148.5" y="256" width="12" height="26" fill="#0a9e3f"/></g><g class="fade-el" data-from="1" style="transition-delay:0.18s"><line x1="174.0" y1="214" x2="174.0" y2="264" stroke="#0a9e3f" stroke-width="2.4"/><rect x="168.0" y="228" width="12" height="28" fill="#0a9e3f"/></g><g class="fade-el" data-from="1" style="transition-delay:0.24s"><line x1="193.5" y1="188" x2="193.5" y2="239" stroke="#0a9e3f" stroke-width="2.4"/><rect x="187.5" y="196" width="12" height="32" fill="#0a9e3f"/></g><g class="fade-el" data-from="1" style="transition-delay:0.00s"><line x1="213.0" y1="139" x2="213.0" y2="210" stroke="#0a9e3f" stroke-width="2.4"/><rect x="207.0" y="150" width="12" height="46" fill="#0a9e3f"/></g><g class="fade-el" data-from="1" style="transition-delay:0.06s"><line x1="232.5" y1="78" x2="232.5" y2="158" stroke="#0a9e3f" stroke-width="2.4"/><rect x="226.5" y="92" width="12" height="58" fill="#0a9e3f"/></g><g class="fade-el" data-from="2" style="transition-delay:0.12s"><line x1="252.0" y1="76" x2="252.0" y2="103" stroke="#0a9e3f" stroke-width="2.4"/><rect x="246.0" y="84" width="12" height="8" fill="#0a9e3f"/></g><g class="fade-el" data-from="2" style="transition-delay:0.18s"><line x1="271.5" y1="73" x2="271.5" y2="132" stroke="#e8112d" stroke-width="2.4"/><rect x="265.5" y="84" width="12" height="34" fill="#e8112d"/></g><g class="fade-el" data-from="2" style="transition-delay:0.24s"><line x1="291.0" y1="104" x2="291.0" y2="172" stroke="#e8112d" stroke-width="2.4"/><rect x="285.0" y="118" width="12" height="46" fill="#e8112d"/></g><g class="fade-el" data-from="2" style="transition-delay:0.00s"><line x1="310.5" y1="156" x2="310.5" y2="217" stroke="#e8112d" stroke-width="2.4"/><rect x="304.5" y="164" width="12" height="42" fill="#e8112d"/></g><g class="fade-el" data-from="2" style="transition-delay:0.06s"><line x1="330.0" y1="195" x2="330.0" y2="238" stroke="#e8112d" stroke-width="2.4"/><rect x="324.0" y="206" width="12" height="18" fill="#e8112d"/></g><g class="fade-el" data-from="2" style="transition-delay:0.12s"><line x1="349.5" y1="182" x2="349.5" y2="232" stroke="#0a9e3f" stroke-width="2.4"/><rect x="343.5" y="196" width="12" height="28" fill="#0a9e3f"/></g><g class="fade-el" data-from="2" style="transition-delay:0.18s"><line x1="369.0" y1="164" x2="369.0" y2="207" stroke="#0a9e3f" stroke-width="2.4"/><rect x="363.0" y="172" width="12" height="24" fill="#0a9e3f"/></g><g class="fade-el" data-from="2" style="transition-delay:0.24s"><line x1="388.5" y1="161" x2="388.5" y2="200" stroke="#e8112d" stroke-width="2.4"/><rect x="382.5" y="172" width="12" height="14" fill="#e8112d"/></g><g class="fade-el" data-from="2" style="transition-delay:0.00s"><line x1="408.0" y1="144" x2="408.0" y2="194" stroke="#0a9e3f" stroke-width="2.4"/><rect x="402.0" y="158" width="12" height="28" fill="#0a9e3f"/></g><g class="fade-el" data-from="2" style="transition-delay:0.06s"><line x1="427.5" y1="130" x2="427.5" y2="169" stroke="#0a9e3f" stroke-width="2.4"/><rect x="421.5" y="138" width="12" height="20" fill="#0a9e3f"/></g><g class="fade-el" data-from="2" style="transition-delay:0.12s"><line x1="447.0" y1="109" x2="447.0" y2="152" stroke="#0a9e3f" stroke-width="2.4"/><rect x="441.0" y="120" width="12" height="18" fill="#0a9e3f"/></g><g class="fade-el" data-from="2" style="transition-delay:0.18s"><line x1="466.5" y1="90" x2="466.5" y2="128" stroke="#0a9e3f" stroke-width="2.4"/><rect x="460.5" y="104" width="12" height="16" fill="#0a9e3f"/></g><g class="fade-el" data-from="2" style="transition-delay:0.24s"><line x1="486.0" y1="64" x2="486.0" y2="115" stroke="#0a9e3f" stroke-width="2.4"/><rect x="480.0" y="72" width="12" height="32" fill="#0a9e3f"/></g><g class="fade-el" data-from="2" style="transition-delay:0.00s"><line x1="505.5" y1="53" x2="505.5" y2="86" stroke="#0a9e3f" stroke-width="2.4"/><rect x="499.5" y="64" width="12" height="8" fill="#0a9e3f"/></g><g class="fade-el" data-from="3" style="transition-delay:0.06s"><line x1="525.0" y1="50" x2="525.0" y2="96" stroke="#e8112d" stroke-width="2.4"/><rect x="519.0" y="64" width="12" height="24" fill="#e8112d"/></g><g class="fade-el" data-from="3" style="transition-delay:0.12s"><line x1="544.5" y1="80" x2="544.5" y2="115" stroke="#e8112d" stroke-width="2.4"/><rect x="538.5" y="88" width="12" height="16" fill="#e8112d"/></g><g class="fade-el" data-from="3" style="transition-delay:0.18s"><line x1="564.0" y1="93" x2="564.0" y2="154" stroke="#e8112d" stroke-width="2.4"/><rect x="558.0" y="104" width="12" height="36" fill="#e8112d"/></g><g class="fade-el" data-from="3" style="transition-delay:0.24s"><line x1="583.5" y1="126" x2="583.5" y2="190" stroke="#e8112d" stroke-width="2.4"/><rect x="577.5" y="140" width="12" height="42" fill="#e8112d"/></g><g class="fade-el" data-from="4" style="transition-delay:0.00s"><line x1="603.0" y1="174" x2="603.0" y2="239" stroke="#e8112d" stroke-width="2.4"/><rect x="597.0" y="182" width="12" height="46" fill="#e8112d"/></g><g class="fade-el" data-from="4" style="transition-delay:0.06s"><line x1="622.5" y1="217" x2="622.5" y2="282" stroke="#e8112d" stroke-width="2.4"/><rect x="616.5" y="228" width="12" height="40" fill="#e8112d"/></g><g class="fade-el" data-from="4" style="transition-delay:0.12s"><line x1="642.0" y1="224" x2="642.0" y2="276" stroke="#0a9e3f" stroke-width="2.4"/><rect x="636.0" y="238" width="12" height="30" fill="#0a9e3f"/></g><g class="fade-el" data-from="5" style="transition-delay:0.18s"><line x1="661.5" y1="206" x2="661.5" y2="249" stroke="#0a9e3f" stroke-width="2.4"/><rect x="655.5" y="214" width="12" height="24" fill="#0a9e3f"/></g><g class="fade-el" data-from="5" style="transition-delay:0.24s"><line x1="681.0" y1="203" x2="681.0" y2="250" stroke="#e8112d" stroke-width="2.4"/><rect x="675.0" y="214" width="12" height="22" fill="#e8112d"/></g><g class="fade-el" data-from="5" style="transition-delay:0.00s"><line x1="700.5" y1="222" x2="700.5" y2="272" stroke="#e8112d" stroke-width="2.4"/><rect x="694.5" y="236" width="12" height="28" fill="#e8112d"/></g><g class="fade-el" data-from="6" style="transition-delay:0.06s"><line x1="720.0" y1="256" x2="720.0" y2="303" stroke="#e8112d" stroke-width="2.4"/><rect x="714.0" y="264" width="12" height="28" fill="#e8112d"/></g><g class="fade-el" data-from="6" style="transition-delay:0.12s"><line x1="739.5" y1="259" x2="739.5" y2="306" stroke="#0a9e3f" stroke-width="2.4"/><rect x="733.5" y="270" width="12" height="22" fill="#0a9e3f"/></g>
+<g class="fade-el" data-from="2"><rect x="368" y="16" width="129" height="27" rx="6" fill="#fff" stroke="#bbb"/><text x="432" y="34" font-size="13.5" font-weight="600" fill="#333" text-anchor="middle" font-family="Manrope,sans-serif">Liquidity Sweep</text><path d="M432,43 L500,58" stroke="#999" fill="none" stroke-width="1.4"/></g>
+<g class="fade-el" data-from="6"><rect x="492" y="42" width="188" height="27" rx="6" fill="#fff" stroke="#bbb"/><text x="586" y="60" font-size="13.5" font-weight="600" fill="#333" text-anchor="middle" font-family="Manrope,sans-serif">Your Perfect Sell Entry</text><path d="M586,69 L522,82" stroke="#999" fill="none" stroke-width="1.4"/></g>
+<g class="fade-el" data-from="3"><rect x="348" y="232" width="107" height="27" rx="6" fill="#fff" stroke="#bbb"/><text x="401" y="250" font-size="13.5" font-weight="600" fill="#333" text-anchor="middle" font-family="Manrope,sans-serif">Bearish Move</text><path d="M401,259 L470,204" stroke="#999" fill="none" stroke-width="1.4"/></g>
+<g class="fade-el" data-from="6"><circle cx="522" cy="80" r="18" fill="none" stroke="#a98548" stroke-width="3"/><circle cx="522" cy="80" r="4" fill="#a98548"/></g>
+</svg></div>
+      </div>
+      <div>
+        <p class="abfolge">Meine gewünschte Abfolge</p>
+        <ol class="plain-steps">
+        <li><button class="plain-step active" type="button" data-stage-btn="1"><span class="step-n">1</span><span><span class="pt">Obere Zone</span>Preis erreicht <strong>obere Watchdog-Zone</strong>.</span></button></li>
+        <li><button class="plain-step" type="button" data-stage-btn="2"><span class="step-n">2</span><span><span class="pt">Liquidität abgeholt</span><strong>Liquidität</strong> oberhalb lokaler Hochs wird abgeholt.</span></button></li>
+        <li><button class="plain-step" type="button" data-stage-btn="3"><span class="step-n">3</span><span><span class="pt">Abwärtsbewegung</span>Verkäufer zeigen sich durch eine deutliche <strong>Abwärtsbewegung</strong>.</span></button></li>
+        <li><button class="plain-step" type="button" data-stage-btn="4"><span class="step-n">4</span><span><span class="pt">Struktur bricht</span>Lokale <strong>Marktstruktur bricht</strong> nach unten.</span></button></li>
+        <li><button class="plain-step" type="button" data-stage-btn="5"><span class="step-n">5</span><span><span class="pt">Rücklauf</span><strong>Rücklauf</strong> an die gebrochene Mikrostruktur.</span></button></li>
+        <li><button class="plain-step entry" type="button" data-stage-btn="6"><span class="step-n">6</span><span><span class="pt">Short-Einstieg</span></span></button></li>
+        </ol>
+      </div>
+    </div>
+
+    <p class="closing">Das ist dein Pullback-Short.</p>
+    <a class="to-next" href="#setup-b">Weiter zu Kapitel 2 →</a>
+  </div>
+</section>
+
+<!-- ============ Kapitel 2 · Setup B ============ -->
+<section class="chapter" id="setup-b" data-chapter="2">
+  <div class="wrap">
+    <div class="ch-head">
+      <span class="ch-ghost" aria-hidden="true">B</span>
+      <span class="eyebrow">Kapitel 2 · Setup B</span>
+      <h2 style="margin-top:14px">Short aus der <em>unteren Zone</em><span class="chip">Priorität 2</span></h2>
+      <p class="intro">Hier suchst du die Fortsetzung des Haupttrends.</p>
+    </div>
+
+    <div class="setup-grid" data-setup>
+      <div class="diagram" data-diagram data-stages="7">
+        <div class="diagram-bar"><span class="chart-step">Schritt <b data-cur>1</b> von 7</span><button class="replay" type="button" data-replay aria-label="Animation erneut abspielen">↻ Erneut abspielen</button></div>
+        <div class="anim-chart"><svg viewBox="0 0 760 400" role="img" aria-label="Nachgezeichnete Animation zu Setup B: Key Level, Break und Retest im Downtrend wie im Originalbild">
+<rect width="760" height="400" fill="#ffffff"/>
+<g class="fade-el" data-from="1"><rect x="92" y="146" width="268" height="11" fill="#3b6fe0"/><rect x="248" y="220" width="420" height="11" fill="#3b6fe0"/></g>
+<g class="fade-el" data-from="1" style="transition-delay:0.00s"><line x1="61.0" y1="182" x2="61.0" y2="229" stroke="#159a8c" stroke-width="2.4"/><rect x="54.0" y="192" width="14" height="24" fill="#159a8c"/></g><g class="fade-el" data-from="1" style="transition-delay:0.06s"><line x1="86.0" y1="179" x2="86.0" y2="240" stroke="#e04a3a" stroke-width="2.4"/><rect x="79.0" y="192" width="14" height="32" fill="#e04a3a"/></g><g class="fade-el" data-from="1" style="transition-delay:0.12s"><line x1="111.0" y1="160" x2="111.0" y2="234" stroke="#159a8c" stroke-width="2.4"/><rect x="104.0" y="176" width="14" height="48" fill="#159a8c"/></g><g class="fade-el" data-from="1" style="transition-delay:0.18s"><line x1="136.0" y1="128" x2="136.0" y2="189" stroke="#159a8c" stroke-width="2.4"/><rect x="129.0" y="138" width="14" height="38" fill="#159a8c"/></g><g class="fade-el" data-from="1" style="transition-delay:0.24s"><line x1="161.0" y1="87" x2="161.0" y2="154" stroke="#159a8c" stroke-width="2.4"/><rect x="154.0" y="100" width="14" height="38" fill="#159a8c"/></g><g class="fade-el" data-from="1" style="transition-delay:0.00s"><line x1="186.0" y1="60" x2="186.0" y2="110" stroke="#159a8c" stroke-width="2.4"/><rect x="179.0" y="76" width="14" height="24" fill="#159a8c"/></g><g class="fade-el" data-from="1" style="transition-delay:0.06s"><line x1="211.0" y1="54" x2="211.0" y2="89" stroke="#159a8c" stroke-width="2.4"/><rect x="204.0" y="64" width="14" height="12" fill="#159a8c"/></g><g class="fade-el" data-from="1" style="transition-delay:0.12s"><line x1="236.0" y1="51" x2="236.0" y2="104" stroke="#e04a3a" stroke-width="2.4"/><rect x="229.0" y="64" width="14" height="24" fill="#e04a3a"/></g><g class="fade-el" data-from="1" style="transition-delay:0.18s"><line x1="261.0" y1="72" x2="261.0" y2="130" stroke="#e04a3a" stroke-width="2.4"/><rect x="254.0" y="88" width="14" height="32" fill="#e04a3a"/></g><g class="fade-el" data-from="1" style="transition-delay:0.24s"><line x1="286.0" y1="110" x2="286.0" y2="169" stroke="#e04a3a" stroke-width="2.4"/><rect x="279.0" y="120" width="14" height="36" fill="#e04a3a"/></g><g class="fade-el" data-from="2" style="transition-delay:0.00s"><line x1="311.0" y1="143" x2="311.0" y2="228" stroke="#e04a3a" stroke-width="2.4"/><rect x="304.0" y="156" width="14" height="56" fill="#e04a3a"/></g><g class="fade-el" data-from="3" style="transition-delay:0.06s"><line x1="336.0" y1="174" x2="336.0" y2="222" stroke="#159a8c" stroke-width="2.4"/><rect x="329.0" y="190" width="14" height="22" fill="#159a8c"/></g><g class="fade-el" data-from="4" style="transition-delay:0.12s"><line x1="361.0" y1="180" x2="361.0" y2="221" stroke="#e04a3a" stroke-width="2.4"/><rect x="354.0" y="190" width="14" height="18" fill="#e04a3a"/></g><g class="fade-el" data-from="4" style="transition-delay:0.18s"><line x1="386.0" y1="195" x2="386.0" y2="250" stroke="#e04a3a" stroke-width="2.4"/><rect x="379.0" y="208" width="14" height="26" fill="#e04a3a"/></g><g class="fade-el" data-from="4" style="transition-delay:0.24s"><line x1="411.0" y1="218" x2="411.0" y2="282" stroke="#e04a3a" stroke-width="2.4"/><rect x="404.0" y="234" width="14" height="38" fill="#e04a3a"/></g><g class="fade-el" data-from="5" style="transition-delay:0.00s"><line x1="436.0" y1="262" x2="436.0" y2="317" stroke="#e04a3a" stroke-width="2.4"/><rect x="429.0" y="272" width="14" height="32" fill="#e04a3a"/></g><g class="fade-el" data-from="5" style="transition-delay:0.06s"><line x1="461.0" y1="291" x2="461.0" y2="340" stroke="#e04a3a" stroke-width="2.4"/><rect x="454.0" y="304" width="14" height="20" fill="#e04a3a"/></g><g class="fade-el" data-from="5" style="transition-delay:0.12s"><line x1="486.0" y1="286" x2="486.0" y2="334" stroke="#159a8c" stroke-width="2.4"/><rect x="479.0" y="302" width="14" height="22" fill="#159a8c"/></g><g class="fade-el" data-from="5" style="transition-delay:0.18s"><line x1="511.0" y1="268" x2="511.0" y2="315" stroke="#159a8c" stroke-width="2.4"/><rect x="504.0" y="278" width="14" height="24" fill="#159a8c"/></g><g class="fade-el" data-from="5" style="transition-delay:0.24s"><line x1="536.0" y1="241" x2="536.0" y2="294" stroke="#159a8c" stroke-width="2.4"/><rect x="529.0" y="254" width="14" height="24" fill="#159a8c"/></g><g class="fade-el" data-from="5" style="transition-delay:0.00s"><line x1="561.0" y1="216" x2="561.0" y2="264" stroke="#159a8c" stroke-width="2.4"/><rect x="554.0" y="232" width="14" height="22" fill="#159a8c"/></g><g class="fade-el" data-from="6" style="transition-delay:0.06s"><line x1="586.0" y1="222" x2="586.0" y2="269" stroke="#e04a3a" stroke-width="2.4"/><rect x="579.0" y="232" width="14" height="24" fill="#e04a3a"/></g><g class="fade-el" data-from="6" style="transition-delay:0.12s"><line x1="611.0" y1="243" x2="611.0" y2="298" stroke="#e04a3a" stroke-width="2.4"/><rect x="604.0" y="256" width="14" height="26" fill="#e04a3a"/></g><g class="fade-el" data-from="6" style="transition-delay:0.18s"><line x1="636.0" y1="266" x2="636.0" y2="318" stroke="#e04a3a" stroke-width="2.4"/><rect x="629.0" y="282" width="14" height="26" fill="#e04a3a"/></g><g class="fade-el" data-from="7" style="transition-delay:0.24s"><line x1="661.0" y1="298" x2="661.0" y2="349" stroke="#e04a3a" stroke-width="2.4"/><rect x="654.0" y="308" width="14" height="28" fill="#e04a3a"/></g><g class="fade-el" data-from="7" style="transition-delay:0.00s"><line x1="686.0" y1="323" x2="686.0" y2="376" stroke="#e04a3a" stroke-width="2.4"/><rect x="679.0" y="336" width="14" height="24" fill="#e04a3a"/></g><g class="fade-el" data-from="7" style="transition-delay:0.06s"><line x1="711.0" y1="344" x2="711.0" y2="384" stroke="#e04a3a" stroke-width="2.4"/><rect x="704.0" y="360" width="14" height="14" fill="#e04a3a"/></g>
+<text class="fade-el" data-from="1" x="300" y="102" font-size="19" font-weight="700" fill="#2f5fd0" font-family="Manrope,sans-serif">Key level/area</text>
+<g class="fade-el" data-from="1"><path d="M348,110 L332,140" stroke="#222" stroke-width="2"/><path d="M332,140 l-3,-11 l11,4 z" fill="#222"/></g>
+<text class="fade-el" data-from="2" x="352" y="168" font-size="16" font-weight="600" fill="#222" font-family="Manrope,sans-serif">retest with</text><text class="fade-el" data-from="2" x="352" y="188" font-size="16" font-weight="600" fill="#222" font-family="Manrope,sans-serif">low momentum</text>
+<g class="fade-el" data-from="2"><path d="M348,172 L282,158" stroke="#222" stroke-width="1.8"/></g>
+<text class="fade-el" data-from="3" x="18" y="224" font-size="14" font-weight="700" fill="#2f5fd0" font-family="Manrope,sans-serif">Candle breaking</text><text class="fade-el" data-from="3" x="18" y="242" font-size="14" font-weight="700" fill="#2f5fd0" font-family="Manrope,sans-serif">with momentum</text>
+<g class="fade-el" data-from="3"><path d="M128,212 L196,168" stroke="#222" stroke-width="1.8"/></g>
+<text class="fade-el" data-from="4" x="292" y="262" font-size="19" font-weight="700" fill="#2f5fd0" font-family="Manrope,sans-serif">break</text>
+<g class="fade-el" data-from="4"><path d="M288,252 L262,238" stroke="#222" stroke-width="1.8"/></g>
+<text class="fade-el" data-from="5" x="578" y="196" font-size="19" font-weight="700" fill="#2f5fd0" font-family="Manrope,sans-serif">key level/area</text>
+<g class="fade-el" data-from="5"><path d="M640,204 L640,216" stroke="#222" stroke-width="2"/><path d="M640,220 l-6,-10 l12,0 z" fill="#222"/></g>
+<text class="fade-el" data-from="6" x="586" y="292" font-size="17" font-weight="700" fill="#2f5fd0" font-family="Manrope,sans-serif">Retest to</text><text class="fade-el" data-from="6" x="586" y="312" font-size="17" font-weight="700" fill="#2f5fd0" font-family="Manrope,sans-serif">key area broken</text>
+<g class="fade-el" data-from="6"><path d="M582,286 L528,238" stroke="#222" stroke-width="1.8"/></g>
+<text class="fade-el" data-from="7" x="52" y="348" font-size="24" font-weight="700" fill="#2f5fd0" font-family="Manrope,sans-serif">Downtrend</text>
+<g class="fade-el" data-from="7"><path d="M118,262 L300,392" stroke="#222" stroke-width="2"/></g>
+</svg></div>
+      </div>
+      <div>
+        <p class="abfolge">Meine gewünschte Abfolge</p>
+        <ol class="plain-steps">
+        <li><button class="plain-step active" type="button" data-stage-btn="1"><span class="step-n">1</span><span><span class="pt">Untere Zone</span>Preis erreicht <strong>untere Watchdog-Zone</strong>.</span></button></li>
+        <li><button class="plain-step" type="button" data-stage-btn="2"><span class="step-n">2</span><span><span class="pt">Nicht blind shorten</span>Nicht blind beim ersten Kontakt shorten.</span></button></li>
+        <li><button class="plain-step" type="button" data-stage-btn="3"><span class="step-n">3</span><span><span class="pt">Bruch unter die Zone</span>Markt <strong>bricht unter die Zone</strong>.</span></button></li>
+        <li><button class="plain-step" type="button" data-stage-btn="4"><span class="step-n">4</span><span><span class="pt">Kerze schließt darunter</span>Eine 5- oder 15-Minuten-Kerze <strong>schließt darunter</strong>.</span></button></li>
+        <li><button class="plain-step" type="button" data-stage-btn="5"><span class="step-n">5</span><span><span class="pt">Zurück an die Zone</span>Preis läuft <strong>zurück an die Zone</strong>.</span></button></li>
+        <li><button class="plain-step" type="button" data-stage-btn="6"><span class="step-n">6</span><span><span class="pt">Zone verteidigt</span>Verkäufer <strong>verteidigen die Zone</strong>.</span></button></li>
+        <li><button class="plain-step entry" type="button" data-stage-btn="7"><span class="step-n">7</span><span><span class="pt">Short-Einstieg</span></span></button></li>
+        </ol>
+      </div>
+    </div>
+
+    <p class="closing">Das ist dein Break-and-Retest-Short.</p>
+    <a class="to-next" href="#gemischter-trend">Weiter zu Kapitel 3 →</a>
+  </div>
+</section>
+
+<!-- ============ Kapitel 3 · Gemischter Trend ============ -->
+<section class="chapter" id="gemischter-trend" data-chapter="3">
+  <div class="wrap">
+    <div class="ch-head">
+      <span class="ch-ghost" aria-hidden="true">≡</span>
+      <span class="eyebrow">Kapitel 3 · Regel</span>
+      <h2 style="margin-top:14px">Gemischter <em>Trend</em></h2>
+    </div>
+    <div class="setup-grid" data-setup>
+      <div class="diagram" data-diagram data-stages="3">
+        <div class="diagram-bar"><span class="chart-step">Schritt <b data-cur>1</b> von 3</span><button class="replay" type="button" data-replay aria-label="Animation erneut abspielen">↻ Erneut abspielen</button></div>
+        <svg viewBox="0 20 640 322" role="img" aria-label="Diagramm: Obere Zone only Longs, untere Zone only Short.">
+          <line class="grid-l" x1="28" y1="90" x2="624" y2="90"/>
+          <line class="grid-l" x1="28" y1="180" x2="624" y2="180"/>
+          <line class="grid-l" x1="28" y1="270" x2="624" y2="270"/>
+          <line class="grid-v" x1="140" y1="24" x2="140" y2="392"/>
+          <line class="grid-v" x1="260" y1="24" x2="260" y2="392"/>
+          <line class="grid-v" x1="380" y1="24" x2="380" y2="392"/>
+          <line class="grid-v" x1="500" y1="24" x2="500" y2="392"/>
+          <rect class="zone gold" x="28" y="36" width="596" height="44"/>
+          <line class="zone-edge gold" x1="28" y1="36" x2="624" y2="36"/>
+          <line class="zone-edge gold" x1="28" y1="80" x2="624" y2="80"/>
+          <text class="zone-name gold" x="44" y="64">OBERE ZONE</text>
+          <rect class="zone sage" x="28" y="280" width="596" height="44"/>
+          <line class="zone-edge sage" x1="28" y1="280" x2="624" y2="280"/>
+          <line class="zone-edge sage" x1="28" y1="324" x2="624" y2="324"/>
+          <text class="zone-name sage" x="44" y="308">UNTERE ZONE</text>
+          <g class="candle fade-el" data-from="1" style="transition-delay:0.00s"><line class="wick c-up" x1="67.5" y1="178" x2="67.5" y2="200"/><rect class="body c-up" x="60.0" y="182" width="15" height="14" rx="2"/></g>
+          <g class="candle fade-el" data-from="1" style="transition-delay:0.05s"><line class="wick c-down" x1="93.5" y1="178" x2="93.5" y2="200"/><rect class="body c-down" x="86.0" y="182" width="15" height="14" rx="2"/></g>
+          <g class="candle fade-el" data-from="1" style="transition-delay:0.10s"><line class="wick c-up" x1="119.5" y1="180" x2="119.5" y2="200"/><rect class="body c-up" x="112.0" y="184" width="15" height="12" rx="2"/></g>
+          <g class="candle fade-el" data-from="1" style="transition-delay:0.15s"><line class="wick c-down" x1="145.5" y1="180" x2="145.5" y2="202"/><rect class="body c-down" x="138.0" y="184" width="15" height="14" rx="2"/></g>
+          <g class="candle fade-el" data-from="1" style="transition-delay:0.20s"><line class="wick c-up" x1="171.5" y1="182" x2="171.5" y2="202"/><rect class="body c-up" x="164.0" y="186" width="15" height="12" rx="2"/></g>
+          <g class="candle fade-el" data-from="1" style="transition-delay:0.25s"><line class="wick c-down" x1="197.5" y1="182" x2="197.5" y2="204"/><rect class="body c-down" x="190.0" y="186" width="15" height="14" rx="2"/></g>
+          <g class="candle fade-el" data-from="1" style="transition-delay:0.00s"><line class="wick c-up" x1="223.5" y1="184" x2="223.5" y2="204"/><rect class="body c-up" x="216.0" y="188" width="15" height="12" rx="2"/></g>
+          <g class="candle fade-el" data-from="1" style="transition-delay:0.05s"><line class="wick c-down" x1="249.5" y1="184" x2="249.5" y2="206"/><rect class="body c-down" x="242.0" y="188" width="15" height="14" rx="2"/></g>
+          <g class="candle fade-el" data-from="1" style="transition-delay:0.10s"><line class="wick c-up" x1="275.5" y1="186" x2="275.5" y2="206"/><rect class="body c-up" x="268.0" y="190" width="15" height="12" rx="2"/></g>
+          <g class="candle fade-el" data-from="1" style="transition-delay:0.15s"><line class="wick c-down" x1="301.5" y1="186" x2="301.5" y2="208"/><rect class="body c-down" x="294.0" y="190" width="15" height="14" rx="2"/></g>
+          <g class="candle fade-el" data-from="1" style="transition-delay:0.20s"><line class="wick c-up" x1="327.5" y1="188" x2="327.5" y2="208"/><rect class="body c-up" x="320.0" y="192" width="15" height="12" rx="2"/></g>
+          <g class="candle fade-el" data-from="1" style="transition-delay:0.25s"><line class="wick c-down" x1="353.5" y1="188" x2="353.5" y2="210"/><rect class="body c-down" x="346.0" y="192" width="15" height="14" rx="2"/></g>
+          <g class="fade-el" data-from="2">
+            <path class="arrow up draw" pathLength="100" d="M520,178 L520,96"/>
+            <path d="M520,84 l-9,18 l18,0 z" fill="#35b57f"/>
+          </g>
+          <g class="fade-el" data-from="2"><rect class="chip-bg green" x="479" y="96" width="127" height="32" rx="9"/><text class="chip-tx green" x="543" y="117" text-anchor="middle">only Longs ↑</text></g>
+          <g class="fade-el" data-from="3">
+            <path class="arrow down draw" pathLength="100" d="M520,222 L520,264"/>
+            <path d="M520,276 l-9,-18 l18,0 z" fill="#d96a5a"/>
+          </g>
+          <g class="fade-el" data-from="3"><rect class="chip-bg red" x="479" y="232" width="127" height="32" rx="9"/><text class="chip-tx red" x="543" y="253" text-anchor="middle">only Short ↓</text></g>
+        </svg>
+      </div>
+      <div style="align-self:center">
+        <p class="rule-sentence">Bei gemischtem Trend obere Zone only <b>Longs</b> und untere Zone only <b>Short</b>.</p>
+        <ol class="plain-steps" style="margin-top:24px">
+          <li><button class="plain-step active" type="button" data-stage-btn="1"><span class="step-n">1</span><span><strong>Gemischter Trend</strong>.</span></button></li>
+          <li><button class="plain-step" type="button" data-stage-btn="2"><span class="step-n">2</span><span>Obere Zone: only <strong>Longs</strong>.</span></button></li>
+          <li><button class="plain-step entry" type="button" data-stage-btn="3"><span class="step-n">3</span><span>Untere Zone: only <strong>Short</strong>.</span></button></li>
+        </ol>
+        <a class="to-next" href="#setup-1">Weiter zu Kapitel 4 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Kapitel 4 · Setup 1 ============ -->
+<section class="chapter" id="setup-1" data-chapter="4">
+  <div class="wrap">
+    <div class="ch-head">
+      <span class="ch-ghost" aria-hidden="true">1</span>
+      <span class="eyebrow">Kapitel 4 · Setup 1</span>
+      <h2 style="margin-top:14px">Liquidity Sweep<br>&amp; <em>Reversal</em></h2>
+    </div>
+    <div class="setup-grid" data-setup>
+      <div class="diagram" data-diagram data-stages="4">
+        <div class="diagram-bar"><span class="chart-step">Schritt <b data-cur>1</b> von 4</span><button class="replay" type="button" data-replay aria-label="Animation erneut abspielen">↻ Erneut abspielen</button></div>
+        <div class="anim-chart dark"><svg viewBox="0 0 760 510" role="img" aria-label="Nachgezeichnete Animation zu Setup 1: Liquidity Sweep am Previous Day High mit Stop Orders und Liquidity Grab wie im Originalbild">
+<rect width="760" height="510" fill="#0b1220"/>
+<text class="fade-el" data-from="1" x="380" y="42" font-size="25" font-weight="700" fill="#e8ecf4" text-anchor="middle" font-family="Manrope,sans-serif">Liquidity Sweep at Previous Day High</text>
+<g class="fade-el" data-from="1"><line x1="18" y1="196" x2="690" y2="196" stroke="#c9d2e0" stroke-width="1.6" stroke-dasharray="7 6"/></g>
+<text class="fade-el" data-from="1" x="84" y="228" font-size="19" font-weight="700" fill="#e8d98a" text-anchor="start" font-family="Manrope,sans-serif">PDH Liquidity</text>
+<text class="fade-el" data-from="1" x="150" y="164" font-size="20" font-weight="700" fill="#e8d98a" text-anchor="start" font-family="Manrope,sans-serif">Stop Orders</text>
+<g class="fade-el" data-from="1" stroke="#e03a3a" stroke-width="3"><path d="M262,186 L262,158 M256,166 L262,156 L268,166" fill="none"/><path d="M296,186 L296,158 M290,166 L296,156 L302,166" fill="none"/><path d="M330,186 L330,158 M324,166 L330,156 L336,166" fill="none"/><path d="M362,186 L362,158 M356,166 L362,156 L368,166" fill="none"/><line x1="248" y1="188" x2="378" y2="188" stroke-dasharray="8 5"/></g>
+<g class="fade-el" data-from="1" style="transition-delay:0.00s"><line x1="24.0" y1="308" x2="24.0" y2="335" stroke="#12a06a" stroke-width="2"/><rect x="20.0" y="314" width="8" height="13" fill="#12a06a"/></g><g class="fade-el" data-from="1" style="transition-delay:0.05s"><line x1="38.6" y1="305" x2="38.6" y2="324" stroke="#12a06a" stroke-width="2"/><rect x="34.6" y="313" width="8" height="4" fill="#12a06a"/></g><g class="fade-el" data-from="1" style="transition-delay:0.10s"><line x1="53.2" y1="282" x2="53.2" y2="319" stroke="#12a06a" stroke-width="2"/><rect x="49.2" y="292" width="8" height="20" fill="#12a06a"/></g><g class="fade-el" data-from="1" style="transition-delay:0.15s"><line x1="67.8" y1="284" x2="67.8" y2="300" stroke="#12a06a" stroke-width="2"/><rect x="63.8" y="290" width="8" height="4" fill="#12a06a"/></g><g class="fade-el" data-from="1" style="transition-delay:0.20s"><line x1="82.4" y1="269" x2="82.4" y2="300" stroke="#12a06a" stroke-width="2"/><rect x="78.4" y="277" width="8" height="13" fill="#12a06a"/></g><g class="fade-el" data-from="1" style="transition-delay:0.25s"><line x1="97.0" y1="252" x2="97.0" y2="283" stroke="#12a06a" stroke-width="2"/><rect x="93.0" y="262" width="8" height="16" fill="#12a06a"/></g><g class="fade-el" data-from="1" style="transition-delay:0.00s"><line x1="111.6" y1="254" x2="111.6" y2="270" stroke="#12a06a" stroke-width="2"/><rect x="107.6" y="260" width="8" height="4" fill="#12a06a"/></g><g class="fade-el" data-from="1" style="transition-delay:0.05s"><line x1="126.2" y1="233" x2="126.2" y2="270" stroke="#12a06a" stroke-width="2"/><rect x="122.2" y="241" width="8" height="19" fill="#12a06a"/></g><g class="fade-el" data-from="1" style="transition-delay:0.10s"><line x1="140.8" y1="228" x2="140.8" y2="247" stroke="#12a06a" stroke-width="2"/><rect x="136.8" y="238" width="8" height="4" fill="#12a06a"/></g><g class="fade-el" data-from="1" style="transition-delay:0.15s"><line x1="155.4" y1="216" x2="155.4" y2="246" stroke="#12a06a" stroke-width="2"/><rect x="151.4" y="222" width="8" height="17" fill="#12a06a"/></g><g class="fade-el" data-from="1" style="transition-delay:0.20s"><line x1="170.0" y1="204" x2="170.0" y2="232" stroke="#12a06a" stroke-width="2"/><rect x="166.0" y="212" width="8" height="10" fill="#12a06a"/></g><g class="fade-el" data-from="1" style="transition-delay:0.25s"><line x1="184.6" y1="198" x2="184.6" y2="218" stroke="#12a06a" stroke-width="2"/><rect x="180.6" y="208" width="8" height="4" fill="#12a06a"/></g><g class="fade-el" data-from="1" style="transition-delay:0.00s"><line x1="199.2" y1="199" x2="199.2" y2="216" stroke="#12a06a" stroke-width="2"/><rect x="195.2" y="205" width="8" height="4" fill="#12a06a"/></g><g class="fade-el" data-from="1" style="transition-delay:0.05s"><line x1="213.8" y1="175" x2="213.8" y2="215" stroke="#12a06a" stroke-width="2"/><rect x="209.8" y="183" width="8" height="23" fill="#12a06a"/></g><g class="fade-el" data-from="1" style="transition-delay:0.10s"><line x1="228.4" y1="164" x2="228.4" y2="189" stroke="#12a06a" stroke-width="2"/><rect x="224.4" y="174" width="8" height="8" fill="#12a06a"/></g><g class="fade-el" data-from="1" style="transition-delay:0.15s"><line x1="243.0" y1="166" x2="243.0" y2="182" stroke="#12a06a" stroke-width="2"/><rect x="239.0" y="172" width="8" height="4" fill="#12a06a"/></g><g class="fade-el" data-from="1" style="transition-delay:0.20s"><line x1="257.6" y1="159" x2="257.6" y2="182" stroke="#12a06a" stroke-width="2"/><rect x="253.6" y="167" width="8" height="4" fill="#12a06a"/></g><g class="fade-el" data-from="1" style="transition-delay:0.25s"><line x1="272.2" y1="141" x2="272.2" y2="173" stroke="#12a06a" stroke-width="2"/><rect x="268.2" y="151" width="8" height="17" fill="#12a06a"/></g><g class="fade-el" data-from="1" style="transition-delay:0.00s"><line x1="286.8" y1="131" x2="286.8" y2="159" stroke="#12a06a" stroke-width="2"/><rect x="282.8" y="137" width="8" height="13" fill="#12a06a"/></g><g class="fade-el" data-from="1" style="transition-delay:0.05s"><line x1="301.4" y1="129" x2="301.4" y2="148" stroke="#e02b35" stroke-width="2"/><rect x="297.4" y="137" width="8" height="4" fill="#e02b35"/></g><g class="fade-el" data-from="1" style="transition-delay:0.10s"><line x1="316.0" y1="101" x2="316.0" y2="144" stroke="#12a06a" stroke-width="2"/><rect x="312.0" y="111" width="8" height="27" fill="#12a06a"/></g><g class="fade-el" data-from="1" style="transition-delay:0.15s"><line x1="330.6" y1="105" x2="330.6" y2="124" stroke="#e02b35" stroke-width="2"/><rect x="326.6" y="111" width="8" height="5" fill="#e02b35"/></g><g class="fade-el" data-from="1" style="transition-delay:0.20s"><line x1="345.2" y1="80" x2="345.2" y2="126" stroke="#12a06a" stroke-width="2"/><rect x="341.2" y="88" width="8" height="28" fill="#12a06a"/></g><g class="fade-el" data-from="1" style="transition-delay:0.25s"><line x1="359.8" y1="62" x2="359.8" y2="94" stroke="#12a06a" stroke-width="2"/><rect x="355.8" y="72" width="8" height="16" fill="#12a06a"/></g><g class="fade-el" data-from="2" style="transition-delay:0.00s"><line x1="374.4" y1="66" x2="374.4" y2="104" stroke="#e02b35" stroke-width="2"/><rect x="370.4" y="72" width="8" height="24" fill="#e02b35"/></g><g class="fade-el" data-from="2" style="transition-delay:0.05s"><line x1="389.0" y1="88" x2="389.0" y2="128" stroke="#e02b35" stroke-width="2"/><rect x="385.0" y="96" width="8" height="22" fill="#e02b35"/></g><g class="fade-el" data-from="2" style="transition-delay:0.10s"><line x1="403.6" y1="108" x2="403.6" y2="151" stroke="#e02b35" stroke-width="2"/><rect x="399.6" y="118" width="8" height="27" fill="#e02b35"/></g><g class="fade-el" data-from="3" style="transition-delay:0.15s"><line x1="418.2" y1="139" x2="418.2" y2="154" stroke="#e02b35" stroke-width="2"/><rect x="414.2" y="145" width="8" height="4" fill="#e02b35"/></g><g class="fade-el" data-from="3" style="transition-delay:0.20s"><line x1="432.8" y1="138" x2="432.8" y2="175" stroke="#e02b35" stroke-width="2"/><rect x="428.8" y="146" width="8" height="19" fill="#e02b35"/></g><g class="fade-el" data-from="3" style="transition-delay:0.25s"><line x1="447.4" y1="155" x2="447.4" y2="184" stroke="#e02b35" stroke-width="2"/><rect x="443.4" y="165" width="8" height="13" fill="#e02b35"/></g><g class="fade-el" data-from="3" style="transition-delay:0.00s"><line x1="462.0" y1="172" x2="462.0" y2="194" stroke="#e02b35" stroke-width="2"/><rect x="458.0" y="178" width="8" height="7" fill="#e02b35"/></g><g class="fade-el" data-from="3" style="transition-delay:0.05s"><line x1="476.6" y1="178" x2="476.6" y2="211" stroke="#e02b35" stroke-width="2"/><rect x="472.6" y="186" width="8" height="15" fill="#e02b35"/></g><g class="fade-el" data-from="3" style="transition-delay:0.10s"><line x1="491.2" y1="191" x2="491.2" y2="211" stroke="#e02b35" stroke-width="2"/><rect x="487.2" y="201" width="8" height="4" fill="#e02b35"/></g><g class="fade-el" data-from="3" style="transition-delay:0.15s"><line x1="505.8" y1="199" x2="505.8" y2="225" stroke="#e02b35" stroke-width="2"/><rect x="501.8" y="205" width="8" height="12" fill="#e02b35"/></g><g class="fade-el" data-from="4" style="transition-delay:0.20s"><line x1="520.4" y1="209" x2="520.4" y2="242" stroke="#e02b35" stroke-width="2"/><rect x="516.4" y="217" width="8" height="15" fill="#e02b35"/></g><g class="fade-el" data-from="4" style="transition-delay:0.25s"><line x1="535.0" y1="222" x2="535.0" y2="259" stroke="#e02b35" stroke-width="2"/><rect x="531.0" y="232" width="8" height="21" fill="#e02b35"/></g><g class="fade-el" data-from="4" style="transition-delay:0.00s"><line x1="549.6" y1="247" x2="549.6" y2="269" stroke="#e02b35" stroke-width="2"/><rect x="545.6" y="253" width="8" height="8" fill="#e02b35"/></g><g class="fade-el" data-from="4" style="transition-delay:0.05s"><line x1="564.2" y1="253" x2="564.2" y2="281" stroke="#e02b35" stroke-width="2"/><rect x="560.2" y="261" width="8" height="10" fill="#e02b35"/></g><g class="fade-el" data-from="4" style="transition-delay:0.10s"><line x1="578.8" y1="261" x2="578.8" y2="294" stroke="#e02b35" stroke-width="2"/><rect x="574.8" y="271" width="8" height="17" fill="#e02b35"/></g><g class="fade-el" data-from="4" style="transition-delay:0.15s"><line x1="593.4" y1="282" x2="593.4" y2="306" stroke="#e02b35" stroke-width="2"/><rect x="589.4" y="288" width="8" height="10" fill="#e02b35"/></g><g class="fade-el" data-from="4" style="transition-delay:0.20s"><line x1="608.0" y1="290" x2="608.0" y2="317" stroke="#e02b35" stroke-width="2"/><rect x="604.0" y="298" width="8" height="10" fill="#e02b35"/></g><g class="fade-el" data-from="4" style="transition-delay:0.25s"><line x1="622.6" y1="297" x2="622.6" y2="334" stroke="#e02b35" stroke-width="2"/><rect x="618.6" y="307" width="8" height="21" fill="#e02b35"/></g><g class="fade-el" data-from="4" style="transition-delay:0.00s"><line x1="637.2" y1="322" x2="637.2" y2="347" stroke="#e02b35" stroke-width="2"/><rect x="633.2" y="328" width="8" height="11" fill="#e02b35"/></g><g class="fade-el" data-from="4" style="transition-delay:0.05s"><line x1="651.8" y1="331" x2="651.8" y2="353" stroke="#e02b35" stroke-width="2"/><rect x="647.8" y="339" width="8" height="4" fill="#e02b35"/></g><g class="fade-el" data-from="4" style="transition-delay:0.10s"><line x1="666.4" y1="333" x2="666.4" y2="367" stroke="#e02b35" stroke-width="2"/><rect x="662.4" y="343" width="8" height="18" fill="#e02b35"/></g>
+<g class="fade-el" data-from="2"><text x="352" y="150" font-size="42" font-weight="900" fill="#fff" font-family="Manrope,sans-serif">✕</text><text x="404" y="150" font-size="42" font-weight="900" fill="#fff" font-family="Manrope,sans-serif">✕</text></g>
+<text class="fade-el" data-from="2" x="492" y="104" font-size="21" font-weight="700" fill="#e8ecf4" text-anchor="start" font-family="Manrope,sans-serif">Liquidity Grab</text>
+<g class="fade-el" data-from="2"><path d="M488,110 C450,118 428,112 414,100" stroke="#c9d2e0" fill="none" stroke-width="1.6"/></g>
+<g class="fade-el" data-from="4"><path d="M520,232 C580,268 606,330 614,388" stroke="#eef2f8" fill="none" stroke-width="5" stroke-linecap="round"/><path d="M614,404 l-16,-26 l30,-4 z" fill="#eef2f8"/></g>
+<g class="fade-el" data-from="1" font-family="Manrope,sans-serif" font-size="14" fill="#aeb9cc"><text x="700" y="120">8.200</text><text x="700" y="200">6.220</text><text x="700" y="262">6.210</text><text x="700" y="322">5.800</text><text x="700" y="392">8.050</text></g>
+<g class="fade-el" data-from="3"><rect x="18" y="472" width="8" height="20" fill="#8a3a3a" opacity=".85"/><rect x="29" y="465" width="8" height="27" fill="#1e7a5c" opacity=".85"/><rect x="40" y="468" width="8" height="24" fill="#1e7a5c" opacity=".85"/><rect x="52" y="478" width="8" height="14" fill="#8a3a3a" opacity=".85"/><rect x="63" y="462" width="8" height="30" fill="#1e7a5c" opacity=".85"/><rect x="74" y="481" width="8" height="11" fill="#1e7a5c" opacity=".85"/><rect x="85" y="475" width="8" height="17" fill="#8a3a3a" opacity=".85"/><rect x="96" y="467" width="8" height="25" fill="#1e7a5c" opacity=".85"/><rect x="108" y="481" width="8" height="11" fill="#1e7a5c" opacity=".85"/><rect x="119" y="473" width="8" height="19" fill="#8a3a3a" opacity=".85"/><rect x="130" y="483" width="8" height="9" fill="#1e7a5c" opacity=".85"/><rect x="141" y="469" width="8" height="23" fill="#1e7a5c" opacity=".85"/><rect x="152" y="467" width="8" height="25" fill="#8a3a3a" opacity=".85"/><rect x="164" y="471" width="8" height="21" fill="#1e7a5c" opacity=".85"/><rect x="175" y="465" width="8" height="27" fill="#1e7a5c" opacity=".85"/><rect x="186" y="477" width="8" height="15" fill="#8a3a3a" opacity=".85"/><rect x="197" y="469" width="8" height="23" fill="#1e7a5c" opacity=".85"/><rect x="208" y="471" width="8" height="21" fill="#1e7a5c" opacity=".85"/><rect x="220" y="471" width="8" height="21" fill="#8a3a3a" opacity=".85"/><rect x="231" y="474" width="8" height="18" fill="#1e7a5c" opacity=".85"/><rect x="242" y="466" width="8" height="26" fill="#1e7a5c" opacity=".85"/><rect x="253" y="463" width="8" height="29" fill="#8a3a3a" opacity=".85"/><rect x="264" y="474" width="8" height="18" fill="#1e7a5c" opacity=".85"/><rect x="276" y="469" width="8" height="23" fill="#1e7a5c" opacity=".85"/><rect x="287" y="483" width="8" height="9" fill="#8a3a3a" opacity=".85"/><rect x="298" y="469" width="8" height="23" fill="#1e7a5c" opacity=".85"/><rect x="309" y="470" width="8" height="22" fill="#1e7a5c" opacity=".85"/><rect x="320" y="462" width="8" height="30" fill="#8a3a3a" opacity=".85"/><rect x="332" y="466" width="8" height="26" fill="#1e7a5c" opacity=".85"/><rect x="343" y="478" width="8" height="14" fill="#1e7a5c" opacity=".85"/><rect x="354" y="476" width="8" height="16" fill="#8a3a3a" opacity=".85"/><rect x="365" y="469" width="8" height="23" fill="#c22e3a" opacity=".85"/><rect x="376" y="484" width="8" height="8" fill="#c22e3a" opacity=".85"/><rect x="388" y="474" width="8" height="18" fill="#c22e3a" opacity=".85"/><rect x="399" y="480" width="8" height="12" fill="#c22e3a" opacity=".85"/><rect x="410" y="481" width="8" height="11" fill="#c22e3a" opacity=".85"/><rect x="421" y="483" width="8" height="9" fill="#c22e3a" opacity=".85"/><rect x="432" y="467" width="8" height="25" fill="#c22e3a" opacity=".85"/><rect x="444" y="481" width="8" height="11" fill="#c22e3a" opacity=".85"/><rect x="455" y="479" width="8" height="13" fill="#c22e3a" opacity=".85"/><rect x="466" y="475" width="8" height="17" fill="#c22e3a" opacity=".85"/><rect x="477" y="465" width="8" height="27" fill="#c22e3a" opacity=".85"/><rect x="488" y="482" width="8" height="10" fill="#c22e3a" opacity=".85"/><rect x="500" y="419" width="8" height="73" fill="#c22e3a" opacity=".85"/><rect x="511" y="417" width="8" height="75" fill="#c22e3a" opacity=".85"/><rect x="522" y="410" width="8" height="82" fill="#c22e3a" opacity=".85"/><rect x="533" y="411" width="8" height="81" fill="#c22e3a" opacity=".85"/><rect x="544" y="410" width="8" height="82" fill="#c22e3a" opacity=".85"/><rect x="556" y="423" width="8" height="69" fill="#c22e3a" opacity=".85"/><rect x="567" y="420" width="8" height="72" fill="#c22e3a" opacity=".85"/><rect x="578" y="476" width="8" height="16" fill="#c22e3a" opacity=".85"/><rect x="589" y="465" width="8" height="27" fill="#c22e3a" opacity=".85"/><rect x="600" y="463" width="8" height="29" fill="#c22e3a" opacity=".85"/><rect x="612" y="481" width="8" height="11" fill="#c22e3a" opacity=".85"/><rect x="623" y="480" width="8" height="12" fill="#c22e3a" opacity=".85"/><rect x="634" y="479" width="8" height="13" fill="#c22e3a" opacity=".85"/><rect x="645" y="479" width="8" height="13" fill="#c22e3a" opacity=".85"/><rect x="656" y="473" width="8" height="19" fill="#c22e3a" opacity=".85"/><rect x="668" y="471" width="8" height="21" fill="#c22e3a" opacity=".85"/><rect x="679" y="478" width="8" height="14" fill="#c22e3a" opacity=".85"/><rect x="690" y="484" width="8" height="8" fill="#c22e3a" opacity=".85"/><rect x="701" y="475" width="8" height="17" fill="#c22e3a" opacity=".85"/><rect x="712" y="476" width="8" height="16" fill="#c22e3a" opacity=".85"/><rect x="724" y="472" width="8" height="20" fill="#c22e3a" opacity=".85"/></g>
+</svg></div>
+      </div>
+      <ol class="plain-steps">
+        <li><button class="plain-step active" type="button" data-stage-btn="1"><span class="step-n">1</span><span><strong>Vortageshoch oder -tief</strong> wird überschritten.</span></button></li>
+        <li><button class="plain-step" type="button" data-stage-btn="2"><span class="step-n">2</span><span>Der Kurs kann sich außerhalb <strong>nicht halten</strong>.</span></button></li>
+        <li><button class="plain-step" type="button" data-stage-btn="3"><span class="step-n">3</span><span><strong>Rückkehr</strong> in die vorherige Range.</span></button></li>
+        <li><button class="plain-step entry" type="button" data-stage-btn="4"><span class="step-n">4</span><span>Bestätigung durch <strong>Marktstrukturwechsel</strong>.</span></button></li>
+      </ol>
+    </div>
+    <a class="to-next" href="#setup-2">Weiter zu Kapitel 5 →</a>
+  </div>
+</section>
+
+<!-- ============ Kapitel 5 · Setup 2 ============ -->
+<section class="chapter" id="setup-2" data-chapter="5">
+  <div class="wrap">
+    <div class="ch-head">
+      <span class="ch-ghost" aria-hidden="true">2</span>
+      <span class="eyebrow">Kapitel 5 · Setup 2</span>
+      <h2 style="margin-top:14px">Breakout<br>&amp; <em>Retest</em></h2>
+    </div>
+    <div class="setup-grid" data-setup>
+      <div class="diagram" data-diagram data-stages="4">
+        <div class="diagram-bar"><span class="chart-step">Schritt <b data-cur>1</b> von 4</span><button class="replay" type="button" data-replay aria-label="Animation erneut abspielen">↻ Erneut abspielen</button></div>
+        <div class="anim-chart dark"><svg viewBox="0 0 760 520" role="img" aria-label="Nachgezeichnete Animation zu Setup 2: Resistance wird Support, Breakout, Retest und Entry wie im Originalbild">
+<rect width="760" height="520" fill="#070812"/>
+<g class="fade-el" data-from="1"><line x1="150" y1="268" x2="470" y2="268" stroke="#c22e3a" stroke-width="2"/></g>
+<g class="fade-el" data-from="2"><line x1="470" y1="268" x2="668" y2="268" stroke="#12a06a" stroke-width="2"/></g>
+<text class="fade-el" data-from="1" x="36" y="274" font-size="19" font-weight="700" fill="#e04a5a" text-anchor="start" font-family="Manrope,sans-serif">Resistance</text>
+<text class="fade-el" data-from="3" x="676" y="274" font-size="19" font-weight="700" fill="#2fbf8f" text-anchor="start" font-family="Manrope,sans-serif">Support</text>
+<g class="fade-el" data-from="1" style="transition-delay:0.00s"><line x1="94.5" y1="340" x2="94.5" y2="434" stroke="#12c94a" stroke-width="2"/><rect x="86.0" y="352" width="17" height="68" fill="#12c94a"/></g><g class="fade-el" data-from="1" style="transition-delay:0.05s"><line x1="121.5" y1="286" x2="121.5" y2="368" stroke="#12c94a" stroke-width="2"/><rect x="113.0" y="300" width="17" height="52" fill="#12c94a"/></g><g class="fade-el" data-from="1" style="transition-delay:0.10s"><line x1="148.5" y1="284" x2="148.5" y2="342" stroke="#f02b2b" stroke-width="2"/><rect x="140.0" y="300" width="17" height="30" fill="#f02b2b"/></g><g class="fade-el" data-from="1" style="transition-delay:0.15s"><line x1="175.5" y1="270" x2="175.5" y2="344" stroke="#12c94a" stroke-width="2"/><rect x="167.0" y="282" width="17" height="48" fill="#12c94a"/></g><g class="fade-el" data-from="1" style="transition-delay:0.20s"><line x1="202.5" y1="268" x2="202.5" y2="322" stroke="#f02b2b" stroke-width="2"/><rect x="194.0" y="282" width="17" height="24" fill="#f02b2b"/></g><g class="fade-el" data-from="1" style="transition-delay:0.25s"><line x1="229.5" y1="252" x2="229.5" y2="318" stroke="#12c94a" stroke-width="2"/><rect x="221.0" y="268" width="17" height="38" fill="#12c94a"/></g><g class="fade-el" data-from="1" style="transition-delay:0.00s"><line x1="256.5" y1="256" x2="256.5" y2="306" stroke="#f02b2b" stroke-width="2"/><rect x="248.0" y="268" width="17" height="24" fill="#f02b2b"/></g><g class="fade-el" data-from="1" style="transition-delay:0.05s"><line x1="283.5" y1="278" x2="283.5" y2="316" stroke="#f02b2b" stroke-width="2"/><rect x="275.0" y="292" width="17" height="8" fill="#f02b2b"/></g><g class="fade-el" data-from="1" style="transition-delay:0.10s"><line x1="310.5" y1="246" x2="310.5" y2="312" stroke="#12c94a" stroke-width="2"/><rect x="302.0" y="262" width="17" height="38" fill="#12c94a"/></g><g class="fade-el" data-from="1" style="transition-delay:0.15s"><line x1="337.5" y1="250" x2="337.5" y2="306" stroke="#f02b2b" stroke-width="2"/><rect x="329.0" y="262" width="17" height="30" fill="#f02b2b"/></g><g class="fade-el" data-from="1" style="transition-delay:0.20s"><line x1="364.5" y1="278" x2="364.5" y2="346" stroke="#f02b2b" stroke-width="2"/><rect x="356.0" y="292" width="17" height="38" fill="#f02b2b"/></g><g class="fade-el" data-from="1" style="transition-delay:0.25s"><line x1="391.5" y1="314" x2="391.5" y2="364" stroke="#f02b2b" stroke-width="2"/><rect x="383.0" y="330" width="17" height="22" fill="#f02b2b"/></g><g class="fade-el" data-from="1" style="transition-delay:0.00s"><line x1="418.5" y1="310" x2="418.5" y2="366" stroke="#12c94a" stroke-width="2"/><rect x="410.0" y="322" width="17" height="30" fill="#12c94a"/></g><g class="fade-el" data-from="1" style="transition-delay:0.05s"><line x1="445.5" y1="268" x2="445.5" y2="338" stroke="#12c94a" stroke-width="2"/><rect x="437.0" y="282" width="17" height="40" fill="#12c94a"/></g><g class="fade-el" data-from="2" style="transition-delay:0.10s"><line x1="472.5" y1="180" x2="472.5" y2="294" stroke="#12c94a" stroke-width="2"/><rect x="464.0" y="196" width="17" height="86" fill="#12c94a"/></g><g class="fade-el" data-from="2" style="transition-delay:0.15s"><line x1="499.5" y1="166" x2="499.5" y2="210" stroke="#12c94a" stroke-width="2"/><rect x="491.0" y="178" width="17" height="18" fill="#12c94a"/></g><g class="fade-el" data-from="2" style="transition-delay:0.20s"><line x1="526.5" y1="164" x2="526.5" y2="222" stroke="#f02b2b" stroke-width="2"/><rect x="518.0" y="178" width="17" height="28" fill="#f02b2b"/></g><g class="fade-el" data-from="3" style="transition-delay:0.25s"><line x1="553.5" y1="190" x2="553.5" y2="244" stroke="#f02b2b" stroke-width="2"/><rect x="545.0" y="206" width="17" height="26" fill="#f02b2b"/></g><g class="fade-el" data-from="3" style="transition-delay:0.00s"><line x1="580.5" y1="138" x2="580.5" y2="246" stroke="#12c94a" stroke-width="2"/><rect x="572.0" y="150" width="17" height="82" fill="#12c94a"/></g><g class="fade-el" data-from="4" style="transition-delay:0.05s"><line x1="607.5" y1="110" x2="607.5" y2="166" stroke="#12c94a" stroke-width="2"/><rect x="599.0" y="124" width="17" height="26" fill="#12c94a"/></g><g class="fade-el" data-from="4" style="transition-delay:0.10s"><line x1="634.5" y1="76" x2="634.5" y2="136" stroke="#12c94a" stroke-width="2"/><rect x="626.0" y="92" width="17" height="32" fill="#12c94a"/></g><g class="fade-el" data-from="4" style="transition-delay:0.15s"><line x1="661.5" y1="80" x2="661.5" y2="122" stroke="#f02b2b" stroke-width="2"/><rect x="653.0" y="92" width="17" height="16" fill="#f02b2b"/></g><g class="fade-el" data-from="4" style="transition-delay:0.20s"><line x1="688.5" y1="52" x2="688.5" y2="124" stroke="#12c94a" stroke-width="2"/><rect x="680.0" y="66" width="17" height="42" fill="#12c94a"/></g>
+<text class="fade-el" data-from="2" x="258" y="168" font-size="19" font-weight="700" fill="#fff" text-anchor="start" font-family="Manrope,sans-serif">BREAKOUT</text>
+<g class="fade-el" data-from="2"><path d="M372,176 L452,240" stroke="#fff" stroke-width="2"/><path d="M456,244 l-14,-3 l8,-11 z" fill="#fff"/></g>
+<text class="fade-el" data-from="3" x="556" y="348" font-size="19" font-weight="700" fill="#fff" text-anchor="start" font-family="Manrope,sans-serif">RETEST</text>
+<g class="fade-el" data-from="3"><path d="M552,336 L508,282" stroke="#fff" stroke-width="2"/><path d="M506,278 l13,5 l-11,8 z" fill="#fff"/></g>
+<text class="fade-el" data-from="4" x="618" y="168" font-size="19" font-weight="700" fill="#2fbf8f" text-anchor="start" font-family="Manrope,sans-serif">ENTRY</text>
+<g class="fade-el" data-from="4"><path d="M614,178 L540,248" stroke="#2fbf8f" stroke-width="2"/><path d="M536,252 l14,-2 l-7,12 z" fill="#2fbf8f"/></g>
+</svg></div>
+      </div>
+      <ol class="plain-steps">
+        <li><button class="plain-step active" type="button" data-stage-btn="1"><span class="step-n">1</span><span>Markt befindet sich in einer <strong>klaren Range</strong>.</span></button></li>
+        <li><button class="plain-step" type="button" data-stage-btn="2"><span class="step-n">2</span><span><strong>Ausbruch</strong> mit erkennbarem Momentum.</span></button></li>
+        <li><button class="plain-step" type="button" data-stage-btn="3"><span class="step-n">3</span><span><strong>Rücklauf</strong> an das Ausbruchsniveau.</span></button></li>
+        <li><button class="plain-step entry" type="button" data-stage-btn="4"><span class="step-n">4</span><span>Einstieg erst bei <strong>bestätigter Fortsetzung</strong>.</span></button></li>
+      </ol>
+    </div>
+    <a class="to-next" href="#setup-3">Weiter zu Kapitel 6 →</a>
+  </div>
+</section>
+
+<!-- ============ Kapitel 6 · Setup 3 ============ -->
+<section class="chapter" id="setup-3" data-chapter="6">
+  <div class="wrap">
+    <div class="ch-head">
+      <span class="ch-ghost" aria-hidden="true">3</span>
+      <span class="eyebrow">Kapitel 6 · Setup 3</span>
+      <h2 style="margin-top:14px">Trend-<em>Pullback</em></h2>
+    </div>
+    <div class="setup-grid" data-setup>
+      <div class="diagram" data-diagram data-stages="4">
+        <div class="diagram-bar"><span class="chart-step">Schritt <b data-cur>1</b> von 4</span><button class="replay" type="button" data-replay aria-label="Animation erneut abspielen">↻ Erneut abspielen</button></div>
+        <div class="anim-chart portrait"><svg viewBox="0 0 640 640" role="img" aria-label="Nachgezeichnete Animation zu Setup 3: Surpassing Resistance, Bullish Pull-Back und Bullish Continuation wie im Originalbild">
+<rect width="640" height="640" fill="#ffffff"/>
+<g class="fade-el" data-from="2"><line x1="208" y1="330" x2="470" y2="330" stroke="#555" stroke-width="1.4" stroke-dasharray="4 4"/></g>
+<g class="fade-el" data-from="1" style="transition-delay:0.00s"><line x1="23.5" y1="498" x2="23.5" y2="556" stroke="#0a7a28" stroke-width="2"/><rect x="16.0" y="512" width="15" height="28" fill="#0a7a28"/></g><g class="fade-el" data-from="1" style="transition-delay:0.05s"><line x1="46.0" y1="496" x2="46.0" y2="546" stroke="#e81111" stroke-width="2"/><rect x="38.5" y="512" width="15" height="16" fill="#e81111"/></g><g class="fade-el" data-from="1" style="transition-delay:0.10s"><line x1="68.5" y1="482" x2="68.5" y2="542" stroke="#0a7a28" stroke-width="2"/><rect x="61.0" y="500" width="15" height="28" fill="#0a7a28"/></g><g class="fade-el" data-from="1" style="transition-delay:0.15s"><line x1="91.0" y1="486" x2="91.0" y2="532" stroke="#e81111" stroke-width="2"/><rect x="83.5" y="500" width="15" height="16" fill="#e81111"/></g><g class="fade-el" data-from="1" style="transition-delay:0.20s"><line x1="113.5" y1="500" x2="113.5" y2="578" stroke="#e81111" stroke-width="2"/><rect x="106.0" y="516" width="15" height="44" fill="#e81111"/></g><g class="fade-el" data-from="1" style="transition-delay:0.25s"><line x1="136.0" y1="482" x2="136.0" y2="574" stroke="#0a7a28" stroke-width="2"/><rect x="128.5" y="500" width="15" height="60" fill="#0a7a28"/></g><g class="fade-el" data-from="1" style="transition-delay:0.00s"><line x1="158.5" y1="486" x2="158.5" y2="564" stroke="#e81111" stroke-width="2"/><rect x="151.0" y="500" width="15" height="48" fill="#e81111"/></g><g class="fade-el" data-from="1" style="transition-delay:0.05s"><line x1="181.0" y1="496" x2="181.0" y2="566" stroke="#0a7a28" stroke-width="2"/><rect x="173.5" y="512" width="15" height="36" fill="#0a7a28"/></g><g class="fade-el" data-from="1" style="transition-delay:0.10s"><line x1="203.5" y1="434" x2="203.5" y2="526" stroke="#0a7a28" stroke-width="2"/><rect x="196.0" y="452" width="15" height="60" fill="#0a7a28"/></g><g class="fade-el" data-from="1" style="transition-delay:0.15s"><line x1="226.0" y1="384" x2="226.0" y2="468" stroke="#0a7a28" stroke-width="2"/><rect x="218.5" y="398" width="15" height="54" fill="#0a7a28"/></g><g class="fade-el" data-from="1" style="transition-delay:0.20s"><line x1="248.5" y1="340" x2="248.5" y2="416" stroke="#0a7a28" stroke-width="2"/><rect x="241.0" y="356" width="15" height="42" fill="#0a7a28"/></g><g class="fade-el" data-from="1" style="transition-delay:0.25s"><line x1="271.0" y1="282" x2="271.0" y2="370" stroke="#0a7a28" stroke-width="2"/><rect x="263.5" y="300" width="15" height="56" fill="#0a7a28"/></g><g class="fade-el" data-from="1" style="transition-delay:0.00s"><line x1="293.5" y1="248" x2="293.5" y2="316" stroke="#0a7a28" stroke-width="2"/><rect x="286.0" y="262" width="15" height="38" fill="#0a7a28"/></g><g class="fade-el" data-from="2" style="transition-delay:0.05s"><line x1="316.0" y1="246" x2="316.0" y2="318" stroke="#e81111" stroke-width="2"/><rect x="308.5" y="262" width="15" height="38" fill="#e81111"/></g><g class="fade-el" data-from="2" style="transition-delay:0.10s"><line x1="338.5" y1="196" x2="338.5" y2="314" stroke="#0a7a28" stroke-width="2"/><rect x="331.0" y="214" width="15" height="86" fill="#0a7a28"/></g><g class="fade-el" data-from="2" style="transition-delay:0.15s"><line x1="361.0" y1="200" x2="361.0" y2="268" stroke="#e81111" stroke-width="2"/><rect x="353.5" y="214" width="15" height="38" fill="#e81111"/></g><g class="fade-el" data-from="2" style="transition-delay:0.20s"><line x1="383.5" y1="160" x2="383.5" y2="270" stroke="#0a7a28" stroke-width="2"/><rect x="376.0" y="176" width="15" height="76" fill="#0a7a28"/></g><g class="fade-el" data-from="3" style="transition-delay:0.25s"><line x1="406.0" y1="122" x2="406.0" y2="190" stroke="#0a7a28" stroke-width="2"/><rect x="398.5" y="140" width="15" height="36" fill="#0a7a28"/></g><g class="fade-el" data-from="4" style="transition-delay:0.00s"><line x1="428.5" y1="98" x2="428.5" y2="156" stroke="#0a7a28" stroke-width="2"/><rect x="421.0" y="112" width="15" height="28" fill="#0a7a28"/></g><g class="fade-el" data-from="4" style="transition-delay:0.05s"><line x1="451.0" y1="96" x2="451.0" y2="146" stroke="#e81111" stroke-width="2"/><rect x="443.5" y="112" width="15" height="16" fill="#e81111"/></g><g class="fade-el" data-from="4" style="transition-delay:0.10s"><line x1="473.5" y1="78" x2="473.5" y2="142" stroke="#0a7a28" stroke-width="2"/><rect x="466.0" y="96" width="15" height="32" fill="#0a7a28"/></g><g class="fade-el" data-from="4" style="transition-delay:0.15s"><line x1="496.0" y1="70" x2="496.0" y2="112" stroke="#0a7a28" stroke-width="2"/><rect x="488.5" y="84" width="15" height="12" fill="#0a7a28"/></g><g class="fade-el" data-from="4" style="transition-delay:0.20s"><line x1="518.5" y1="68" x2="518.5" y2="110" stroke="#e81111" stroke-width="2"/><rect x="511.0" y="84" width="15" height="8" fill="#e81111"/></g><g class="fade-el" data-from="4" style="transition-delay:0.25s"><line x1="541.0" y1="60" x2="541.0" y2="106" stroke="#0a7a28" stroke-width="2"/><rect x="533.5" y="78" width="15" height="14" fill="#0a7a28"/></g><g class="fade-el" data-from="4" style="transition-delay:0.00s"><line x1="563.5" y1="64" x2="563.5" y2="102" stroke="#e81111" stroke-width="2"/><rect x="556.0" y="78" width="15" height="8" fill="#e81111"/></g><g class="fade-el" data-from="4" style="transition-delay:0.05s"><line x1="586.0" y1="50" x2="586.0" y2="104" stroke="#0a7a28" stroke-width="2"/><rect x="578.5" y="66" width="15" height="20" fill="#0a7a28"/></g><g class="fade-el" data-from="4" style="transition-delay:0.10s"><line x1="608.5" y1="48" x2="608.5" y2="98" stroke="#e81111" stroke-width="2"/><rect x="601.0" y="66" width="15" height="18" fill="#e81111"/></g>
+<text class="fade-el" data-from="1" x="28" y="386" font-size="17" font-weight="500" fill="#333" text-anchor="start" font-family="Manrope,sans-serif">Surpassing Resistance</text>
+<g class="fade-el" data-from="1"><path d="M168,452 L226,346" stroke="#5b84a8" stroke-width="2"/><path d="M228,342 l-12,6 l4,-13 z" fill="#5b84a8"/></g>
+<text class="fade-el" data-from="2" x="252" y="438" font-size="17" font-weight="500" fill="#333" text-anchor="start" font-family="Manrope,sans-serif">Bullish Pull-Back</text>
+<g class="fade-el" data-from="2"><path d="M348,420 L348,372" stroke="#5b84a8" stroke-width="2"/><path d="M348,366 l-6,12 l12,0 z" fill="#5b84a8"/></g>
+<text class="fade-el" data-from="4" x="452" y="300" font-size="17" font-weight="500" fill="#333" text-anchor="start" font-family="Manrope,sans-serif">Bullish Continuation</text>
+<g class="fade-el" data-from="4"><path d="M404,330 L458,222" stroke="#5b84a8" stroke-width="2"/><path d="M460,216 l-12,7 l3,-14 z" fill="#5b84a8"/></g>
+</svg></div>
+      </div>
+      <ol class="plain-steps">
+        <li><button class="plain-step active" type="button" data-stage-btn="1"><span class="step-n">1</span><span><strong>Klarer übergeordneter Trend</strong>.</span></button></li>
+        <li><button class="plain-step" type="button" data-stage-btn="2"><span class="step-n">2</span><span><strong>Rücklauf</strong> gegen die Trendrichtung.</span></button></li>
+        <li><button class="plain-step" type="button" data-stage-btn="3"><span class="step-n">3</span><span>Struktur bleibt <strong>intakt</strong>.</span></button></li>
+        <li><button class="plain-step entry" type="button" data-stage-btn="4"><span class="step-n">4</span><span>Einstieg bei erneuter Bewegung in <strong>Trendrichtung</strong>.</span></button></li>
+      </ol>
+    </div>
+    <a class="to-next" href="#uebersicht">Zurück zur Übersicht ↑</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <span class="brand"><span class="brand-mark">E</span><span><b>ELITE PROOF</b><small>Zonen Anleitung</small></span></span>
+      <a class="to-next" style="margin-top:0" href="#top">Nach oben ↑</a>
+    </div>
+    <p class="disc">Keine Anlageberatung.</p>
+  </div>
+</footer>
+
+</div>
+
+<script>
+(function () {
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasIO = 'IntersectionObserver' in window;
+
+  /* ===== Reveal: nur verstecken, was unterhalb des Viewports liegt ===== */
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  function reveal(el) { el.classList.remove('armed'); }
+  if (reduced || !hasIO) {
+    revealEls.forEach(reveal);
+  } else {
+    var vh = window.innerHeight || 800;
+    revealEls.forEach(function (el) {
+      if (el.getBoundingClientRect().top > vh * 0.92) el.classList.add('armed');
+    });
+    var revealIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { reveal(e.target); revealIO.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px 18% 0px' });
+    revealEls.forEach(function (el) { if (el.classList.contains('armed')) revealIO.observe(el); });
+    /* Sicherheitsnetz: nichts bleibt je unsichtbar hängen */
+    var guard = setInterval(function () {
+      var left = document.querySelectorAll('.reveal.armed');
+      if (!left.length) { clearInterval(guard); return; }
+      var h = window.innerHeight || 800;
+      left.forEach(function (el) {
+        if (el.getBoundingClientRect().top < h * 1.15) reveal(el);
+      });
+    }, 700);
+  }
+
+  /* ===== Gemeinsame Chart-Logik ===== */
+  function setChartState(panel, n) {
+    panel.querySelectorAll('.fade-el').forEach(function (el) {
+      el.classList.toggle('on', parseInt(el.getAttribute('data-from'), 10) <= n);
+    });
+    var cursor = null;
+    panel.querySelectorAll('.only-el').forEach(function (el) {
+      var on = parseInt(el.getAttribute('data-from'), 10) === n;
+      el.classList.toggle('on', on);
+      if (on) cursor = el;
+    });
+    var line = panel.querySelector('[data-price-line]');
+    if (line && cursor) {
+      var y = cursor.getAttribute('cy');
+      line.setAttribute('y1', y); line.setAttribute('y2', y);
+    }
+    var cur = panel.querySelector('[data-cur]');
+    if (cur) cur.textContent = n;
+  }
+
+  /* ===== Alle Charts: automatisch abspielen, Punkte antippen, Replay ===== */
+  document.querySelectorAll('[data-diagram]').forEach(function (panel) {
+    var total = parseInt(panel.getAttribute('data-stages'), 10) || 4;
+    var grid = panel.closest('[data-setup]');
+    var btns = grid ? Array.prototype.slice.call(grid.querySelectorAll('[data-stage-btn]')) : [];
+    var timer = null, played = false;
+    function setStage(n) {
+      setChartState(panel, n);
+      btns.forEach(function (b) {
+        b.classList.toggle('active', parseInt(b.getAttribute('data-stage-btn'), 10) === n);
+      });
+    }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    function play() {
+      stop();
+      if (reduced) { setStage(total); return; }
+      var n = 1;
+      setStage(n);
+      timer = setInterval(function () {
+        n++;
+        if (n > total) { stop(); return; }
+        setStage(n);
+      }, 1250);
+    }
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        stop();
+        setStage(parseInt(b.getAttribute('data-stage-btn'), 10));
+      });
+    });
+    var replay = panel.querySelector('[data-replay]');
+    if (replay) replay.addEventListener('click', play);
+    if (reduced || !hasIO) { setStage(total); return; }
+    setStage(1);
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && !played) { played = true; play(); io.unobserve(panel); }
+      });
+    }, { threshold: 0.25 });
+    io.observe(panel);
+  });
+
+  /* ===== Kapitel-Fortschritt + aktive Nav ===== */
+  var reached = 0;
+  var label = document.getElementById('progress-label');
+  var bar = document.getElementById('progress-bar');
+  function updateProgress(n) {
+    document.querySelectorAll('[data-nav]').forEach(function (a) {
+      a.classList.toggle('current', parseInt(a.getAttribute('data-nav'), 10) === n);
+    });
+    if (n <= reached) return;
+    reached = n;
+    if (label) label.textContent = reached + ' von 6 Kapiteln';
+    if (bar) bar.style.width = (reached / 6 * 100) + '%';
+    document.querySelectorAll('.ch-row').forEach(function (row) {
+      row.classList.toggle('done', parseInt(row.getAttribute('data-ch'), 10) <= reached);
+    });
+  }
+  if (hasIO) {
+    var chIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) updateProgress(parseInt(e.target.getAttribute('data-chapter'), 10));
+      });
+    }, { rootMargin: '-38% 0px -38% 0px' });
+    document.querySelectorAll('[data-chapter]').forEach(function (s) { chIO.observe(s); });
+  }
+
+  /* ===== Scroll-Fortschrittsbalken (rAF-gedrosselt) ===== */
+  var scrollbar = document.getElementById('scrollbar');
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      scrollbar.style.width = (max > 0 ? (h.scrollTop / max * 100) : 0) + '%';
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+})();
+</script>
+</body>
+</html>
